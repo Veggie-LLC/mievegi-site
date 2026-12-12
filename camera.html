@@ -1148,7 +1148,7 @@ function mievegiView() {
 // このファイルは「見えベジ」（index.html）と「見えベジ 直売所の方へ」（chokubai.html）の両方で使う
 const PAGE = 'chokubai';
 if (PAGE === 'chokubai') { const pl = document.querySelector('header a.pill'), lg = document.querySelector('header a.logo');
-  if (pl) { pl.href = './'; pl.textContent = '売場をみる'; } if (lg) lg.href = './'; }
+  if (pl) { pl.href = '#apply'; pl.textContent = '申し込む'; } if (lg) lg.href = './'; }
 function route() {
   // 本社ホームページなどに「今の売場」だけを埋め込む（見えベジのトップの右側と同じもの）
   if (document.documentElement.classList.contains('embed')) {
