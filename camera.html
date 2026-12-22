@@ -41,12 +41,12 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .hero{background:var(--green);color:#fff;padding:26px 20px 22px;transition:background .6s}
 .hero .shun{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;color:inherit}
-.hero .shun b{font-weight:700;margin-right:4px}.hero.t-morning .shun{background:rgba(31,90,50,.1);color:#1f5a32}
+.hero .shun b{font-weight:700;margin-right:4px}.hero button.shun{border:1px solid currentColor;font:inherit;font-size:13px;cursor:pointer;text-align:left;line-height:1.5}.hero .shun .shun-go{margin-left:6px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.tabekata{scroll-margin-top:72px}.fav{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;color:#e5482f;cursor:pointer}.fav[aria-pressed="false"]{color:#9aa59c}.card .body{position:relative}.card .fav{position:absolute;top:4px;right:4px}.card .name{padding-right:40px}.fav.big{padding:0 16px;border:1px solid currentColor;border-radius:999px;font-size:15px;font-weight:700}.fav.big svg{width:18px;height:18px}.fav.big[aria-pressed="true"]{background:#e5482f;color:#fff;border-color:#e5482f}.favs-h{display:inline-flex;color:#e5482f;margin-right:6px;vertical-align:-3px}.favs-h svg{width:20px;height:20px}.favs{padding:8px 0 0}.fav-live{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#e5482f;color:#fff;font-size:13px;vertical-align:2px}.favs h2{margin:0 16px 8px;font-size:18px}@media (min-width:900px){.favs h2{margin-left:24px}}.hero.t-morning .shun{background:rgba(31,90,50,.1);color:#1f5a32}
 .hero.t-morning{background:linear-gradient(160deg,#fff1c2 0%,#e9f1c9 55%,#cfe6bd 100%);color:#18241b}
 .hero.t-morning p,.hero.t-morning .peek .cap{color:#3d5243}.hero.t-morning .peek .cap b{color:#18241b}.hero.t-morning h1{color:#1f5a32}
 .hero.t-evening{background:linear-gradient(160deg,#f6b25a 0%,#e07a3c 55%,#b8452f 100%)}
 .hero.t-evening p,.hero.t-evening .peek .cap{color:#fff1e0}
-.hero.t-night{position:relative;background:linear-gradient(180deg,#14213d 0%,#1b2f4a 60%,#22344a 100%)}
+.hero.t-night{position:relative;background:linear-gradient(180deg,#16233a 0%,#142a2a 55%,light-dark(#1f3326,#0f1a12) 100%)}
 .hero.t-night>*{position:relative;z-index:1}
 .hero.t-night::before{content:"";position:absolute;inset:0;pointer-events:none;background:
  radial-gradient(1.6px 1.6px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 27% 34%,#ffffffcc 50%,transparent 52%),
@@ -64,6 +64,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .peek .cap{margin:10px 2px 0;font-size:14px;color:#dcebd8}.peek .cap b{color:#fff;font-size:16px}.hero h1{font-size:30px;margin:6px 0 8px}
 .tools{display:flex;gap:8px;padding:14px 16px 4px;overflow-x:auto}
 .tools button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.tools .mapchip{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--leaf);background:var(--card);color:var(--leaf);font:700 13px "Zen Kaku Gothic New",sans-serif;text-decoration:none;white-space:nowrap}
 .tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .area{display:flex;gap:8px;align-items:center;padding:8px 16px 0}
 .area select{flex:1;min-height:44px;font:16px "Zen Kaku Gothic New",sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);color:var(--ink)}
@@ -78,13 +79,18 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
   .duo{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
   .duo::-webkit-scrollbar{display:none}
   .duo .shot{flex:0 0 86%;scroll-snap-align:start}.duo .shot:last-child{scroll-snap-align:end}
-  .pager{display:flex;gap:6px;position:absolute;left:43%;top:12px;transform:translateX(-50%);padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.45);pointer-events:none}
-  .pager i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}.pager i.on{background:#fff}
+  .pager{display:flex;gap:6px;justify-content:center;padding:8px 0 0;pointer-events:none}
+  .pager i{width:7px;height:7px;border-radius:50%;background:var(--line)}.pager i.on{background:var(--leaf)}
 }
 .one-wide .shot{aspect-ratio:8/3}
 @media (max-width:899px){.one-wide .shot{aspect-ratio:4/3}}
 .night{padding:18px 0 4px}
-.night h2{padding:0 16px;margin:0 0 4px;font-size:20px}
+.tabekata{padding:18px 16px 4px}.tabekata h2{margin:0 0 4px;font-size:20px}.tabekata .lead{margin:0 0 10px;color:#5d655f;font-size:14px}
+.tk-list{display:grid;gap:10px}.tk{background:#fff;color:#2a2f2b;border:1px solid #e4ded2;border-radius:14px;padding:14px 16px}
+.tk-v{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:#1f5a32;color:#fff;font-size:12px;font-weight:700}
+.tk h3{margin:0 0 6px;font-size:17px}.tk p{margin:0;font-size:14px;line-height:1.75}.tk .tk-who{margin-top:8px;font-size:12px;color:#8a8f88}.tk-more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#1f5a32}
+@media (min-width:900px){.tabekata{padding-left:24px;padding-right:24px}.tk-list{grid-template-columns:repeat(3,1fr)}}
+.night h2{padding:0 16px;margin:0 0 4px;font-size:20px}.night>h2{margin-bottom:12px}
 .night .lead{padding:0 16px;margin:0 0 12px;color:var(--sub);font-size:14px}
 .stories{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px;scroll-snap-type:x mandatory}
 .story{flex:0 0 260px;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none}
@@ -225,7 +231,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
 .lp-badges{display:flex;flex-direction:column;gap:3px;width:100%}.lp-badges span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);justify-content:center}.lp-badges svg{color:var(--leaf);flex:none}
 .lp-pick{margin-top:auto;min-height:40px;width:100%;border-radius:999px;border:1.5px solid var(--red);background:none;color:var(--red);font:700 12px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
 .lp-fig{margin:14px 0 0}.lp-fig img{width:100%;border-radius:10px;background:#fff;display:block}.lp-fig figcaption{font-size:12px;color:var(--sub);margin-top:4px}
-.lp-price{display:flex;align-items:center;gap:8px;border:2px solid var(--red);border-radius:14px;padding:14px}
+.hj{margin:0 0 10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--kraft)}.hj b{display:block;font-size:16px;margin-top:6px}.hj small{display:block;color:var(--sub);font-size:12px}.hj ul{margin:8px 0 0;padding-left:1.2em;font-size:14px;line-height:1.8}.hj-tag{display:inline-block;padding:2px 10px;border-radius:999px;background:light-dark(#e8f2ea,#20372a);color:var(--leaf);font-size:12px;font-weight:700}.lp-price{display:flex;align-items:center;gap:8px;border:2px solid var(--red);border-radius:14px;padding:14px}
 .lp-price>div:not(.lp-plus){flex:1;text-align:center}.lp-price span{display:block;font-size:13px;color:var(--sub)}.lp-price b{display:block;font-size:26px;color:var(--leaf);line-height:1.2}.lp-price b small{font-size:14px;margin-left:2px}.lp-price em{display:block;font-style:normal;font-size:11px;color:var(--sub)}.lp-plus{font-size:22px;font-weight:700;color:var(--sub)}
 .lp-mprice{font-weight:700;color:var(--red);font-size:15px}.lp-mprice small{font-size:10px;color:var(--sub);font-weight:400}
 .lp-ptable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.lp-ptable div{text-align:center;padding:8px 4px;border-radius:10px;background:var(--kraft)}.lp-ptable span{display:block;font-size:12px;color:var(--sub)}.lp-ptable b{font-size:15px}
@@ -276,7 +282,7 @@ input,select.f{min-height:48px;padding:0 12px;border:1px solid var(--line);borde
 </style>
 <script src="japanese-holidays.min.js"></script>
 <script src="stores.js"></script>
-<script src="tags.js?v=6"></script>
+<script src="tags.js?v=7"></script>
 <script src="cams.js?v=4"></script>
 <style>
 html.embed,html.embed body{background:transparent!important;margin:0}
@@ -299,6 +305,7 @@ html.embed .peek .cap,html.embed .peek .cap b{color:#16201a!important}
   <nav><a href="./">見えベジ（近日公開）</a><a href="camera.html">見えベジカム</a><a href="https://www.veggiejapan.com/">運営会社</a></nav>
   <div style="margin-top:6px">お問い合わせ：info@veggiejapan.com</div>
   <div style="margin-top:8px;font-size:12px"><a href="https://www.veggiejapan.com/tokushoho.html">特定商取引法に基づく表記</a>　<a href="https://docs.google.com/document/d/1-iEbkh0vGpKU9Lza1iSMR4xVcvpbLMOvKLxCqj1vnbk/edit?usp=sharing">プライバシーポリシー</a>　<a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener">Instagram</a></div>
+  <div style="margin-top:10px"><a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener" aria-label="見えベジのInstagram" style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@mievegi</a></div>
 </footer>
 
 <script>
@@ -404,6 +411,12 @@ const isCameraOnline = lastSeen => !!lastSeen && (Date.now() - Date.parse(lastSe
 
 /* 1店舗のカメラ画像の一覧（見えるものだけLIVE、時間外は「本日は終了しました」画像） */
 function cameraShots(ds, bust) {
+  const r = cameraShotsRaw(ds, bust);
+  // テスト店：カメラを返却したなどで今の画像が無いときは、見本の売場写真を出す（札もその上に立つ）
+  if (ds.test && !r.shots.some(x => x.live)) return { kind: '見えベジ', shots: [{ live: true, src: SAMPLE_SHELF, sample: true }] };
+  return r;
+}
+function cameraShotsRaw(ds, bust) {
   const shots = [];
   // テスト店：カメラがまだないので、札が立っている日は見本の売場写真に札を出す（お店のページと同じ）
   if (ds.test && state.tags && state.tags[ds.id] && !((ds.realtimeview || {}).imagePath)) return { kind: '見えベジ', shots: [{ live: true, src: SAMPLE_SHELF, sample: true }] };
@@ -451,7 +464,25 @@ const TIME_COPY = {
 const SHUN = ['', '白菜・大根・小松菜', 'ほうれん草・ブロッコリー・菜の花', '菜の花・春キャベツ・新玉ねぎ', 'たけのこ・春キャベツ・アスパラ', 'アスパラ・そら豆・新じゃが', 'きゅうり・ズッキーニ・梅',
   'トマト・なす・とうもろこし', '枝豆・ピーマン・オクラ', 'さつまいも・梨・ぶどう', '栗・さつまいも・里いも', '白菜・春菊・ブロッコリー', '大根・白菜・ほうれん草'];
 const shunHtml = () => { const m = new Date().getMonth() + 1;
-  return `<p class="shun"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11 M12 13c0-5-4-8-9-8 0 5 4 8 9 8z M12 11c0-4 3-7 8-7 0 4-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>${m}月の旬</b>${SHUN[m]}</p>`; };
+  return `<button type="button" class="shun" onclick="(document.getElementById('tabekata')||{}).scrollIntoView&&document.getElementById('tabekata').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="今月の旬の野菜のレシピを見る"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11 M12 13c0-5-4-8-9-8 0 5 4 8 9 8z M12 11c0-4 3-7 8-7 0 4-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>${m}月の旬</b>${SHUN[m]}<span class="shun-go">レシピを見る ›</span></button>`; };
+
+// 旬の食べ方（月ごと）。Claudeが毎月書き足す。農家さんから聞いた話は who に農園名を入れて載せる（聞いていない話を農家さんの言葉にしない）
+const TABEKATA = {
+  12: [
+    { v: '大根', t: '部位で使い分ける', b: '首に近い上のほうは甘いので、サラダや大根おろしに。真ん中はやわらかく煮えるので、ふろふきやおでんに。先のほうは辛みが強いので、みそ汁や漬物に。葉は刻んでごま油で炒めれば、ごはんのおともになります。' },
+    { v: '白菜', t: '外から芯まで、無駄なく', b: '外側の葉は鍋やスープに。中のやわらかい葉は、生のままサラダに。芯は薄くそぎ切りにすると火が通りやすく、炒め物に向きます。ざく切りを塩もみして、レモンをしぼれば簡単な浅漬けに。' },
+    { v: 'ほうれん草', t: '寒い時期ほど甘い', b: 'たっぷりのお湯に根元から入れ、30秒〜1分ほどゆでて冷水にとり、しっかりしぼります。おひたしや、バターでさっと炒めるのがおすすめ。根元の赤いところも甘いので、切り落とさずに使ってください。' } ],
+  1: [
+    { v: '白菜', t: '豚肉と重ねて蒸し煮に', b: '白菜と豚の薄切りを交互に重ね、鍋の高さに切りそろえて立てて並べます。少しの水と酒を入れてふたをし、くたっとするまで煮るだけ。白菜から出る水分で、うま味たっぷりの鍋になります。' },
+    { v: '大根', t: '皮はきんぴらに', b: '煮物にするときは皮を厚めにむき、その皮を細く切ってごま油で炒め、しょうゆとみりんで味をつければ、きんぴらがもう一品できます。歯ごたえがあって、お弁当にも向きます。' },
+    { v: '小松菜', t: '下ゆでいらず', b: 'アクが少ないので、ゆでずにそのまま炒め物やみそ汁に入れられます。油揚げと一緒にだしでさっと煮る煮びたしは、冷めてもおいしい定番です。' } ],
+  2: [
+    { v: 'ブロッコリー', t: '茎まで甘い', b: '茎はかたい皮を厚めにむき、薄切りにして房と一緒にゆでます。ゆですぎず少しかために上げると、甘みと食感が残ります。マヨネーズのほか、オリーブ油と塩だけでもおいしいです。' },
+    { v: '菜の花', t: 'さっとゆでて、ほろ苦さを', b: '塩を入れたお湯で茎から入れ、1分ほどで上げて冷水へ。からし和えやおひたしにすると、春らしいほろ苦さが楽しめます。ゆですぎると色と香りが抜けるので短めに。' },
+    { v: 'ほうれん草', t: 'ごま和えに', b: 'ゆでてしぼったほうれん草を食べやすく切り、すりごま・しょうゆ・少しの砂糖で和えます。しぼってから和えると、水っぽくならずに仕上がります。' } ]
+};
+const tabekataHtml = () => { const m = new Date().getMonth() + 1, list = TABEKATA[m]; if (!list) return '';
+  return `<section class="tabekata" id="tabekata"><h2>${m}月の旬の野菜、おすすめの食べ方</h2><p class="lead">今月、直売所に並ぶ野菜を、おいしく。</p><div class="tk-list">${list.map(x => `<article class="tk"><p class="tk-v">${esc(x.v)}</p><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><p class="tk-who">${x.who ? esc(x.who) + 'さんのおすすめ' : '見えベジのおすすめ'}</p><a class="tk-more" href="https://www.kurashiru.com/search?query=${encodeURIComponent(x.v)}" target="_blank" rel="noopener">${esc(x.v)}の人気レシピをもっと見る →</a></article>`).join('')}</div></section>`; };
 
 /* ===== 画面 ===== */
 const DAYS = ['日','月','火','水','木','金','土'];
@@ -484,6 +515,26 @@ const shotHtml = (s, sh, kind, i = 0) => sh.closed && s.photos && s.photos.lengt
   : `<div class="shot"><img src="${esc(sh.src)}" alt="${esc(s.name)}の売場" loading="lazy">${sh.live ? tagsHtml(s.id, i) : ''}
   ${sh.sample ? '<p class="tag live" style="background:#5d655f">売場の見本（テスト）</p>' : sh.live ? '<p class="tag live"><span class="dot">●</span> LIVE</p>' : ''}<p class="tag kind">${kind}</p>${sh.updated && sh.src && !sh.src.includes(encodeURIComponent(CLOSED_IMG)) ? `<p class="tag time">${imgTime(sh.updated)}</p>` : ''}</div>`;
 
+// お気に入りの直売所（この端末だけに保存）
+const favs = () => { try { const a = JSON.parse(localStorage.getItem('mvFav') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const isFav = id => favs().includes(id);
+function toggleFav(id) { const a = favs(), i = a.indexOf(id); if (i >= 0) a.splice(i, 1); else a.unshift(id); try { localStorage.setItem('mvFav', JSON.stringify(a.slice(0, 30))); } catch (e) {} return i < 0; }
+const HEART_ON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.2l1.5 2 1.5-2C14.2 6.1 15.6 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg>', HEART_OFF = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.2l1.5 2 1.5-2C14.2 6.1 15.6 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg>';
+const favInner = (on, big) => (on ? HEART_ON : HEART_OFF) + (big ? (on ? '<span>お気に入り</span>' : '<span>お気に入りに追加</span>') : '');
+const favBtn = (id, big) => `<span class="fav${big ? ' big' : ''}" role="button" tabindex="0" data-fav="${esc(id)}" aria-pressed="${isFav(id)}" aria-label="${isFav(id) ? 'お気に入りから外す' : 'お気に入りに追加'}">${favInner(isFav(id), big)}</span>`;
+function favHtml() { const ids = favs(), list = ids.map(id => state.stores.find(x => x.id === id)).filter(Boolean);
+  if (!list.length) return '';
+  // 今LIVEの店を先頭に。LIVEの店があれば見出しに件数を出す
+  const live = list.filter(isLiveNow), rest = list.filter(x => !isLiveNow(x));
+  return `<section class="favs"><h2><span class="favs-h"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.2l1.5 2 1.5-2C14.2 6.1 15.6 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>お気に入りの直売所${live.length ? `<span class="fav-live"><span class="dot">●</span> ${live.length}件が今LIVE</span>` : ''}</h2><div class="list">${live.concat(rest).map(card).join('')}</div></section>`; }
+function onFav(b) { const id = b.dataset.fav, on = toggleFav(id);
+  // 直売所のページ：その場で表示だけ変える。一覧：お気に入り欄に移すので描き直す
+  if (location.hash.startsWith('#store-')) document.querySelectorAll('[data-fav]').forEach(x => { if (x.dataset.fav !== id) return; const big = x.classList.contains('big');
+    x.setAttribute('aria-pressed', on); x.setAttribute('aria-label', on ? 'お気に入りから外す' : 'お気に入りに追加'); x.innerHTML = favInner(on, big); });
+  else { const y = scrollY; route(); window.scrollTo(0, y); } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-fav]'); if (!b) return; e.preventDefault(); e.stopPropagation(); onFav(b); }, true);
+document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('[data-fav]'); if (!b || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); onFav(b); }, true);
+
 function card(s) {
   const dist = state.here && s.lat ? `・約${km(state.here, s).toFixed(1)}km` : '';
   const cs = cameraShots(s, state.bust);
@@ -496,7 +547,7 @@ function card(s) {
         <div class="pager" aria-hidden="true">${cs.shots.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></div>` : shotHtml(s, cs.shots[0], cs.kind);
   const sold = (sayOf(s.id) || {}).kind === 'sold' ? '<span class="stamp">完売御礼</span>' : '';
   return `<a class="card${multi ? ' wide' : ''}" href="#store-${esc(s.id)}">${sold}${top}
-    <div class="body"><p class="name">${esc(s.name)}${s.test ? '<span class="multi" style="background:#5d655f;color:#fff">テスト</span>' : ''}${multi ? `<span class="multi">カメラ${cs.shots.length}台</span>` : ''}</p><p class="meta">${esc(s.city)}${dist}${s.category ? '・' + esc(s.category) : ''}</p>${todayChip(s)}${sayHtml(s.id)}</div></a>`;
+    <div class="body">${favBtn(s.id)}<p class="name">${esc(s.name)}${s.test ? '<span class="multi" style="background:#5d655f;color:#fff">テスト</span>' : ''}${multi ? `<span class="multi">カメラ${cs.shots.length}台</span>` : ''}</p><p class="meta">${esc(s.city)}${dist}${s.category ? '・' + esc(s.category) : ''}</p>${todayChip(s)}${sayHtml(s.id)}</div></a>`;
 }
 
 /* PCのヒーロー右側：いま見られる売場（ライブ中の店を順番に）。なければ売場の見本に札 */
@@ -560,10 +611,11 @@ function devStoryHtml() {
   return `<a class="story" href="https://veggie-llc.github.io/mievegi-test/hp.html?sample=1&id=${DEV_STORE}">${o.photo ? `<img src="${esc(o.photo)}" alt="">` : ''}
     <div>${isNew ? '<span class="when" style="background:#e0462c;color:#fff;margin:0 0 6px">新しい話</span>' : ''}<b>${esc(o.title || 'テスト用の直売所')}</b><p>${esc(o.story)}</p><span class="when">テスト用の直売所</span></div></a>`;
 }
-function nightHtml() {
-  // 夜（18時〜翌7時）か、ライブ中の売場が少ないときに出す
-  const h = new Date().getHours(), live = state.stores.filter(isLiveNow).length;
-  if (!(h >= 18 || h < 7 || live < 3)) return '';
+// 夜（18時〜翌7時）か、ライブ中の売場が少ないときは一覧の上、昼は一覧の下に出す
+function isStoryTime() { const h = new Date().getHours(), live = state.stores.filter(isLiveNow).length; return h >= 18 || h < 7 || live < 3; }
+function nightHtml(where) {
+  const night = isStoryTime();
+  if ((where === 'top') !== night) return '';
   const st = storyStores().filter(x => !(state.stories || {})[x.id]);
   // 直売所の方が書いた「農家さんの話」（新しい順）。テスト店は写真つきの別の枠で出す
   const fs = Object.entries(state.stories || {}).filter(([id]) => id !== DEV_STORE && state.stores.some(x => x.id === id))
@@ -572,7 +624,7 @@ function nightHtml() {
   const farmer = fs.map(([id, o]) => { const s = state.stores.find(x => x.id === id), isNew = o.storyAt && Date.now() - Date.parse(o.storyAt) < 3 * 864e5;
     return `<a class="story" href="#store-${esc(id)}">${s.photos && s.photos[0] ? `<img src="${esc(storageUrl(s.photos[0]))}" alt="" loading="lazy">` : ''}
       <div>${isNew ? '<span class="when" style="background:#e0462c;color:#fff;margin:0 0 6px">新しい話</span>' : ''}<b>${esc(o.title || s.name)}</b><p>${esc(o.story)}</p><span class="when">${esc(s.name)}</span></div></a>`; }).join('');
-  return `<section class="night"><h2>今夜読みたい、農家さんの話</h2><p class="lead">売場が開くまでのあいだに。どの直売所も、朝になると今の売場が見られます。</p>
+  return `<section class="night">${night && timeSlot() === 'night' ? '<h2>農家さんの話</h2>' : '<h2>農家さんの話</h2>'}
     <div class="stories">${farmer}${devStoryHtml()}${st.map(s => { const n = nextOpen(s); return `<a class="story" href="#store-${esc(s.id)}"><img src="${esc(storageUrl(s.photos[0]))}" alt="" loading="lazy">
       <div><b>${esc(s.name)}</b><p>${esc(s.description)}</p>${n ? `<span class="when">${esc(n.label)}見られます</span>` : ''}</div></a>`; }).join('')}</div></section>`;
 }
@@ -603,14 +655,15 @@ function listView() {
   else rows = rows.slice().sort((a, b) => isLiveNow(b) - isLiveNow(a));
   const btn = (k, t) => `<button data-filter="${k}" aria-pressed="${state.filter === k}">${t}</button>`;
   app.innerHTML = `${noticeHtml()}
-  ${(() => { const t = TIME_COPY[timeSlot()]; return `<section class="hero t-${timeSlot()}" id="top"><div class="txt"><p>${t.kicker}</p><h1>${t.h1}</h1><p>${t.lead}</p>${shunHtml()}</div>${peekHtml()}</section>`; })()}
-  <a class="mapbtn" href="#map"><span>🗺</span><b>地図で直売所を探す</b><small>近くの直売所が、地図でひと目でわかります</small></a>
-  <div class="tools">${btn('all','すべて')}${btn('live','● 今ライブ中')}${btn('open','営業中')}<button id="near">${state.here ? '近い順で表示中' : '📍 近い順'}</button></div>
+  ${(() => { const t = { ...TIME_COPY[timeSlot()] }; const nl = timeSlot() === 'night' ? state.stores.filter(isLiveNow).length : 0; if (nl) t.lead = `まだ${nl}か所の直売所で、今の売場が見られます。`; return `<section class="hero t-${timeSlot()}" id="top"><div class="txt"><p>${t.kicker}</p><h1>${t.h1}</h1><p>${t.lead}</p>${shunHtml()}</div>${peekHtml()}</section>`; })()}
+  <div class="tools"><a class="mapchip" href="#map">🗺 地図で探す</a>${btn('all','すべて')}${btn('live','● 今ライブ中')}${btn('open','営業中')}<button id="near">${state.here ? '近い順で表示中' : '📍 近い順'}</button></div>
   <div class="area"><select id="city" aria-label="地域で選ぶ"><option value="">地域で選ぶ（すべて）</option>${cities.map(c => `<option ${c === state.city ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
   ${state.msg ? `<p class="note">${esc(state.msg)}</p>` : ''}
-  ${state.filter === 'all' && !state.city ? newsHtml() + nightHtml() : ''}
-  <div class="list">${rows.length ? rows.map(card).join('') : '<p class="empty">条件に合う直売所がありません。絞り込みを外してみてください。</p>'}</div>
-  <section class="cta"><h2>あなたの直売所も、売場を見せませんか。</h2><p>見えベジのカメラを置いた直売所を、ここに掲載します。</p><a class="btn" href="chokubai.html">直売所の方へ</a></section>`;
+  ${state.filter === 'all' && !state.city ? favHtml() + nightHtml('top') : ''}
+  <div class="list">${rows.length ? (state.filter === 'all' && !state.city ? rows.filter(r => !isFav(r.id)) : rows).map(card).join('') : '<p class="empty">条件に合う直売所がありません。絞り込みを外してみてください。</p>'}</div>
+  ${state.filter === 'all' && !state.city ? tabekataHtml() : ''}
+  ${state.filter === 'all' && !state.city ? nightHtml('bottom') : ''}
+  <section class="cta"><h2>あなたの直売所も、<br>売場を見せませんか。</h2><p>カメラを置くと、ここに載ります。</p><a class="btn" href="chokubai.html">直売所の方へ</a></section>`;
   autoNear();
 }
 
@@ -733,9 +786,10 @@ function storeView(s) {
   ${ownerKey(s.id) ? (() => { const n = (state.tags && state.tags[s.id] || []).length, K = MIEVEGI_TAGS.KINDS;
     return `<div class="tagpanel"><p class="tp-h">🏷 売場の札${n ? `<span>今日 ${n}枚 立てています</span>` : '<span>まだ立てていません</span>'}</p>
       <p class="tp-l">売場の画像の上に、お客さんに見える札を立てられます。日付が変わると自動で消えます。</p>
+      ${n && !cs.shots.some(x => x.live) ? '<p class="tp-l" style="color:#c0392b;font-weight:700">今はカメラから新しい画像が届いていないので、札はお客さんに見えていません。カメラの電源プラグを挿し直すと直ることが多いです。画像が届けば、札もそのまま出ます。</p>' : ''}
       <div class="tp-k">${Object.values(K).map(k => `<span style="background:${k.bg};color:${k.fg}">${k.label}</span>`).join('')}</div>
       <button type="button" class="edbtn" data-ed="tags">${n ? '札を直す・増やす' : '札を立ててみる'}</button></div>`; })() : ''}
-  <section class="sec"><h1 style="font-size:26px">${esc(s.name)}</h1><p class="meta" style="margin:4px 0 10px">${esc(s.city)}${s.category ? '・' + esc(s.category) : ''}</p>${todayChip(s)}${sayHtml(s.id)}</section>
+  <section class="sec"><h1 style="font-size:26px">${esc(s.name)}</h1><p class="meta" style="margin:4px 0 10px">${esc(s.city)}${s.category ? '・' + esc(s.category) : ''}</p><p style="margin:0 0 10px">${favBtn(s.id, true)}</p>${todayChip(s)}${sayHtml(s.id)}</section>
   ${ownerKey(s.id) ? `<div class="ownbar"><b>✏️ お店の方モード</b><span>「✏️ 直す」を押すと、このページのままその場で直せます。お客さんには出ていません。</span>
     <button type="button" class="edbtn" data-ed="say">💬 今日のひとことを出す</button>
     <a href="https://veggie-llc.github.io/mievegi-test/owner.html#k=${encodeURIComponent(ownerKey(s.id))}&tab=shop">営業時間を変える →</a>
@@ -867,6 +921,7 @@ function openPhoto(s, id) {
 
 // 札：画像をタップして置く（ページの上の操作とぶつからないよう、画面いっぱいの編集画面で）
 function tagImages(ds) {
+  if (ds.test && cameraShots(ds, 0).shots[0].sample) return [SAMPLE_SHELF];
   const rv = ds.realtimeview || {}, t = Date.now();
   const u = [rv.imagePath, rv.imagePath1, rv.imagePath2].map(x => (x || '').trim()).filter(Boolean).map(x => (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(x) : x) + (x.includes('?') ? '&' : '?') + 't=' + t);
   if (u.length) return u;
@@ -1059,6 +1114,15 @@ function mievegiView() {
     <a href="https://line.me/R/ti/p/@351cyebe" target="_blank" rel="noopener" style="display:block;margin-top:12px;padding:14px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;font-size:16px;text-align:center;text-decoration:none">LINEで価格を見る（「価格」と送るだけ）</a>
     <p class="note" style="margin:8px 0 0">LINEで友だち追加して「価格」と送ると、機種ごとの価格表と、その場で申し込めるページがすぐに届きます。補助金やJA・道の駅でのまとめての導入は、下のフォームからお見積もりをご依頼ください。毎月の料金はどの機種も同じです（通信・一覧への掲載・お店のページ・店頭QR看板込み）。</p>
     <div class="lp-hpset" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:light-dark(#fff4e6,#2e2618);color:light-dark(#8a5a2b,#f0c98f);font-weight:700;line-height:1.7">オプション<br>・2台目からのカメラ：月1,980円／台<br>カメラはお届けから1年間の保証つき（故障したら無償で交換）</div></section>
+
+  <section class="sec" id="hojo"><h2 class="lp-h">補助金で、負担を3分の1に</h2>
+    <p style="margin:0 0 12px">見えベジカムは、東京都の農業者向け補助金の対象メニュー「<b>販売所監視システム</b>」にあてはまります。条件が合えば、カメラ代などの<b>3分の2</b>が補助されます。</p>
+    <div class="hj"><span class="hj-tag">農業者の方</span><b>東京型スマート農業実装化促進事業</b><small>東京都／窓口：JA東京中央会・お近くのJA</small>
+      <ul><li>補助率：3分の2（対象経費20万円以上）</li><li>対象：認定農業者・認定新規就農者 など</li><li>受付：例年5月〜9月ごろ（令和8年度は5/1〜9/14）</li><li>買う前に「実装相談票」の提出が必要です</li></ul></div>
+    <div class="hj"><span class="hj-tag">お店・会社の方</span><b>小規模事業者持続化補助金</b><small>国／窓口：地域の商工会・商工会議所</small>
+      <ul><li>補助率：3分の2（上限50万円〜）</li><li>お客さんを増やす取り組み（販路開拓）に使えます</li><li>商工会・商工会議所の確認を受けてから申請します</li></ul></div>
+    <p class="note" style="margin:10px 0 0">どちらも<b>買う前の申請</b>が基本です。申請に使う<b>お見積書・カタログ</b>はすぐお出しします。対象になるかどうかや受付の時期は、毎年変わることがあるので、窓口でご確認ください（申請書類の作成代行はしていません）。</p>
+    <a class="btn" href="#apply" style="display:block;margin-top:12px;padding:14px;text-align:center;line-height:1.4">補助金用のお見積もりを頼む</a></section>
 
   <section class="sec"><h2 class="lp-h">よくある質問</h2><div class="qa">
     <details><summary>設置に来てもらえますか？</summary><p>来なくても大丈夫です。SIMの差し込み、設定、お店のページの登録まで、こちらで済ませてからお届けします。お客様は、コンセントに挿して棚に向けて置くだけです。置いた日に、こちらで映り方を見ながら、向きをLINEでご案内します。</p></details>
