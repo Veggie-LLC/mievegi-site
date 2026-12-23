@@ -352,8 +352,8 @@ const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(d
 const storageUrl = (path, bust) => `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(path)}?alt=media${bust ? '&t=' + bust : ''}`;
 // お店の写真は、小さい写し（ph/）があればそれを使う
 let PH = {};
-const phP = fetch('ph/index.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : {}).then(j => { PH = j || {}; }).catch(() => {});
-const photoUrl = p => PH[p] ? 'ph/' + PH[p] : storageUrl(p);
+const phP = fetch('https://veggie-llc.github.io/mievegi-test/ph/index.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : {}).then(j => { PH = j || {}; }).catch(() => {});
+const photoUrl = p => PH[p] ? 'https://veggie-llc.github.io/mievegi-test/ph/' + PH[p] : storageUrl(p);
 const STATUS_URL = 'https://raw.githubusercontent.com/Veggie-LLC/mievegi-test/status/status.json'; // 画像の更新時刻（サーバー側で定期確認）
 const LIVE_API = 'https://mievegi-api.pages.dev/'; // 開いた瞬間に画像の更新時刻を調べる（Cloudflare）
 // 自社カメラサーバー（ソリッドのSIMカメラ → KAGOYA VPS → 顔モザイク → latest.jpg）
