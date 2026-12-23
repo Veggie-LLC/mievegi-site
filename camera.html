@@ -280,6 +280,37 @@ input,select.f{min-height:48px;padding:0 12px;border:1px solid var(--line);borde
 }
 @media (min-width:1200px){.list{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
+
+/* 見えベジらしさ：大事なボタンを「値札」の形に（左が三角にとがって、穴があいている） */
+.pill,.btn,.lp-sticky{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);border-radius:0 8px 8px 0!important;padding-left:26px}
+.btn,.lp-sticky{position:relative}
+.btn::before,.lp-sticky::before{content:"";position:absolute;left:14px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--bg)}
+.pill::before{margin-left:2px}
+/* かわいさ：値札が少し傾いて、ふれると揺れる */
+.pill{transform:rotate(-2deg);transform-origin:12px 50%;transition:transform .2s}
+@keyframes yure{0%,100%{transform:rotate(-2deg)}30%{transform:rotate(3deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(1deg)}}
+.pill:hover,.pill:focus-visible{animation:yure .6s ease}
+.btn:active,.lp-sticky:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.pill:hover{animation:none}}
+
+
+/* ワクワク感：野菜の小さなイラスト */
+:root{--v1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M20%2012c5%200%207%203%206%207L21%2037c-.4%201.3-1.6%201.3-2%200L14%2019c-1-4%201-7%206-7z%22%20fill%3D%22%23f08a2c%22%2F%3E%3Cpath%20d%3D%22M16%2020h4M17%2026h3M23%2023h-3%22%20stroke%3D%22%23c9661a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M20%2012c-1-5-5-8-8-7%201%203%204%206%208%207zm0%200c1-5%205-8%208-7-1%203-4%206-8%207zm0%200c0-5%200-9%200-10%22%20stroke%3D%22%233f9b4f%22%20stroke-width%3D%222.4%22%20fill%3D%22%235cb46a%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");--v2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2223%22%20r%3D%2213%22%20fill%3D%22%23e8503a%22%2F%3E%3Cellipse%20cx%3D%2215%22%20cy%3D%2219%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M20%2011l3%204%205-1-3%204M20%2011l-3%204-5-1%203%204M20%2011v-4%22%20stroke%3D%22%233f9b4f%22%20stroke-width%3D%222.4%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");--v3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M14%2016h12c1%209-2%2017-6%2021-4-4-7-12-6-21z%22%20fill%3D%22%23f6f2e8%22%20stroke%3D%22%23d9d0bd%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M20%2016c-2-5-6-8-9-8%201%204%205%207%209%208zm0%200c2-5%206-8%209-8-1%204-5%207-9%208zm0%200V5%22%20stroke%3D%22%233f9b4f%22%20stroke-width%3D%222.4%22%20fill%3D%22%237cc28e%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");--v4:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M8%2032C8%2016%2018%208%2033%208c0%2016-9%2024-25%2024z%22%20fill%3D%22%235cb46a%22%2F%3E%3Cpath%20d%3D%22M9%2031L28%2013%22%20stroke%3D%22%232f7a40%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.lp-h::before{content:"";display:inline-block;width:26px;height:26px;margin-right:8px;vertical-align:-5px;background:var(--v1) center/contain no-repeat}
+.sec:nth-of-type(4n+1) .lp-h::before{background-image:var(--v2)}.sec:nth-of-type(4n+2) .lp-h::before{background-image:var(--v3)}.sec:nth-of-type(4n+3) .lp-h::before{background-image:var(--v4)}
+.lp-hero,.hero{position:relative;overflow:hidden}
+.lp-hero::after,.hero::after{content:"";position:absolute;right:10px;bottom:8px;width:120px;height:44px;pointer-events:none;opacity:.95;
+  background:var(--v1) 0 100%/40px no-repeat,var(--v2) 50% 0/36px no-repeat,var(--v3) 100% 100%/40px no-repeat;animation:poko 3.6s ease-in-out infinite}
+.hero::after{bottom:auto;top:14px;right:14px}
+@keyframes poko{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.lp-hero::after,.hero::after{animation:none}}
+
+.lp3{display:grid;gap:10px}@media(min-width:760px){.lp3{grid-template-columns:repeat(3,1fr)}}
+.lp3c{position:relative;padding:18px 16px 16px;border-radius:14px;background:var(--kraft);border:1px solid var(--line)}
+.lp3c b{display:block;font-size:17px;margin:8px 0 4px}.lp3c p{margin:0;font-size:14px;color:var(--sub);line-height:1.7}
+.lp3c .lp-ic{display:inline-flex;color:var(--leaf)}
+.lp3t{position:absolute;top:14px;right:0;padding:3px 12px 3px 18px;font-size:12px;font-weight:700;color:#fff;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
+.c1 .lp3t{background:#e0462c}.c2 .lp3t{background:#2f7fb8}.c3 .lp3t{background:#1f5a32}
 </style>
 <script src="japanese-holidays.min.js"></script>
 <script src="stores.js"></script>
@@ -1043,7 +1074,8 @@ const ICON = {
   drop: '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
   wide: '<path d="M3 17a12 12 0 0 1 18 0 M12 17l-7-9 M12 17l7-9 M12 17V6"/>',
   roof: '<path d="M3 11l9-7 9 7 M6 9.5V20h12V9.5"/>',
-  cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>'
+  cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 };
 const ico = (k, size = 28) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
@@ -1082,9 +1114,17 @@ function mievegiView() {
       <div><span class="lp-num">3</span><span class="lp-ic">${ico('phone', 40)}</span><b>すぐ見える</b><span>向きはLINEでご案内</span></div>
     </div></section>
 
+  <section class="sec" id="three"><h2 class="lp-h">1台で、3つの役割</h2>
+    <div class="lp3">
+      <div class="lp3c c1"><span class="lp3t">集客</span><span class="lp-ic">${ico('tag', 30)}</span><b>「見てから来る」お客さんに</b><p>「新入荷」の札で呼んで、♡で常連に。</p></div>
+      <div class="lp3c c2"><span class="lp3t">分析</span><span class="lp-ic">${ico('chart', 30)}</span><b>売場が数字でわかる</b><p>見られた回数と、よく見られる曜日。</p></div>
+      <div class="lp3c c3"><span class="lp3t">安心</span><span class="lp-ic">${ico('shield', 30)}</span><b>AIモザイク＋防犯録画</b><p>配信は顔に自動でモザイク。SDカードを入れれば防犯カメラにも。</p></div>
+    </div>
+    <a class="lp-livelink" href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener">動画で見る（Instagram）→</a></section>
+
   <section class="sec"><h2 class="lp-h">できること</h2>
     <div class="lp-feat">
-      ${[['refill', '補充のタイミングがわかる'], ['people', '見てから来てくれる'], ['tag', '「新入荷」の札を立てる'], ['home', 'お店のページ付き'], ['chart', '見られた回数がわかる'], ['shield', '顔はモザイクで配信・SDで防犯録画も']]
+      ${[['refill', '補充のタイミングがわかる'], ['people', '見てから来てくれる'], ['home', 'お店のページ付き'], ['clock', '営業時間で自動切替']]
         .map(([k, t]) => `<div><span class="lp-ic">${ico(k, 30)}</span><b>${t}</b></div>`).join('')}
     </div>
     ${live ? `<a class="lp-livelink" href="#store-${live.id}">いま映っている、実際の売場を見る →</a>` : ''}</section>
