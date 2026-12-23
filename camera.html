@@ -326,6 +326,8 @@ html.embed .hero::after{display:none!important}
 html.embed .peek .cap,html.embed .peek .cap b{color:#16201a!important}
 </style>
 <script>if(new URLSearchParams(location.search).get('embed')==='peek')document.documentElement.classList.add('embed');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77NX7ZXLL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Q77NX7ZXLL');</script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -337,7 +339,7 @@ html.embed .peek .cap,html.embed .peek .cap b{color:#16201a!important}
   <div>見えベジ ／ 運営：Veggie株式会社</div>
   <nav><a href="./">見えベジ（近日公開）</a><a href="camera.html">見えベジカム</a><a href="https://www.veggiejapan.com/">運営会社</a></nav>
   <div style="margin-top:6px">お問い合わせ：info@veggiejapan.com</div>
-  <div style="margin-top:8px;font-size:12px"><a href="https://www.veggiejapan.com/tokushoho.html">特定商取引法に基づく表記</a>　<a href="https://docs.google.com/document/d/1-iEbkh0vGpKU9Lza1iSMR4xVcvpbLMOvKLxCqj1vnbk/edit?usp=sharing">プライバシーポリシー</a>　<a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener">Instagram</a></div>
+  <div style="margin-top:8px;font-size:12px"><a href="https://www.veggiejapan.com/tokushoho.html">特定商取引法に基づく表記</a>　<a href="https://docs.google.com/document/d/1-iEbkh0vGpKU9Lza1iSMR4xVcvpbLMOvKLxCqj1vnbk/edit?usp=sharing">プライバシーポリシー</a>　<a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener">Instagram</a><br>このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。</div>
   <div style="margin-top:10px"><a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener" aria-label="見えベジのInstagram" style="display:inline-flex;align-items:center;gap:8px;min-height:44px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@mievegi</a></div>
 </footer>
 
@@ -348,6 +350,10 @@ const PROJECT = 'veggielcc-production';
 const BUCKET = 'veggielcc-production.appspot.com';
 const FS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
 const storageUrl = (path, bust) => `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(path)}?alt=media${bust ? '&t=' + bust : ''}`;
+// お店の写真は、小さい写し（ph/）があればそれを使う
+let PH = {};
+const phP = fetch('ph/index.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : {}).then(j => { PH = j || {}; }).catch(() => {});
+const photoUrl = p => PH[p] ? 'ph/' + PH[p] : storageUrl(p);
 const STATUS_URL = 'https://raw.githubusercontent.com/Veggie-LLC/mievegi-test/status/status.json'; // 画像の更新時刻（サーバー側で定期確認）
 const LIVE_API = 'https://mievegi-api.pages.dev/'; // 開いた瞬間に画像の更新時刻を調べる（Cloudflare）
 // 自社カメラサーバー（ソリッドのSIMカメラ → KAGOYA VPS → 顔モザイク → latest.jpg）
@@ -544,7 +550,7 @@ const km = (a, b) => { const r = x => x*Math.PI/180, R = 6371; const dl = r(b.la
 const isLiveNow = s => cameraShots(s, state.bust).shots.some(x => x.live);
 const small = u => window.MIEVEGI_CAMS && MIEVEGI_CAMS.thumb ? MIEVEGI_CAMS.thumb(u) : u;
 const shotHtml = (s, sh, kind, i = 0) => sh.closed && s.photos && s.photos.length
-  ? `<div class="shot"><img src="${esc(storageUrl(s.photos[i % s.photos.length]))}" alt="${esc(s.name)}の写真" loading="lazy"><p class="tag closed">${(() => { const n = nextOpen(s); return n ? `次は${n.label}` : '本日の営業は終了'; })()}</p><p class="tag kind">${kind}</p></div>`
+  ? `<div class="shot"><img src="${esc(photoUrl(s.photos[i % s.photos.length]))}" alt="${esc(s.name)}の写真" loading="lazy"><p class="tag closed">${(() => { const n = nextOpen(s); return n ? `次は${n.label}` : '本日の営業は終了'; })()}</p><p class="tag kind">${kind}</p></div>`
   : sh.maint ? `<div class="shot maint" role="img" aria-label="${esc(s.name)}のカメラは${sh.prep ? '準備中' : '調整中'}です"><div class="mbox"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="#1f5a32" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="#1f5a32" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12h5" stroke="#e0462c" stroke-width="1.8" stroke-linecap="round"/></svg><b>${sh.prep ? 'カメラは準備中です' : 'ただいまカメラの調整中です'}</b><span>${sh.prep ? 'まもなく売場が見られるようになります' : '売場は通常どおり営業しています'}</span></div><p class="tag kind">${kind}</p></div>`
   : `<div class="shot"><img src="${esc(small(sh.src))}" alt="${esc(s.name)}の売場" loading="lazy" decoding="async">${sh.live ? tagsHtml(s.id, i) : ''}
   ${sh.sample ? '<p class="tag live" style="background:#5d655f">売場の見本（テスト）</p>' : sh.live ? '<p class="tag live"><span class="dot">●</span> LIVE</p>' : ''}<p class="tag kind">${kind}</p>${sh.updated && sh.src && !sh.src.includes(encodeURIComponent(CLOSED_IMG)) ? `<p class="tag time">${imgTime(sh.updated)}</p>` : ''}</div>`;
@@ -656,17 +662,17 @@ function nightHtml(where) {
     .sort((a, b) => (b[1].storyAt || '').localeCompare(a[1].storyAt || ''));
   if (!st.length && !fs.length && !state.devStory) return '';
   const farmer = fs.map(([id, o]) => { const s = state.stores.find(x => x.id === id), isNew = o.storyAt && Date.now() - Date.parse(o.storyAt) < 3 * 864e5;
-    return `<a class="story" href="#store-${esc(id)}">${s.photos && s.photos[0] ? `<img src="${esc(storageUrl(s.photos[0]))}" alt="" loading="lazy">` : ''}
+    return `<a class="story" href="#store-${esc(id)}">${s.photos && s.photos[0] ? `<img src="${esc(photoUrl(s.photos[0]))}" alt="" loading="lazy">` : ''}
       <div>${isNew ? '<span class="when" style="background:#e0462c;color:#fff;margin:0 0 6px">新しい話</span>' : ''}<b>${esc(o.title || s.name)}</b><p>${esc(o.story)}</p><span class="when">${esc(s.name)}</span></div></a>`; }).join('');
   return `<section class="night">${night && timeSlot() === 'night' ? '<h2>農家さんの話</h2>' : '<h2>農家さんの話</h2>'}
-    <div class="stories">${farmer}${devStoryHtml()}${st.map(s => { const n = nextOpen(s); return `<a class="story" href="#store-${esc(s.id)}"><img src="${esc(storageUrl(s.photos[0]))}" alt="" loading="lazy">
+    <div class="stories">${farmer}${devStoryHtml()}${st.map(s => { const n = nextOpen(s); return `<a class="story" href="#store-${esc(s.id)}"><img src="${esc(photoUrl(s.photos[0]))}" alt="" loading="lazy">
       <div><b>${esc(s.name)}</b><p>${esc(s.description)}</p>${n ? `<span class="when">${esc(n.label)}見られます</span>` : ''}</div></a>`; }).join('')}</div></section>`;
 }
 /* 次に出す売場の写真のURL（先に読み込んでおくため） */
 function peekSrc(n) {
   const live = state.stores.filter(isLiveNow);
   if (live.length) { const s = live[n % live.length], sh = cameraShots(s, state.bust).shots.find(x => x.live); return sh && sh.src; }
-  const st = storyStores(); if (st.length) { const s = st[n % st.length]; return s.photos && s.photos[0] ? storageUrl(s.photos[0]) : ''; }
+  const st = storyStores(); if (st.length) { const s = st[n % st.length]; return s.photos && s.photos[0] ? photoUrl(s.photos[0]) : ''; }
   return '';
 }
 const peekCache = {};
@@ -683,7 +689,7 @@ function peekHtml() {
   const st = storyStores();
   if (st.length) {
     const s = st[(state.peek || 0) % st.length], n = nextOpen(s), first = earliest();
-    return `<a class="peek" href="#store-${esc(s.id)}"><div class="ph"><img src="${esc(storageUrl(s.photos[0]))}" alt="${esc(s.name)}の写真"><p class="lv" style="background:#18241b">今夜は、農家さんの話を。</p></div>
+    return `<a class="peek" href="#store-${esc(s.id)}"><div class="ph"><img src="${esc(photoUrl(s.photos[0]))}" alt="${esc(s.name)}の写真"><p class="lv" style="background:#18241b">今夜は、農家さんの話を。</p></div>
       <p class="cap"><b>${esc(s.name)}</b>　${esc(s.description.slice(0, 60))}${s.description.length > 60 ? '…' : ''}</p>
       ${first ? `<p class="cap" style="margin-top:6px">明日いちばん早く見られるのは <b>${esc(first.s.name)}</b>（${esc(first.n.label)}）</p>` : ''}</a>`;
   }
@@ -1039,7 +1045,7 @@ async function loadProf(id) {
 function profHtml(s, pf) {
   const own = !!ownerKey(s.id), ed = k => own ? `<button type="button" class="edbtn sm" data-ed="${k}">✏️ 直す</button>` : '';
   const intro = (pf && pf.intro) || s.description || '', story = pf && pf.story, title = pf && pf.title, face = pf && pf.face, maker = pf && pf.maker;
-  const photos = (pf && pf.photos && pf.photos.length ? pf.photos : (s.photos || []).map(storageUrl)).slice(0, 9);
+  const photos = (pf && pf.photos && pf.photos.length ? pf.photos : (s.photos || []).map(photoUrl)).slice(0, 9);
   const L = (pf && pf.links) || {}, ok = u => /^https?:\/\//.test(u || '');
   const links = [[L.instagram, 'Instagram'], [L.line, 'LINE'], [L.web, 'ホームページ・通販']].filter(([u]) => ok(u));
   const when = pf && pf.storyAt ? (d => `${d.getMonth() + 1}月${d.getDate()}日`)(new Date(pf.storyAt)) : '';
@@ -1237,6 +1243,7 @@ function mievegiView() {
         お名前: v('nm'), 直売所: v('sh'), 種別: WHO || '', 地域: v('ad'), 台数: v('qty'), 機種: v('mdl'), 電話: v('tel'), メール: v('ml'), 電波: v('sig'), ご相談: v('msg') }) }).catch(() => {});
       form.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = true);
       bt.textContent = '送りました';
+      if (window.gtag) gtag('event', 'generate_lead', { form: 'camera_moushikomi' });
       ok.innerHTML = '<b>ありがとうございます。受け付けました。</b><br>2営業日以内に、Veggie株式会社からご連絡します。';
       ok.classList.add('on');
     } catch (err) {
@@ -1314,6 +1321,7 @@ async function load(withStatus = true) {
   const res = await fetch(`${FS}:batchGet`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ documents: ids.map(id => `projects/${PROJECT}/databases/(default)/documents/directSales/${id}`) }) });
   const rows = await res.json();
+  await Promise.race([phP, new Promise(r => setTimeout(r, 1500))]);
   const byId = {};
   for (const r of rows) { if (!r.found) continue; const f = r.found.fields || {}, o = {}; for (const [k, y] of Object.entries(f)) o[k] = val(y);
     const id = r.found.name.split('/').pop();
