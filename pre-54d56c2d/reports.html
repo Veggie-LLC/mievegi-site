@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>見えベジ 運営の管理画面 報告</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Crect x='4' y='4' width='68' height='68' rx='18' fill='%231f5a32'/%3E%3Cpath d='M38 58 V36' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z' fill='%23fff'/%3E%3Cpath d='M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z' fill='%23cfe5c6'/%3E%3Ccircle cx='60' cy='16' r='10' fill='%23e0462c' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18241b;--sub:#4d5b50;--green:#1f5a32;--red:#b8321b;--orange:#9a4f00;--line:#e3ddd0;--bg:#f7f4ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif}
+.test{background:#fff4cc;color:#5a4500;font-size:13px;text-align:center;padding:6px 12px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:"Kiwi Maru",serif;font-size:20px}
+.logo b{font-weight:500;color:var(--green)}.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;color:var(--sub)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #d5cdbd;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;background:#fff}
+nav a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+section{background:#fff;border-radius:14px;padding:16px 18px}
+h2{margin:0 0 8px;font-size:17px}
+.rep{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #efe9dc}
+.rep:first-of-type{border-top:0}
+.rep .memo{margin:6px 0 0;padding:8px 12px;border-radius:8px;background:#f4efe3}
+.badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;font:700 14px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.solid{border:0;background:var(--green);color:#fff}.line{border:1.5px solid var(--green);background:#fff;color:var(--green)}
+.note{margin:0;font-size:13px;color:var(--sub)}
+button:focus-visible,a:focus-visible{outline:3px solid #e0462c;outline-offset:2px}
+.addf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.addf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#5d655f}.addf label.w{grid-column:1/-1}.addf input{min-height:44px;font:15px 'Zen Kaku Gothic New',sans-serif;border:1px solid #b9b2a4;border-radius:10px;padding:0 10px}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo"><svg width="28" height="28" viewBox="0 0 76 76" aria-hidden="true"><rect x="4" y="4" width="68" height="68" rx="18" fill="#1f5a32"/><path d="M38 58 V36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z" fill="#fff"/><path d="M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z" fill="#cfe5c6"/><circle cx="60" cy="16" r="10" fill="#e0462c" stroke="#fff" stroke-width="4"/></svg><span>見え<b>ベジ</b></span><small>運営の管理画面</small></span>
+  <nav><a href="admin.html">カメラの稼働</a><a href="reports.html" aria-current="page">直売所からの報告</a></nav>
+</header>
+<main id="app"><p class="note">読み込み中…</p></main>
+<script src="mv-db.js?v=1"></script>
+<script src="cams.js?v=6"></script>
+<script>
+{
+const { auth, db, esc, fmt } = DEV;
+const app = document.getElementById('app');
+const ST = { new: ['未対応', 'var(--red)'], working: ['対応中', 'var(--orange)'], done: ['解決済み', 'var(--green)'] };
+const S = { cams: {}, camTimes: {}, camMsg: '', hidden: [], hideMsg: '', hideId: (location.hash.match(/hide=([^&]+)/) || [])[1] || '', notices: {}, noteMsg: '', user: null, admin: false, reports: [], maint: [], links: [], stores: [], msg: '', unsub: null };
+
+function render() {
+  if (!S.user) {
+    app.innerHTML = `<section><h2>ログイン</h2><p class="note" style="margin-bottom:10px">運営用のパスワードを入れてください。</p>
+      <form id="loginF"><input type="text" name="username" value="mievegi" autocomplete="username" hidden><input id="pw" type="password" autocomplete="current-password" aria-label="パスワード" style="width:100%;max-width:320px;min-height:48px;font-size:16px;padding:0 12px;border:1px solid #b9b2a4;border-radius:8px;margin-bottom:10px"><br><button class="btn solid" type="submit">ログイン</button></form>${S.msg ? `<p class="note" style="color:var(--red)">${esc(S.msg)}</p>` : ''}</section>`;
+    return;
+  }
+  if (!S.admin) {
+    app.innerHTML = `<section><h2>このアカウントは管理者ではありません</h2><p class="note">ログイン中：${esc(S.user.email)}</p>
+      <p class="note">テスト用のデータベースで、このアカウントを管理者にする設定をVeggie側で行います。</p><button class="btn line" id="logout" style="margin-top:10px">ログアウト</button></section>`;
+    return;
+  }
+  const open = S.reports.filter(r => r.status !== 'done');
+  const repHtml = r => `<div class="rep"><div style="flex:1 1 320px;min-width:0">
+      <p style="margin:0;font-weight:700;font-size:16px">${esc(r.storeName)}<span class="badge" style="background:${ST[r.status][1]}">${ST[r.status][0]}</span></p>
+      <p class="note">${fmt(r.createdAt)}　お客さんの画面：${r.showMaintenance ? '「調整中」を表示' : 'そのまま'}</p>
+      ${r.note ? `<p class="memo">「${esc(r.note)}」</p>` : ''}</div>
+      <div class="btns">${r.status === 'new' ? `<button class="btn line" data-st="working" data-id="${esc(r.id)}">対応中にする</button>` : ''}
+      ${r.status !== 'done' ? `<button class="btn solid" data-st="done" data-id="${esc(r.id)}">解決済みにする</button>` : ''}</div></div>`;
+  const apps = S.apps || [], appNew = apps.filter(a => a.status !== 'done');
+  const AST = { new: ['新着', '#e0462c'], contacted: ['連絡済み', '#c48a00'], done: ['完了', '#5d655f'] };
+  const appHtml = a => `<div class="rep"><div style="flex:1 1 320px;min-width:0">
+      <p style="margin:0;font-weight:700;font-size:16px">${esc(a.shop)}<span class="badge" style="background:${(AST[a.status] || AST.new)[1]}">${(AST[a.status] || AST.new)[0]}</span></p>
+      <p class="note">${fmt(a.createdAt)}　${esc(a.name)}様　${esc(a.area || '')}　${esc(a.model || '')} ${esc(a.qty || '')}</p>
+      <p class="note">${a.tel ? `電話：<a href="tel:${esc(a.tel)}">${esc(a.tel)}</a>　` : ''}${a.mail ? `メール：<a href="mailto:${esc(a.mail)}">${esc(a.mail)}</a>` : ''}</p>
+      ${a.message ? `<p class="memo">「${esc(a.message)}」</p>` : ''}</div>
+      <div class="btns">${a.status === 'new' ? `<button class="btn line" data-ast="contacted" data-aid="${esc(a.id)}">連絡済みにする</button>` : ''}
+      ${a.status !== 'done' ? `<button class="btn solid" data-ast="done" data-aid="${esc(a.id)}">完了にする</button>` : ''}</div></div>`;
+  app.innerHTML = `
+    ${S.msg ? `<p class="note" style="color:var(--red)">${esc(S.msg)}</p>` : ''}
+    <section style="border:2px solid ${appNew.length ? '#1f5a32' : 'transparent'}"><h2>カメラの申し込み・相談（${appNew.length}件）</h2>
+      ${appNew.length ? appNew.map(appHtml).join('') : '<p class="note">いまは新しい申し込みはありません。</p>'}</section>
+    <section style="border:2px solid ${open.length ? '#e0462c' : 'transparent'}"><h2>未対応・対応中の報告（${open.length}件）</h2>
+      ${open.length ? open.map(repHtml).join('') : '<p class="note">いまは報告がありません。</p>'}</section>
+    <section><h2>「調整中」を表示している直売所（${S.maint.length}店）</h2>
+      ${S.maint.length ? S.maint.map(d => `<div class="rep"><div><p style="margin:0;font-weight:700">${esc(d.name)}</p><p class="note">${d.since ? fmt(d.since) + 'から' : ''}</p></div>
+        <div class="btns"><button class="btn line" data-off="${esc(d.id)}">表示を解除する</button></div></div>`).join('') : '<p class="note">ありません。</p>'}</section>
+    <section id="hideSec"><h2>地図から消した直売所</h2>
+      <p class="note" style="margin-bottom:8px">お客さんから「閉店している」などの知らせがメールで届いたら、メールの「地図から消すとき」のリンクを押すと、ここにIDが入ります。「地図から消す」を押すと、地図に出なくなります。</p>
+      <div class="addf"><label class="w">直売所のID（知らせのメールに書いてあります）<input id="hideId" value="${esc(decodeURIComponent(S.hideId))}" placeholder="例：03LCRrQ4O1Ac5bcnnozW"></label></div>
+      <div class="btns" style="margin-top:6px"><button class="btn solid" data-hide="add">地図から消す</button></div>
+      ${S.hidden.length ? `<p class="note" style="margin-top:10px">いま地図から消している直売所：${S.hidden.length}か所</p><ul style="margin:6px 0 0;padding-left:18px">${S.hidden.map(id => `<li style="margin:4px 0">${esc(id)} <button class="btn line" style="min-height:32px;padding:0 10px;margin-left:6px" data-hide="del" data-id="${esc(id)}">地図に戻す</button></li>`).join('')}</ul>` : ''}
+      ${S.hideMsg ? `<p class="note" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef6ea;color:#1f5a32;font-weight:700">${esc(S.hideMsg)}</p>` : ''}
+    </section>
+    <section id="camSec"><h2>カメラとお店の結びつけ</h2>
+      <p class="note" style="margin-bottom:8px">見えベジカムを設置したら、ここでお店とカメラ番号を結びつけます。結びつけると、そのお店のページにカメラの写真（顔はモザイク）が5分ごとに出ます。カメラ番号は、カメラ本体のシールやViewlaのアプリに出る9けたの番号です（例：014140132）。1つのお店に2台以上あるときは「,」で区切ります。</p>
+      <div class="addf">
+        <label>お店<select id="camStore" style="min-height:44px;width:100%;font:15px 'Zen Kaku Gothic New',sans-serif;border:1px solid #b9b2a4;border-radius:10px;padding:0 8px"><option value="">（一覧から選ぶ）</option>${S.stores.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select></label>
+        <label>または お店のID（見えベジのお店のページのURLの最後）<input id="camStoreId" placeholder="例：03LCRrQ4O1Ac5bcnnozW"></label>
+        <label class="w">カメラ番号<input id="camNo" inputmode="numeric" placeholder="例：014140132"></label>
+      </div>
+      <div class="btns" style="margin-top:6px"><button class="btn solid" data-cam="add">結びつける</button></div>
+      ${Object.keys(S.cams).length ? `<p class="note" style="margin-top:10px">いま結びついているカメラ：${Object.keys(S.cams).length}店</p>` + Object.entries(S.cams).map(([id, no]) => { const nm = (S.stores.find(d => d.id === id) || {}).name || id; const tm = (no.split(',').map(n => S.camTimes[n.trim()]).filter(Boolean)[0]); return `<div class="rep"><div style="flex:1 1 320px;min-width:0"><p style="margin:0;font-weight:700">${esc(nm)}</p><p class="note">カメラ番号：${esc(no)}　${tm ? '最新の写真：' + esc(tm.replace('T', ' ').slice(0, 16)) : '<span style="color:var(--red)">まだ写真が届いていません</span>'}</p></div>
+        <div class="btns"><a class="btn line" style="display:inline-flex;align-items:center;text-decoration:none" href="./?camopen#store-${encodeURIComponent(id)}" target="_blank" rel="noopener">お店のページ</a><button class="btn line" data-cam="del" data-id="${esc(id)}">外す</button></div></div>`; }).join('') : '<p class="note" style="margin-top:8px">まだ結びついているカメラはありません。</p>'}
+      ${S.camMsg ? `<p class="note" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef6ea;color:#1f5a32;font-weight:700">${esc(S.camMsg)}</p>` : ''}
+    </section>
+    <section><h2>お知らせを出す</h2>
+      <p class="note" style="margin-bottom:8px">書いて「出す」を押すと、すぐに表示されます。消すときは「消す」を押します。</p>
+      ${[['public', '一般のお客さんへ（見えベジのトップの一番上に出ます）', '例：12月から、練馬区の直売所が3か所増えました'], ['owners', '直売所の方へ（専用リンクの画面の一番上に出ます）', '例：年末年始もカメラは動いています。休むときは「臨時休業」ボタンを押してください']].map(([k, l, ph]) => { const n = S.notices[k] || {}; return `
+      <div class="addf" style="margin-top:8px"><label class="w">${l}<textarea id="nt_${k}" maxlength="200" rows="3" placeholder="${esc(ph)}" style="width:100%;font-size:16px;padding:8px 10px;border:1px solid #b9b2a4;border-radius:8px">${esc(n.text || '')}</textarea></label>
+        <label class="w">くわしいページのURL（なくてもOK）<input id="nl_${k}" placeholder="https://..." value="${esc(n.link || '')}"></label></div>
+      <div class="btns" style="margin-top:6px"><button class="btn solid" data-notice="${k}">出す</button>${n.text ? `<button class="btn line" data-notice="${k}" data-clear="1">消す</button><span class="note" style="align-self:center">いま表示中</span>` : ''}</div>`; }).join('')}
+      ${S.noteMsg ? `<p class="note" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef6ea;color:#1f5a32;font-weight:700">${esc(S.noteMsg)}</p>` : ''}
+    </section>
+    <section><h2>お店を追加する</h2>
+      <p class="note" style="margin-bottom:8px">ここで登録したお店は、「公開する」を押すと見えベジの一覧に載ります。営業時間は、お店の方が専用リンクの画面から入れます。</p>
+      <div class="addf">
+        <label>店名<input id="a_nm" placeholder="例：〇〇農園 直売所"></label>
+        <label>都道府県<input id="a_pf" value="東京都"></label>
+        <label>市区町村<input id="a_ct" placeholder="例：練馬区"></label>
+        <label>番地など<input id="a_ad" placeholder="例：大泉町1-2-3"></label>
+        <label class="w">ひとこと紹介<input id="a_ds" placeholder="例：朝どれの葉物と季節の果物"></label>
+        <label class="w">カメラ画像のURL（あとからでも可）<input id="a_im" placeholder="https://..."></label>
+      </div>
+      <button class="btn solid" id="addstore" style="margin-top:8px">お店を追加する</button>
+      ${S.addMsg ? `<p class="note" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#eef6ea;color:#1f5a32;font-weight:700">${esc(S.addMsg)}</p>` : ''}
+      ${S.stores.filter(d => d.mine).length ? `<h3 style="font-size:15px;margin:16px 0 6px">ここで追加したお店</h3>` + S.stores.filter(d => d.mine).map(d => `<div class="rep"><div><p style="margin:0;font-weight:700">${esc(d.name)}${d.pub ? '<span class="badge" style="background:#1f5a32">公開中</span>' : '<span class="badge" style="background:#5d655f">非公開</span>'}</p><p class="note">${esc(d.addr)}</p></div>
+        <div class="btns">${d.pub ? `<button class="btn line" data-pub="${esc(d.id)}" data-v="0">非公開にする</button>` : `<button class="btn solid" data-pub="${esc(d.id)}" data-v="1">公開する</button>`}<button class="btn line" data-del="${esc(d.id)}">削除</button></div></div>`).join('') : ''}
+    </section>
+    <section><h2>直売所の専用リンク</h2>
+      <p class="note" style="margin-bottom:8px">直売所の方にはこのリンクをLINEなどで送ります。ログインは要りません。漏れたときは「無効にする」を押して、新しいリンクを発行してください。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label for="lsel" class="note">直売所</label>
+        <select id="lsel" style="min-height:44px;min-width:240px;font:15px 'Zen Kaku Gothic New',sans-serif;border:1px solid #b9b2a4;border-radius:10px;padding:0 8px">${S.stores.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('')}</select>
+        <button class="btn solid" id="issue">リンクを発行する</button></div>
+      ${S.links.map(l => `<div class="rep"><div style="flex:1 1 360px;min-width:0"><p style="margin:0;font-weight:700">${esc(l.storeName)}${l.active ? '' : '<span class="badge" style="background:#5d655f">無効</span>'}</p>
+        <p class="note" style="word-break:break-all">${esc(linkUrl(l.key))}</p><p class="note">${fmt(l.createdAt)} 発行</p></div>
+        <div class="btns">${l.active ? `<a class="btn line" style="display:inline-flex;align-items:center;text-decoration:none" href="${esc(linkUrl(l.key))}" target="_blank" rel="noopener">開く</a><button class="btn line" data-copy="${esc(l.key)}">コピー</button><button class="btn line" data-revoke="${esc(l.key)}">無効にする</button>` : ''}</div></div>`).join('')}
+    </section>
+    <section><h2>解決済み（最近20件）</h2>${S.reports.filter(r => r.status === 'done').slice(0, 20).map(repHtml).join('') || '<p class="note">ありません。</p>'}</section>
+    <p class="note">ログイン中：${esc(S.user.email)}　<button class="btn line" id="logout">ログアウト</button></p>`;
+}
+
+async function loadMaint() {
+  const snap = await db.collection('mievegiStatus').where('maintenance', '==', true).get();
+  S.maint = await Promise.all(snap.docs.map(async d => {
+    const ds = await db.doc('directSales/' + d.id).get();
+    return { id: d.id, name: ds.exists ? ds.data().name : d.id, since: d.data().since };
+  }));
+}
+async function loadLinks() {
+  const [ls, ds, nt] = await Promise.all([db.collection('ownerLinks').get(), db.collection('directSales').get(), db.collection('mievegiNotice').get().catch(() => null)]);
+  if (nt) { S.notices = {}; nt.docs.forEach(d => { S.notices[d.id] = d.data(); }); }
+  try { const h = await db.doc('mievegiHidden/map').get(); S.hidden = h.exists ? (h.data().ids || []) : []; } catch (e) {}
+  try { const c = await db.doc('mievegiCams/map').get(); S.cams = c.exists ? (c.data().cams || {}) : {}; } catch (e) {}
+  camTimes();
+  S.links = ls.docs.map(d => ({ key: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+  if (ds) S.stores = ds.docs.map(d => ({ id: d.id, name: d.data().name || d.id, pub: d.data().mievegiPublished === true, mine: !!d.data().mievegiCreated, addr: `${d.data().city || ''}${d.data().otherCityAddress || ''}` })).sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+}
+// 自社カメラサーバーから各カメラの最新の撮影時刻を読む
+async function camTimes() {
+  const nos = [...new Set(Object.values(S.cams || {}).flatMap(v => String(v).split(',').map(x => x.trim()).filter(Boolean)))];
+  let changed = false;
+  await Promise.all(nos.map(async n => { try { const r = await fetch(MIEVEGI_CAMS.statusUrl(n) + '?t=' + Date.now()); if (r.ok) { const j = await r.json(); if (S.camTimes[n] !== j.updated) { S.camTimes[n] = j.updated; changed = true; } } } catch (e) {} }));
+  if (changed) render();
+}
+const linkUrl = key => new URL('owner.html#k=' + key, location.href).href;
+function newKey() { const a = new Uint8Array(24); crypto.getRandomValues(a); return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function watch() {
+  if (S.unsub) S.unsub();
+  S.unsub = db.collection('cameraReports').orderBy('createdAt', 'desc').limit(100).onSnapshot(async snap => {
+    S.reports = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    try { await loadMaint(); } catch (e) {}
+    try { await loadLinks(); } catch (e) {}
+    try { const a = await db.collection('cameraApplications').orderBy('createdAt', 'desc').limit(100).get(); S.apps = a.docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { S.apps = []; }
+    render();
+  }, err => { S.msg = '報告を読み込めませんでした。（' + err.code + '）'; render(); });
+}
+
+app.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.cam) {
+    const add = t.dataset.cam === 'add';
+    let id = add ? (document.getElementById('camStoreId').value.trim() || document.getElementById('camStore').value) : t.dataset.id;
+    if (add && id) { const m = id.match(/store-([A-Za-z0-9]+)/); if (m) id = m[1];
+      const norm = x => String(x || '').replace(/[\s（）()]|テスト店/g, '');
+      if (!/^[A-Za-z0-9]{15,40}$/.test(id)) { const hit = S.stores.find(d => norm(d.name) === norm(id)); if (hit) id = hit.id; }
+      if (!/^[A-Za-z0-9]{15,40}$/.test(id)) { S.camMsg = 'お店が見つかりません。一覧から選ぶか、お店のページのURLの最後の英数字（IDといいます）を入れてください。'; render(); return; } }
+    const no = add ? MIEVEGI_CAMS.ids(document.getElementById('camNo').value).join(',') : '';
+    if (!id) { S.camMsg = 'お店を選ぶか、お店のIDを入れてください。'; render(); return; }
+    if (add && !no) { S.camMsg = 'カメラ番号（数字）を入れてください。'; render(); return; }
+    if (!add && !confirm('このお店からカメラを外しますか？')) return;
+    const next = {}; for (const [k, v] of Object.entries(S.cams)) if (/^[A-Za-z0-9]{15,40}$/.test(k)) next[k] = v; if (add) next[id] = no; else delete next[id];
+    t.disabled = true;
+    try { await db.doc('mievegiCams/map').set({ cams: next, updatedAt: DEV.now() }); S.cams = next;
+      const nm = (S.stores.find(d => d.id === id) || {}).name || id;
+      S.camMsg = add ? nm + ' にカメラ ' + no + ' を結びつけました。' : nm + ' からカメラを外しました。'; camTimes(); }
+    catch (err) { S.camMsg = '保存できませんでした。（' + err.code + '）'; }
+    render(); return; }
+  if (t.dataset && t.dataset.hide) {
+    const add = t.dataset.hide === 'add', id = add ? document.getElementById('hideId').value.trim() : t.dataset.id;
+    if (!id) { S.hideMsg = '直売所のIDを入れてください。'; render(); return; }
+    const next = add ? [...new Set([...S.hidden, id])] : S.hidden.filter(x => x !== id);
+    t.disabled = true;
+    try { await db.doc('mievegiHidden/map').set({ ids: next, updatedAt: DEV.now() }); S.hidden = next; S.hideId = '';
+      S.hideMsg = add ? '地図から消しました。（' + id + '）' : '地図に戻しました。（' + id + '）'; }
+    catch (err) { S.hideMsg = '保存できませんでした。（' + err.code + '）'; }
+    render(); return; }
+  if (t.dataset && t.dataset.notice) { const k = t.dataset.notice, clear = !!t.dataset.clear;
+    const text = clear ? '' : document.getElementById('nt_' + k).value.trim().slice(0, 200);
+    let link = clear ? '' : document.getElementById('nl_' + k).value.trim().slice(0, 300); if (link && !/^https?:\/\//.test(link)) link = 'https://' + link;
+    if (!clear && !text) { S.noteMsg = 'お知らせの文を入れてください。'; render(); return; }
+    t.disabled = true; t.textContent = '保存中…';
+    try { await db.doc('mievegiNotice/' + k).set({ text, link, updatedAt: DEV.now() }); S.notices[k] = { text, link };
+      S.noteMsg = clear ? 'お知らせを消しました。' : (k === 'public' ? '一般のお客さんへのお知らせを出しました。見えベジのトップに出ています。' : '直売所の方へのお知らせを出しました。専用リンクの画面に出ています。'); }
+    catch (err) { S.noteMsg = '保存できませんでした。（' + err.code + '）'; }
+    render(); return; }
+  if (t.id === 'logout') DEV.logout();
+  if (t.dataset.st) {
+    try { await db.doc('cameraReports/' + t.dataset.id).update({ status: t.dataset.st, updatedAt: DEV.now() }); S.msg = ''; }
+    catch (err) { S.msg = '更新できませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.dataset.ast) {
+    try { await db.doc('cameraApplications/' + t.dataset.aid).update({ status: t.dataset.ast }); const a = (S.apps || []).find(x => x.id === t.dataset.aid); if (a) a.status = t.dataset.ast; S.msg = ''; render(); }
+    catch (err) { S.msg = '更新できませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.id === 'addstore') {
+    if (t.disabled) return;
+    const g = id => document.getElementById(id).value.trim();
+    if (!g('a_nm') || !g('a_ct')) { S.msg = '店名と市区町村を入れてください。'; render(); return; }
+    const none = { inputType: '4', dayHour: { start: '', end: '' }, showCamera: { start: '', end: '' } };
+    const bh = {}; ['sunday','monday','tuesday','wednesday','thursday','friday','saturday','publicHoliday'].forEach(k => bh[k] = none);
+    t.disabled = true; t.textContent = '追加しています…';
+    try {
+      await db.collection('directSales').add({ name: g('a_nm'), prefecture: g('a_pf'), city: g('a_ct'), otherCityAddress: g('a_ad'), description: g('a_ds'),
+        realtimeview: { imagePath: g('a_im') }, businessHours: bh, mievegiPublished: false, mievegiCreated: DEV.now() });
+      S.msg = ''; S.addMsg = `「${g('a_nm')}」を追加しました。下の「公開する」を押すと一覧に載ります。`; await loadLinks(); render();
+    } catch (err) { S.addMsg = '追加できませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.dataset.pub) {
+    if (t.disabled) return;
+    t.disabled = true; t.textContent = '切り替えています…';
+    const on = t.dataset.v === '1', st = S.stores.find(d => d.id === t.dataset.pub);
+    try { await db.doc('directSales/' + t.dataset.pub).update({ mievegiPublished: on }); await loadLinks();
+      S.addMsg = `「${st ? st.name : ''}」を${on ? '公開しました。見えベジの一覧に載っています' : '非公開にしました'}。`; render(); }
+    catch (err) { S.addMsg = '切り替えできませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.dataset.del) {
+    const st = S.stores.find(d => d.id === t.dataset.del);
+    if (!confirm(`「${st ? st.name : ''}」を削除します。元に戻せません。よろしいですか？`)) return;
+    try { await db.doc('directSales/' + t.dataset.del).delete(); await loadLinks(); S.addMsg = `「${st ? st.name : ''}」を削除しました。`; render(); }
+    catch (err) { S.addMsg = '削除できませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.id === 'issue') {
+    const id = document.getElementById('lsel').value, st = S.stores.find(x => x.id === id);
+    try { await db.doc('ownerLinks/' + newKey()).set({ directSaleId: id, storeName: st ? st.name : id, active: true, createdAt: DEV.now() }); await loadLinks(); S.msg = ''; render(); }
+    catch (err) { S.msg = '発行できませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText(linkUrl(t.dataset.copy)); t.textContent = 'コピーしました'; } catch (err) {} }
+  if (t.dataset.revoke) {
+    try { await db.doc('ownerLinks/' + t.dataset.revoke).update({ active: false }); await loadLinks(); render(); }
+    catch (err) { S.msg = '無効にできませんでした。（' + err.code + '）'; render(); }
+  }
+  if (t.dataset.off) {
+    try { await db.doc('mievegiStatus/' + t.dataset.off).set({ maintenance: false, since: DEV.now(), note: '' }); await loadMaint(); S.msg = ''; render(); }
+    catch (err) { S.msg = '解除できませんでした。（' + err.code + '）'; render(); }
+  }
+});
+app.addEventListener('submit', e => { if (e.target.id !== 'loginF') return; e.preventDefault(); const W = { wrong: 'パスワードが違います。', 'too-many': '回数が多すぎます。15分ほど待ってください。', 'no-password': 'パスワードがまだ決まっていません。', offline: 'サーバーにつながりません。' };
+  DEV.login(document.getElementById('pw').value).catch(err => { S.msg = W[err.code] || 'ログインできませんでした。（' + err.code + '）'; render(); }); });
+auth.onAuthStateChanged(async u => {
+  S.user = u; S.admin = false; S.msg = '';
+  if (S.unsub) { S.unsub(); S.unsub = null; }
+  if (u) {
+    try { const me = await db.doc('users/' + u.uid).get(); S.admin = me.exists && me.data().isCameraAdmin === true; } catch (e) {}
+    if (S.admin) { watch(); return; }
+  }
+  render();
+});
+}
+</script>
+</body>
+</html>
