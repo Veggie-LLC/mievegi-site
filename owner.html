@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>見えベジ 直売所の方専用ページ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Crect x='4' y='4' width='68' height='68' rx='18' fill='%231f5a32'/%3E%3Cpath d='M38 58 V36' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z' fill='%23fff'/%3E%3Cpath d='M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z' fill='%23cfe5c6'/%3E%3Ccircle cx='60' cy='16' r='10' fill='%23e0462c' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18241b;--sub:#4d5b50;--green:#1f5a32;--red:#e0462c;--line:#e3ddd0;--kraft:#f4efe3}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif}
+.test{background:#fff4cc;color:#5a4500;font-size:13px;text-align:center;padding:6px 12px}
+.wrap{max-width:480px;margin:0 auto}
+header{padding:12px 16px;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:"Kiwi Maru",serif;font-size:20px}
+.logo b{font-weight:500;color:var(--green)}.logo small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12px;color:var(--sub)}
+.store{margin:2px 0 0;font-size:17px;font-weight:700}
+main{padding:16px;display:flex;flex-direction:column;gap:14px}
+h2{margin:0;font-size:18px}
+.box{padding:12px 14px;border-radius:12px;background:#eaf3e6;display:flex;gap:8px;align-items:flex-start}
+.box.warn{background:#fdebe7}
+.box p{margin:0;font-size:14px}
+.shot{position:relative;aspect-ratio:4/3;border-radius:6px;background:#b9b2a4;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.maint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/3;border-radius:6px;background:var(--kraft);border:1px solid var(--line);text-align:center;padding:12px}
+.maint b{font-size:16px}.maint span{font-size:13px;color:var(--sub)}
+.big{width:100%;min-height:56px;border-radius:12px;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.solid{border:0;background:var(--green);color:#fff}
+.alert{border:2px solid var(--red);background:#fff;color:#b8321b}
+.ghost{border:0;background:none;color:var(--sub);min-height:48px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid #d5cdbd}
+label.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:none}
+label.chk small{display:block;font-size:13px;color:var(--sub)}
+textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #b9b2a4;font:16px "Zen Kaku Gothic New",sans-serif}
+.note{margin:0;font-size:13px;color:var(--sub)}
+select{width:100%;min-height:48px;font:16px "Zen Kaku Gothic New",sans-serif;border:1px solid #b9b2a4;border-radius:10px;padding:0 10px}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border:0;background:none;color:#6b756d;font:700 12px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.tabbar button[aria-current=page]{color:var(--green)}
+.tabbar button[aria-current=page] svg{background:#eaf3e6;border-radius:999px;padding:2px 14px;box-sizing:content-box}
+main{padding-bottom:96px}
+@media (min-width:600px){.tabbar{max-width:480px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p style="margin:0"><span class="logo"><svg width="26" height="26" viewBox="0 0 76 76" aria-hidden="true"><rect x="4" y="4" width="68" height="68" rx="18" fill="#1f5a32"/><path d="M38 58 V36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z" fill="#fff"/><path d="M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z" fill="#cfe5c6"/><circle cx="60" cy="16" r="10" fill="#e0462c" stroke="#fff" stroke-width="4"/></svg><span>見え<b>ベジ</b></span><small>直売所の方専用ページ</small></span></p>
+  <p class="store" id="storeName"></p>
+</header>
+<main id="app"><p class="note">読み込み中…</p></main>
+</div>
+<script src="mv-db.js?v=1"></script>
+<script src="tags.js?v=7"></script>
+<script src="cams.js?v=6"></script>
+<script>
+{
+const { auth, db, esc, fmt } = DEV;
+const app = document.getElementById('app');
+// 専用リンクの鍵は「#k=」のあとに入っている（サーバーには送られない部分）
+const KEY = (new URLSearchParams(location.hash.slice(1)).get('k') || '').trim();
+let savedTab = 'today'; try { savedTab = sessionStorage.getItem('mvTab') || 'today'; } catch (e) {}
+const hashTab = new URLSearchParams(location.hash.slice(1)).get('tab'); if (['today', 'post', 'stats', 'shop'].includes(hashTab)) savedTab = hashTab;
+// 「お店」タブは「お店のページ」タブにまとめた（営業時間はそのページの一番下）
+let goHours = false; if (savedTab === 'shop') { savedTab = 'post'; goHours = hashTab === 'shop'; }
+const S = { maker: '', say: null, notice: null, sayText: '', cam: 0, prevTags: [], prevDate: '', tab: savedTab, title: '', views: null, tags: [], tagEdit: null, links: {}, photos: {}, hours: null, ready: false, err: '', link: null, ds: null, st: null, story: '', mode: 'view', showImg: true, report: true, msg: '', busy: false };
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }); // 例：2026-12-02
+const todayJa = () => { const d = new Date(); return `${d.getMonth() + 1}月${d.getDate()}日`; };
+const closedToday = () => !!(S.st && S.st.closedDate === today());
+// 表示状態は毎回まるごと書く（調整中・臨時休業・メモ）
+const writeState = (patch) => db.doc('mievegiStatus/' + S.link.directSaleId).set(Object.assign({
+  maintenance: !!(S.st && S.st.maintenance), note: (S.st && S.st.note) || '', closedDate: (S.st && S.st.closedDate) || ''
+}, patch, { since: DEV.now() }));
+
+const CAM_SVG = '<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="#1f5a32" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="#1f5a32" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12h5" stroke="#e0462c" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const maintBox = '<div class="maint">' + CAM_SVG + '<b>ただいまカメラの調整中です</b><span>売場は通常どおり営業しています</span></div>';
+
+// カメラごとの画像（2台・3台の店はそれぞれ）
+function camImages(ds) {
+  const rv = ds.realtimeview || {}, t = Date.now();
+  const u = [rv.imagePath, rv.imagePath1, rv.imagePath2].map(x => (x || '').trim()).filter(Boolean);
+  if (u.length) return u.map(x => (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(x) : x) + (x.includes('?') ? '&' : '?') + 't=' + t);
+  return (ds.cameras || []).filter(c => c && c.mac).map(c => `https://cam.mievegi.com/cam/plus/${c.mac}.jpg?t=${t}`);
+}
+function camImage(ds) {
+  const rv = ds.realtimeview || {};
+  const u = [rv.imagePath, rv.imagePath1, rv.imagePath2].map(x => (x || '').trim()).find(Boolean);
+  if (u) return (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(u) : u) + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
+  const cam = (ds.cameras || []).find(c => c && c.mac);
+  if (cam) return `https://cam.mievegi.com/cam/plus/${cam.mac}.jpg?t=${Date.now()}`;
+  return null;
+}
+
+/* ===== 売場が見られた回数（今のシステムが記録している日ごとの回数を集計） ===== */
+async function loadViews() {
+  const r = await DEV.call('views?id=' + encodeURIComponent(S.link.directSaleId)), docs = r.days, sample = r.sample;   // テスト用の店は、実際の1店の数字を見本に使う
+  const day = n => new Date(Date.now() - n * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+  const sum = (a, b) => docs.filter(([d]) => d > day(a) && d <= day(b)).reduce((x, [, n]) => x + n, 0);
+  const last30 = sum(30, 0), prev30 = sum(60, 30);
+  const wk = [0, 0, 0, 0, 0, 0, 0], wc = [0, 0, 0, 0, 0, 0, 0];
+  for (const [d, n] of docs) if (d > day(84)) { const w = new Date(d + 'T12:00:00+09:00').getDay(); wk[w] += n; wc[w]++; }
+  const avg = wk.map((v, i) => wc[i] ? v / wc[i] : 0);
+  S.views = { last30, prev30, avg, sample };
+}
+function viewsView() {
+  const v = S.views; if (!v) return '';
+  const diff = v.prev30 ? Math.round((v.last30 - v.prev30) / v.prev30 * 100) : null;
+  const order = [1, 2, 3, 4, 5, 6, 0], D = ['日','月','火','水','木','金','土'];
+  const max = Math.max(1, ...v.avg), best = order.reduce((b, i) => v.avg[i] > v.avg[b] ? i : b, 1);
+  return `<section style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+    <h2>売場が見られた回数</h2>
+    <div style="padding:16px;border-radius:8px;background:#eaf3e6">
+      <p class="note" style="margin:0;color:var(--ink)">この30日で</p>
+      <p style="margin:0;font-size:40px;font-weight:700;line-height:1.2;color:var(--green)">${v.last30.toLocaleString()}<span style="font-size:18px"> 回</span></p>
+      ${diff != null ? `<p class="note" style="margin:4px 0 0;color:${diff >= 0 ? 'var(--green)' : '#b8321b'};font-weight:700">その前の30日より ${diff >= 0 ? '+' : ''}${diff}%</p>` : ''}
+    </div>
+    <p class="note" style="margin:0;color:var(--ink);font-weight:700">曜日ごとの平均（1日あたり）</p>
+    <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px">
+      ${order.map(i => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px">
+        <span style="font-size:11px;color:var(--sub)">${Math.round(v.avg[i])}</span>
+        <span style="width:100%;height:${Math.max(4, v.avg[i] / max * 80)}px;border-radius:4px 4px 0 0;background:${i === best && v.avg[best] > 0 ? 'var(--red)' : 'var(--green)'}"></span>
+        <span style="font-size:12px;font-weight:700">${D[i]}</span></div>`).join('')}
+    </div>
+    ${v.avg[best] > 0 ? `<p class="note" style="margin:0">いちばん見られているのは<b style="color:var(--ink)">${D[best]}曜日</b>です。前の日の夕方か当日の朝に品出しをして札を立てると、効果的です。</p>` : '<p class="note" style="margin:0">まだ記録がありません。カメラの画像が見られ始めると、ここに曜日ごとの回数が出ます。</p>'}
+    ${v.sample ? '<p class="note" style="margin:0">テスト用の店には記録がないので、本番の直売所1店の実際の数字を見本として表示しています。</p>' : ''}
+  </section>`;
+}
+
+/* ===== 売場の札 ===== */
+const TG = window.MIEVEGI_TAGS;
+// テスト用の店にはカメラがないので、見本の売場写真を使う（本番の公開写真・読み取りのみ）
+const SAMPLE_SHELF = 'https://cam.mievegi.com/cam/data/ph/ab6498167f02e7.jpg';
+const recentKey = () => 'mvRecent:' + S.link.directSaleId;
+function recentItems() {
+  let r = []; try { r = JSON.parse(localStorage.getItem(recentKey()) || '[]'); } catch (e) {}
+  // 前回の札の品目も候補に入れる
+  for (const t of S.prevTags.concat(S.tags)) if (t.name && !r.some(x => x.name === t.name && x.price === (t.price || ''))) r.push({ kind: t.kind === 'sold' ? 'new' : t.kind, name: t.name, price: t.price || '' });
+  return r.slice(0, 8);
+}
+function remember(t) {
+  if (!t.name) return;
+  let r = []; try { r = JSON.parse(localStorage.getItem(recentKey()) || '[]'); } catch (e) {}
+  r = [{ kind: t.kind === 'sold' ? 'new' : t.kind, name: t.name, price: t.price }].concat(r.filter(x => !(x.name === t.name && x.price === t.price))).slice(0, 8);
+  try { localStorage.setItem(recentKey(), JSON.stringify(r)); } catch (e) {}
+}
+async function saveTags(tags) {
+  await db.doc('mievegiTags/' + S.link.directSaleId).set({ tags, date: TG.today(), updatedAt: DEV.now() });
+  S.tags = tags;
+}
+function tagsView() {
+  const cams = camImages(S.ds), sample = !cams.length;
+  // テスト用の店にはカメラがないので、見本の売場写真を2台ぶん（2台目は左右反転）にして試せるようにする
+  const imgs = sample ? [SAMPLE_SHELF, SAMPLE_SHELF] : cams;
+  // 札を選ぶ欄は最初から出しておく（場所は真ん中。画像をタップすると動く）
+  // 札を選ぶ欄は最初から出す。ただし場所も種類も未選択（画面には何も立てない）
+  if (!S.tagEdit && S.tags.length < 12) S.tagEdit = { i: -1, x: null, y: null, kind: '', name: '', price: '' };
+  const c = Math.min(S.cam, imgs.length - 1), img = imgs[c], ed = S.tagEdit;
+  const ids = S.tags.map((t, i) => i).filter(i => (+S.tags[i].cam || 0) === c && !(ed && ed.i === i));
+  const mine = ids.map(i => S.tags[i]);
+  // 置く場所には、出来上がりの札そのものを薄く出す（札の下の丸が、立つ場所）
+  const placed = ed && ed.x != null;
+  const mark = placed ? `${ed.kind ? `<div style="position:absolute;inset:0;pointer-events:none;opacity:.9">${TG.html([{ x: ed.x, y: ed.y, kind: ed.kind, name: ed.name || '', price: ed.price || '' }], false).replace('class="mvtags"', 'class="mvtags" style="pointer-events:none"')}</div>` : ''}
+    <div style="position:absolute;left:${ed.x}%;top:${ed.y}%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #2f80ed;pointer-events:none"></div>` : '';
+  const camTabs = imgs.length > 1 ? `<div role="tablist" aria-label="札を立てるカメラ" style="display:grid;grid-template-columns:repeat(${imgs.length},minmax(0,1fr));gap:6px;padding:4px;background:#eef1ec;border-radius:10px">${imgs.map((_, k) => {
+      const n = S.tags.filter(t => (+t.cam || 0) === k).length;
+      return `<button type="button" role="tab" data-cam="${k}" aria-selected="${k === c}" style="min-height:44px;border:0;border-radius:8px;font:700 15px 'Zen Kaku Gothic New',sans-serif;cursor:pointer;${k === c ? 'background:#fff;color:var(--green);box-shadow:0 1px 4px rgba(0,0,0,.15)' : 'background:none;color:#6b756d'}">カメラ${k + 1}${n ? `<span style="margin-left:6px;font-size:12px;padding:1px 7px;border-radius:999px;background:${k === c ? '#eaf3e6' : '#dfe3dc'}">札${n}</span>` : ''}</button>`; }).join('')}</div>` : '';
+  let form = '';
+  if (ed) {
+    const rec = recentItems();
+    form = `<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border:1.5px solid var(--green);border-radius:8px">
+      <p style="margin:0;font-weight:700">${ed.i >= 0 ? '札を直す' : '札を置く（①種類を選ぶ → ②画像の置きたい場所をタップ → ③置く）'}</p>
+      ${ed.i < 0 ? `<p class="note" style="margin:0">${ed.x == null ? 'まだ何も立てていません。種類を選び、画像の立てたい場所をタップしてください。' : '青い丸が札の立つ場所です。もう一度タップすると動きます。'}選んだ種類をもう一度押すと、選ぶのをやめられます。</p>` : ''}
+      ${rec.length && ed.i < 0 ? `<div><p class="note" style="margin:0 0 6px;color:var(--ink);font-weight:700">前に使った品目（押すと入ります）</p><div style="display:flex;flex-wrap:wrap;gap:8px">${rec.map((r, k) => `<button type="button" data-recent="${k}" style="min-height:44px;padding:0 12px;border:1.5px solid #b9b2a4;border-radius:999px;background:#fff;font:700 14px 'Zen Kaku Gothic New',sans-serif;color:var(--ink);cursor:pointer">${esc(r.name)}${r.price ? ` <span style="font-weight:400;color:#6b756d">${esc(r.price)}</span>` : ''}</button>`).join('')}</div></div>` : ''}
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${Object.entries(TG.KINDS).map(([k, v]) =>
+        `<button type="button" data-kind="${k}" aria-pressed="${ed.kind === k}" style="min-height:48px;border-radius:8px;border:0;background:${v.bg};color:${v.fg};font:700 15px 'Zen Kaku Gothic New',sans-serif;${ed.kind === k ? 'opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 7px #2f80ed;' : ed.kind ? 'opacity:.45;' : 'opacity:1;'}">${ed.kind === k ? '✓ ' : ''}${v.label}</button>`).join('')}</div>
+      ${ed.x != null ? `<div><p class="note" style="margin:0 0 6px;color:var(--ink);font-weight:700">場所を少しずつ動かす</p>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${[['←', -1, 0, '左へ'], ['↑', 0, -1, '上へ'], ['↓', 0, 1, '下へ'], ['→', 1, 0, '右へ']].map(([a, dx, dy, l]) =>
+          `<button type="button" data-nudge="${dx},${dy}" aria-label="${l}少し動かす" style="min-height:48px;border:1.5px solid #b9b2a4;border-radius:8px;background:#fff;font:700 20px sans-serif;color:var(--ink);cursor:pointer">${a}</button>`).join('')}</div></div>` : ''}
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">品目（なくてもOK）<input id="tgName" maxlength="14" placeholder="例：朝どれトマト" value="${esc(ed.name)}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:8px;font-weight:400"></label>
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">値段（なくてもOK）<input id="tgPrice" maxlength="10" placeholder="例：200円" value="${esc(ed.price)}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:8px;font-weight:400"></label>
+      <button class="big solid" id="tgPut" ${S.busy ? 'disabled' : ''}>${ed.i >= 0 ? 'この内容に直す' : 'ここに札を置く'}</button>
+      ${ed.i >= 0 ? `<button class="big ghost" style="border:1.5px solid #b8321b;color:#b8321b" id="tgDel">この札を外す</button>` : ''}
+      <button class="big ghost" id="tgCancel">${ed.i >= 0 ? 'やめる' : '入力を消す'}</button></div>`;
+  }
+  const reuse = (!ed || ed.i < 0) && !S.tags.length && S.prevTags.some(t => t.kind !== 'sold')
+    ? `<button class="big solid" id="tgReuse" ${S.busy ? 'disabled' : ''}>前回（${+S.prevDate.slice(5,7)}月${+S.prevDate.slice(8,10)}日）の札をそのまま使う</button>
+       <p class="note" style="margin:0">前回の${S.prevTags.filter(t => t.kind !== 'sold').length}枚を同じ場所に出します。「売り切れ」の札は外して出します。あとから直せます。</p>` : '';
+  return `<section style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+    <h2>売場に札を立てる</h2>
+    <p class="note">画像をタップすると、その場所に「新入荷」「おすすめ」などの札を置けます。お客さんが見る売場の映像に、そのまま出ます。札は毎日、日付が変わると自動で消えます。</p>
+    ${camTabs}
+    <div class="shot" id="tagimg" style="cursor:crosshair;overflow:visible;aspect-ratio:auto;min-height:120px"><img src="${esc(img)}" alt="札を置くカメラ${c + 1}の画像" style="width:100%;height:auto;object-fit:fill;border-radius:6px;${sample && c === 1 ? 'transform:scaleX(-1)' : ''}">${TG.html(mine, true, ids)}${mark}</div>
+    ${sample ? '<p class="note" style="margin:0">テスト用の店にはカメラがないので、見本の売場写真を2台ぶん使っています。</p>' : ''}
+    ${reuse}
+    ${form}${ed && ed.i < 0 || !form ? (S.tags.length ? `<p class="note" style="margin:0">いま ${S.tags.length} 枚の札を立てています（${imgs.length > 1 ? `このカメラに${mine.length}枚・` : ''}全部で最大12枚）。札を<b>指で押したまま動かす</b>と場所を変えられます。タップすると中身を直せます。</p><button class="big ghost" style="border:1.5px solid var(--ink);color:var(--ink)" id="tgClear" ${S.busy ? 'disabled' : ''}>札をぜんぶ外す</button>` : '') : ''}
+  </section>`;
+}
+
+/* ===== 写真（最大10枚＋生産者の写真） ===== */
+const SLOTS = ['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'];
+const photoCol = () => db.collection('mievegiProfile/' + S.link.directSaleId + '/photos');
+async function shrink(file) { // 長い辺を1600pxまでに縮め、800KB未満のJPEGにする
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  if (!img) throw new Error('この写真は読み込めませんでした');
+  let max = 1600, q = 0.82, out = '';
+  for (let i = 0; i < 6; i++) {
+    const r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    out = c.toDataURL('image/jpeg', q);
+    if (out.length < 800000) return out;
+    if (q > 0.6) q -= 0.1; else max = Math.round(max * 0.8);
+  }
+  return out;
+}
+async function loadPhotos() {
+  const snap = await photoCol().get();
+  S.photos = {}; snap.forEach(d => { S.photos[d.id] = d.data().data; }); S.photosReady = true;
+}
+function photosView() {
+  if (!S.photosReady) return `<section style="margin-top:4px;padding-top:14px;border-top:1px solid var(--line)"><h2>写真</h2><p class="note">写真を読み込み中…</p></section>`;
+  const cell = (id, label) => S.photos[id]
+    ? `<div style="position:relative;aspect-ratio:1/1;border-radius:6px;overflow:hidden;background:#ddd"><img src="${S.photos[id]}" alt="${label}" style="width:100%;height:100%;object-fit:cover">
+        ${id === 'p0' ? '<span style="position:absolute;left:6px;top:6px;padding:0 8px;border-radius:6px;background:#1f5a32;color:#fff;font-size:11px;font-weight:700">表紙</span>' : ''}
+        <div style="position:absolute;left:4px;right:4px;bottom:4px;display:flex;gap:4px">
+          ${id !== 'p0' && id !== 'face' ? `<button data-cover="${id}" style="flex:1;min-height:32px;border:0;border-radius:6px;background:rgba(255,255,255,.92);font:700 11px 'Zen Kaku Gothic New',sans-serif">表紙に</button>` : ''}
+          <button data-del="${id}" aria-label="${label}を消す" style="flex:1;min-height:32px;border:0;border-radius:6px;background:rgba(255,255,255,.92);color:#b8321b;font:700 11px 'Zen Kaku Gothic New',sans-serif">消す</button></div></div>`
+    : `<label style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;aspect-ratio:1/1;border-radius:6px;border:1.5px dashed #b9b2a4;color:var(--sub);font-size:12px;cursor:pointer;text-align:center">
+        <span style="font-size:24px;line-height:1" aria-hidden="true">＋</span>${label}<input type="file" accept="image/*" data-up="${id}" style="position:absolute;width:1px;height:1px;opacity:0"></label>`;
+  const nums = SLOTS.filter(id => S.photos[id]).length;
+  const next = SLOTS.find(id => !S.photos[id]);
+  return `<section style="margin-top:4px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+    <h2>写真（${nums} / 10枚）</h2>
+    <p class="note">スマホで撮った写真をそのまま選べます。自動で見やすい大きさに縮めます。「表紙」の写真がホームページの一番上に大きく出ます。人が写っている写真は、その人の了解を取ってから載せてください。</p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+      ${SLOTS.filter(id => S.photos[id]).map((id, i) => cell(id, '写真' + (i + 1))).join('')}
+      ${next ? cell(next, '写真を追加') : ''}
+    </div>
+    <h2 style="margin-top:6px">生産者の写真</h2>
+    <p class="note">農家さんの顔写真があると、お客さんの安心につながります。なくても大丈夫です。</p>
+    <div style="width:33%">${cell('face', '顔写真を追加')}</div>
+    <label class="note" style="margin:0;color:var(--ink);font-weight:700">生産者のお名前（なくてもOK・20字まで）<input id="maker" maxlength="20" placeholder="例：山田 太郎" value="${esc(S.maker)}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:8px;font-weight:400"></label>
+    <p class="note" style="margin:0">入れると、顔写真の横に「生産者　山田 太郎」のように出ます。空欄なら出ません。</p>
+    <button class="big ghost" style="border:1.5px solid var(--green);color:var(--green)" id="saveMaker" ${S.busy ? 'disabled' : ''}>お名前を保存する</button></section>`;
+}
+
+/* ===== 営業時間とカメラを見せる時間（今の仕組みと同じデータの形で保存） ===== */
+const HDAYS = [['monday','月曜日'],['tuesday','火曜日'],['wednesday','水曜日'],['thursday','木曜日'],['friday','金曜日'],['saturday','土曜日'],['sunday','日曜日'],['publicHoliday','祝日']];
+const LEADS = [[0,'開店と同時'],[15,'15分前から'],[30,'30分前から'],[60,'1時間前から'],[120,'2時間前から'],[180,'3時間前から']];
+const toMin = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(t || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+const toHM = n => `${String(Math.floor(n / 60)).padStart(2,'0')}:${String(n % 60).padStart(2,'0')}`;
+const pad5 = t => (t && t.length === 4) ? '0' + t : (t || '');
+function hoursFromDs(bh) {
+  return HDAYS.map(([k, label]) => {
+    const b = (bh && bh[k]) || {};
+    const t = b.inputType || '4';
+    const open = pad5(b.dayHour && b.dayHour.start) || '09:00', close = pad5(b.dayHour && b.dayHour.end) || '17:00';
+    const cs = b.showCamera && b.showCamera.start ? toMin(b.showCamera.start) : null;
+    const lead = cs != null && toMin(open) != null ? Math.max(0, toMin(open) - cs) : 0;
+    return { k, label, type: t === '0' ? 'open' : t === '1' ? '24' : t === '3' ? 'closed' : 'unset', open, close, lead };
+  });
+}
+function hoursToDs(rows) {
+  const out = {};
+  for (const r of rows) {
+    if (r.type === 'open') {
+      const cs = Math.max(0, toMin(r.open) - r.lead);
+      out[r.k] = { inputType: '0', dayHour: { start: r.open, end: r.close }, showCamera: { start: r.lead ? toHM(cs) : '', end: '' } };
+    } else {
+      out[r.k] = { inputType: r.type === '24' ? '1' : r.type === 'closed' ? '3' : '4', dayHour: { start: '', end: '' }, showCamera: { start: '', end: '' } };
+    }
+  }
+  return out;
+}
+function hoursView() {
+  const rows = S.hours;
+  const leadOpts = r => { const opts = LEADS.slice(); if (!opts.some(o => o[0] === r.lead)) opts.push([r.lead, r.lead + '分前から']);
+    return opts.map(([m, l]) => `<option value="${m}" ${m === r.lead ? 'selected' : ''}>${l}</option>`).join(''); };
+  return `<h2>営業時間とカメラの時間</h2>
+    <p class="note">開店前から売場を見せたいときは、「カメラを見せる」を「30分前から」などにしてください。閉店時間になると、カメラは「本日は終了しました」に切り替わります。</p>
+    <button class="big ghost" style="border:1.5px solid var(--green);color:var(--green)" id="copyMon">月曜日の設定を、月〜土にまとめてコピー</button>
+    ${rows.map((r, i) => `<div style="padding:12px 14px;border:1px solid #d5cdbd;border-radius:12px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${r.label}</b>
+        <select data-i="${i}" data-f="type" aria-label="${r.label}の営業" style="width:auto;min-height:44px">
+          <option value="open" ${r.type === 'open' ? 'selected' : ''}>営業する</option><option value="closed" ${r.type === 'closed' ? 'selected' : ''}>休み</option>
+          <option value="24" ${r.type === '24' ? 'selected' : ''}>24時間</option><option value="unset" ${r.type === 'unset' ? 'selected' : ''}>未設定</option></select></div>
+      ${r.type === 'open' ? `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <label class="note" style="margin:0">開店<input type="time" data-i="${i}" data-f="open" value="${r.open}" style="width:100%;min-height:44px;font-size:16px"></label>
+        <label class="note" style="margin:0">閉店<input type="time" data-i="${i}" data-f="close" value="${r.close}" style="width:100%;min-height:44px;font-size:16px"></label></div>
+        <label class="note" style="margin:0">カメラを見せる<select data-i="${i}" data-f="lead">${leadOpts(r)}</select></label>
+        <p class="note" style="margin:0;color:var(--green);font-weight:700">お客さんにカメラが見えるのは ${toHM(Math.max(0, toMin(r.open) - r.lead))}〜${r.close}</p>` : ''}
+    </div>`).join('')}
+    <button class="big solid" id="saveHours" ${S.busy ? 'disabled' : ''}>${S.busy ? '保存中…' : 'この時間で保存する'}</button>
+    <button class="big ghost" id="cancel">やめる</button>`;
+}
+
+// お客さんへの「ひとこと」：今日だけ、売場の画像の横に吹き出しで出る
+const SAY_KINDS = { new: '入荷しました！', few: '残りわずかです', sold: '本日完売しました。ありがとうございました！' };
+function sayView() {
+  const cur = S.say && S.say.date === today() ? S.say : null;
+  const btn = (k, l, c) => `<button class="big ghost" data-say="${k}" style="border:1.5px solid ${c};color:${c}" ${S.busy ? 'disabled' : ''}>${l}</button>`;
+  return `<section style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+    <h2>お客さんへのひとこと（今日だけ）</h2>
+    ${cur ? `<div class="box"><p>いま出ています：<b>「${esc(cur.text)}」</b><br><small>見えベジの売場の画像の下に、吹き出しで出ています。明日になると自動で消えます。</small></p></div>` : '<p class="note" style="margin:0">ボタンを押すだけで、見えベジの売場に吹き出しで出ます。明日になると自動で消えます。</p>'}
+    ${btn('new', '🥬 入荷しました！', 'var(--green)')}
+    ${btn('few', '⏳ 残りわずかです', '#9a6a00')}
+    ${btn('sold', '🎉 本日完売（ありがとう）', '#b8321b')}
+    <label class="note" style="margin:0;color:var(--ink);font-weight:700">自分の言葉で書く（40字まで）<input id="sayText" maxlength="40" placeholder="例：朝どれのイチゴ、10時に並べます" value="${esc(S.sayText)}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:8px;font-weight:400"></label>
+    <button class="big solid" data-say="msg" ${S.busy ? 'disabled' : ''}>この言葉を出す</button>
+    ${cur ? `<button class="big ghost" data-say="off" style="border:1.5px solid var(--ink);color:var(--ink)" ${S.busy ? 'disabled' : ''}>ひとことを消す</button>` : ''}
+  </section>`;
+}
+function noticeView() {
+  const n = S.notice; if (!n || !n.text) return '';
+  return `<div style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fff6d6;border:1px solid #e8cf73"><p style="margin:0;font-size:12px;font-weight:700;color:#7a5a00">見えベジ運営からのお知らせ</p><p style="margin:4px 0 0;font-size:14px;white-space:pre-wrap">${esc(n.text)}</p>${n.link ? `<a href="${esc(n.link)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:var(--green)">くわしく見る</a>` : ''}</div>`;
+}
+
+function render() {
+  if (!S.ready) { app.innerHTML = '<p class="note">読み込み中…</p>'; return; }
+  if (S.err) {
+    document.getElementById('storeName').textContent = '';
+    app.innerHTML = `<h2>このリンクは使えません</h2><p>${esc(S.err)}</p><p class="note">お手数ですが、Veggie株式会社（見えベジ）にご連絡ください。新しいリンクをお送りします。</p>`;
+    return;
+  }
+  const ds = S.ds, on = !!(S.st && S.st.maintenance);
+  document.getElementById('storeName').textContent = ds.name || S.link.storeName || '';
+  let body = '';
+  if (S.mode === 'hours') {
+    body = hoursView();
+  } else if (S.mode === 'form') {
+    body = `<h2>カメラが映らないとき</h2>
+      <p class="note" style="font-size:14px;color:var(--ink)">「送る」を押すと、次のことをまとめて行います。</p>
+      <label class="chk"><input type="checkbox" id="cImg" ${S.showImg ? 'checked' : ''}><span><b>お客さんの画面に「調整中」を出す</b><small>真っ暗な画像や古い画像の代わりに表示します。</small></span></label>
+      <label class="chk"><input type="checkbox" id="cRep" ${S.report ? 'checked' : ''}><span><b>Veggie株式会社に報告する</b><small>担当から連絡します。</small></span></label>
+      <label for="memo" style="font-weight:700;font-size:14px">ひとことメモ（なくても大丈夫）</label>
+      <textarea id="memo" rows="3" maxlength="500" placeholder="例：朝から画面が真っ暗のまま"></textarea>
+      <button class="big solid" id="send" ${S.busy ? 'disabled' : ''}>${S.busy ? '送信中…' : 'この内容で送る'}</button>
+      <button class="big ghost" id="cancel">やめる</button>`;
+  } else {
+    // 下のタブで画面を切り替える：売場（毎日）／発信（ときどき）／数字／お店（たまに）
+    const tab = S.tab || 'today';
+    if (tab === 'today') {
+      body = on
+        ? `<div class="box warn"><p><b>お客さんの画面に「調整中」を表示しています</b><br>${S.st.since ? fmt(S.st.since) + 'から' : ''}</p></div>
+           <p style="margin:0;font-size:14px;font-weight:700">お客さんには、いまこう見えています</p>${maintBox}`
+        : `<div class="box"><p><b>カメラの映像を表示しています</b>${closedToday() ? '（今日は臨時休業の表示中）' : ''}</p></div>`;
+      body += S.msg ? `<div class="box"><p>${esc(S.msg)}</p></div>` : '';
+      if (!on) body += tagsView().replace('margin-top:12px;padding-top:14px;border-top:1px solid var(--line);', '');
+      body += on
+        ? `<button class="big solid" id="fixed" ${S.busy ? 'disabled' : ''}>直った（カメラの映像に戻す）</button>`
+        : `<button class="big alert" id="open">カメラが映らないとき</button>`;
+      body += sayView();
+      body += `<section style="margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+      <h2>今日の営業</h2>` + (closedToday()
+      ? `<div class="box warn"><p><b>今日（${todayJa()}）は「臨時休業」と表示しています</b><br>明日になると自動で元に戻ります。</p></div>
+         <button class="big ghost" style="border:1.5px solid var(--green);color:var(--green)" id="undoClose" ${S.busy ? 'disabled' : ''}>取り消す（今日も営業する）</button>`
+      : `<p class="note">急に休むことになったら押してください。お客さんの画面に「本日は臨時休業です」と出ます。明日になると自動で元に戻ります。</p>
+         <button class="big ghost" style="border:1.5px solid var(--ink);color:var(--ink)" id="closeToday" ${S.busy ? 'disabled' : ''}>今日は臨時休業にする</button>`) + `</section>`;
+    } else if (tab === 'post') {
+      body = (S.msg ? `<div class="box"><p>${esc(S.msg)}</p></div>` : '') + `<section style="display:flex;flex-direction:column;gap:10px">
+      <div style="padding:12px 14px;border-radius:10px;border:1.5px solid var(--green);background:#eef6ea">
+        <p style="margin:0;font-weight:700;color:var(--green)">ここで「お店のページ」を作ります</p>
+        <p style="margin:6px 0 10px;font-size:13px">この画面で書いた<b>お店の紹介・農家さんの話・写真・生産者のお名前・SNSのリンク</b>が、お店のページと見えベジの売場の画面に載ります。営業時間は、この画面の一番下で変えます。</p>
+        <a class="big ghost" style="display:flex;align-items:center;justify-content:center;border:1.5px solid var(--green);color:var(--green);text-decoration:none;background:#fff" href="hp.html?id=${encodeURIComponent(S.link.directSaleId)}&from=owner">いまのお店のページを見る</a>
+      </div>
+      <h2>お店の紹介（いつも表示）</h2>
+      <p class="note" style="margin:0">お店のページの一番上に、生産者の写真・お名前と一緒にいつも出ます。どんなお店か、こだわり、育てている野菜などを書いてください。めったに変えない内容です。${S.ds && S.ds.description && !S.intro ? '<br>まだ書いていないので、今はチョクバイGOで登録した紹介文を出しています。' : ''}</p>
+      <textarea id="intro" rows="6" maxlength="600" placeholder="例：練馬で3代続く農家です。農薬をなるべく使わず、朝どれの野菜だけを並べています。春はキャベツ、冬は大根と白菜がおすすめです。" style="width:100%;font-size:16px;padding:10px;border:1px solid #b9b2a4;border-radius:8px;font-family:inherit">${esc(S.intro || '')}</textarea>
+      <button class="big solid" id="saveIntro" ${S.busy ? 'disabled' : ''}>お店の紹介を保存する</button>
+      <h2 style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">農家さんの話（最近の話）</h2>
+      <p class="note" style="margin:0">その時々の話です。日付つきで、お店のページの「最近の話」に出ます。新しく書くと前の話と入れ替わります。</p>
+      <div style="padding:12px 14px;border-radius:8px;background:#18241b;color:#fff">
+        <p style="margin:0;font-weight:700">夜6時から翌朝7時まで、見えベジのトップに「今夜読みたい、農家さんの話」として、あなたの話が写真つきで並びます。</p>
+        <p style="margin:6px 0 0;font-size:13px;color:#cfe5c6">売場が閉まっている時間に、お客さんがあなたのお店を知るきっかけになります。お店のホームページにも載ります。書き換えると、一覧に「新しい話」の印が3日間つきます。</p>
+      </div>
+      <p class="note" style="margin:0">書くことに迷ったら：いま畑で育てているもの／今週のおすすめと食べ方／野菜づくりで大切にしていること／お店を始めたきっかけ</p>
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">見出し（30字まで）<input id="storyTitle" maxlength="30" placeholder="例：霜が降りて、大根が甘くなりました" value="${esc(S.title)}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:8px;font-weight:400"></label>
+      <label for="story" class="note" style="margin:0;font-weight:700;color:var(--ink)">本文（400字まで）</label>
+      <textarea id="story" rows="7" maxlength="400" placeholder="例：今朝は畑に霜が降りました。寒さにあたった大根は甘みが増して、煮物にすると箸がすっと通ります。明日の朝、売場にたっぷり並べます。">${esc(S.story)}</textarea>
+      <button class="big solid" id="saveStory" ${S.busy ? 'disabled' : ''}>この話を載せる</button></section>` + photosView() + `<section style="margin-top:4px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+      <h2>SNS・リンク</h2>
+      <p class="note">入れたものだけ、お店のページにボタンで出ます。アドレスをそのまま貼り付けてください。</p>
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">Instagram<input id="lkIg" type="url" inputmode="url" placeholder="https://www.instagram.com/…" value="${esc(S.links.instagram || '')}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:10px;font-weight:400"></label>
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">LINE（公式アカウントなど）<input id="lkLine" type="url" inputmode="url" placeholder="https://lin.ee/…" value="${esc(S.links.line || '')}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:10px;font-weight:400"></label>
+      <label class="note" style="margin:0;color:var(--ink);font-weight:700">ホームページ・通販など<input id="lkWeb" type="url" inputmode="url" placeholder="https://…" value="${esc(S.links.web || '')}" style="width:100%;min-height:48px;font-size:16px;padding:0 10px;border:1px solid #b9b2a4;border-radius:10px;font-weight:400"></label>
+      <button class="big solid" id="saveLinks" ${S.busy ? 'disabled' : ''}>リンクを保存する</button></section><section style="margin-top:4px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px"><h2>店頭QR看板</h2><p class="note" style="margin:0">売場に貼る看板です。QRコードを読むと、このお店のページが開きます。A4で印刷して、ラミネートして貼ってください。</p><a class="big" href="sign.html?id=${esc(S.link.directSaleId || '')}&n=${encodeURIComponent((S.ds && S.ds.name) || S.link.storeName || '')}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;border:2px solid var(--green);color:var(--green);box-sizing:border-box">看板を開いて印刷する</a></section>`;
+    } else if (tab === 'stats') {
+      body = viewsView().replace('margin-top:12px;padding-top:14px;border-top:1px solid var(--line);', '') || '<p class="note">読み込み中…</p>';
+    }
+  }
+  const tab = S.tab || 'today';
+  const showFoot = S.mode === 'view' && tab === 'post';
+  const ic = {
+    today: '<path d="M3 7h13v10H3z M16 10.5l5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+    stats: '<path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    post: '<path d="M4 10l8-6 8 6v10H4z M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+  };
+  const tabs = [['today', '売場'], ['post', 'お店のページ'], ['stats', '数字']];
+  const dot = k => k === 'post' && !S.story ? '<span style="position:absolute;top:6px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:#e0462c"></span>' : '';
+  app.innerHTML = (S.mode === 'view' ? noticeView() : '') + body + (showFoot ? `
+    <section id="hoursSec" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+      <h2>営業時間とカメラの時間</h2>
+      <p class="note" style="margin:0">曜日ごとの営業時間と、カメラを開店の何分前から見せるかを変えられます。お店のページと見えベジの売場の画面に出ます。</p>
+      <button class="big ghost" style="border:1.5px solid var(--ink);color:var(--ink)" id="openHours">営業時間とカメラの時間を変える</button></section>
+    <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+      <p class="note">このページのアドレスは、直売所の方だけにお送りしています。スマホのホーム画面に追加しておくと便利です。</p>
+      <p class="note" style="margin-top:8px">店名や住所などを変えたいときは、Veggieにご連絡ください。</p>
+    </div>` : '') + (S.mode === 'view' ? `
+    <nav class="tabbar" aria-label="画面の切り替え">${tabs.map(([k, l]) => `<button data-tab="${k}" aria-current="${tab === k ? 'page' : 'false'}" style="position:relative">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><span>${l}</span>${dot(k)}</button>`).join('')}</nav>` : '');
+}
+
+async function loadState() {
+  const id = S.link.directSaleId;
+  const [snap, prof, tg, nt] = await Promise.all([db.doc('mievegiStatus/' + id).get(), db.doc('mievegiProfile/' + id).get(), db.doc('mievegiTags/' + id).get(), db.doc('mievegiNotice/owners').get().catch(() => null)]);
+  S.st = snap.exists ? snap.data() : null;
+  const pd = prof.exists ? prof.data() : {};
+  S.story = pd.story || ''; S.title = pd.title || ''; S.intro = pd.intro || ''; S.links = pd.links || {}; S.say = pd.say || null; S.maker = pd.maker || '';
+  S.notice = nt && nt.exists ? nt.data() : null;
+  const tgd = tg.exists ? tg.data() : null;
+  S.tags = TG.todays(tgd);
+  S.prevTags = tgd && tgd.date !== TG.today() && Array.isArray(tgd.tags) ? tgd.tags : [];
+  S.prevDate = S.prevTags.length ? tgd.date : '';
+}
+async function act(fn, ok) {
+  S.busy = true; render();
+  try { await S.claim; await fn(); S.msg = ok; } catch (e) { S.msg = '保存できませんでした。電波のよいところでもう一度お試しください。（' + e.code + '）'; }
+  S.busy = false; try { await loadState(); } catch (e) {} render();
+}
+
+async function start() {
+  S.ready = false; render();
+  if (KEY.length < 20) { S.ready = true; S.err = 'リンクが正しくありません。'; render(); return; }
+  try {
+    const l = await db.doc('ownerLinks/' + KEY).get();
+    if (!l.exists || l.data().active !== true) { try { const m = JSON.parse(localStorage.getItem('mvOwner') || '{}'); for (const k in m) if (m[k] === KEY) delete m[k]; localStorage.setItem('mvOwner', JSON.stringify(m)); } catch (e) {} S.ready = true; S.err = 'このリンクは無効になっています。'; render(); return; }
+    S.link = l.data();
+    // この端末を「このお店の方の端末」として覚える（見えベジの自分のお店の画面に編集ボタンを出すため）
+    try { const m = JSON.parse(localStorage.getItem('mvOwner') || '{}'); m[S.link.directSaleId] = KEY; localStorage.setItem('mvOwner', JSON.stringify(m)); } catch (e) {}
+    // 書き込みに使う確認（匿名ログイン）は裏で進め、読み込みは同時に始めて先に画面を出す
+    S.claim = auth.signInAnonymously();
+    S.claim.catch(() => {});
+    const [d] = await Promise.all([db.doc('directSales/' + S.link.directSaleId).get(), loadState()]);
+    S.ds = d.exists ? { id: d.id, ...d.data() } : { id: S.link.directSaleId, name: S.link.storeName };
+    try { MIEVEGI_CAMS.apply(S.ds, await MIEVEGI_CAMS.load()); } catch (e) {}
+    // 写真は重いので後から（「発信」タブで使う）
+    loadPhotos().then(() => { if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
+    loadViews().then(() => { if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
+  } catch (e) { S.err = '読み込めませんでした。電波のよいところで開き直してください。（' + (e.code || e.message) + '）'; }
+  S.ready = true; render();
+  if (goHours) { goHours = false; setTimeout(() => { const h = document.getElementById('hoursSec'); if (h) h.scrollIntoView({ block: 'start' }); }, 50); }
+}
+
+async function send() {
+  const memo = document.getElementById('memo').value.trim().slice(0, 500);
+  if (!S.showImg && !S.report) { S.mode = 'view'; render(); return; }
+  S.busy = true; render();
+  try {
+    await S.claim;
+    const id = S.link.directSaleId;
+    if (S.showImg) await writeState({ maintenance: true, note: memo });
+    if (S.report) await db.collection('cameraReports').add({ directSaleId: id, storeName: S.ds.name || S.link.storeName || '', note: memo, showMaintenance: S.showImg, uid: auth.currentUser.uid, status: 'new', createdAt: DEV.now() });
+    S.msg = S.report ? 'Veggieに報告しました。担当から連絡します。' : '「調整中」を表示しました。';
+  } catch (e) { S.msg = '送れませんでした。電波のよいところでもう一度お試しください。（' + e.code + '）'; }
+  S.mode = 'view'; S.busy = false;
+  try { await loadState(); } catch (e) {}
+  render();
+}
+async function fixed() {
+  S.busy = true; render();
+  try { await S.claim; await writeState({ maintenance: false, note: '' }); S.msg = 'カメラの映像に戻しました。'; }
+  catch (e) { S.msg = '切り替えられませんでした。（' + e.code + '）'; }
+  S.busy = false;
+  try { await loadState(); } catch (e) {}
+  render();
+}
+
+/* 札を指（マウス）で押したまま動かす */
+let drag = null, justDragged = false;
+app.addEventListener('pointerdown', e => {
+  const t = e.target.closest('#tagimg [data-tag]');
+  if (!t || S.tagEdit) return;
+  const box = document.getElementById('tagimg').getBoundingClientRect(), i = +t.dataset.tag;
+  drag = { el: t, i, box, sx: e.clientX, sy: e.clientY, x0: S.tags[i].x, y0: S.tags[i].y, x: S.tags[i].x, y: S.tags[i].y, moved: false };
+  t.setPointerCapture(e.pointerId);
+});
+app.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return; // 少し動いただけならタップ扱い
+  drag.moved = true; e.preventDefault();
+  drag.x = Math.round(TG.clamp(drag.x0 + dx / drag.box.width * 100) * 10) / 10;
+  drag.y = Math.round(TG.clamp(drag.y0 + dy / drag.box.height * 100) * 10) / 10;
+  drag.el.style.left = drag.x + '%'; drag.el.style.top = drag.y + '%';
+});
+const endDrag = () => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.moved) return;
+  justDragged = true; setTimeout(() => { justDragged = false; }, 300);
+  const tags = S.tags.map((t, i) => i === d.i ? { ...t, x: d.x, y: d.y } : t);
+  act(() => saveTags(tags), '札を動かしました。');
+};
+app.addEventListener('pointerup', endDrag);
+app.addEventListener('pointercancel', endDrag);
+
+app.addEventListener('click', e => {
+  const id = e.target.id;
+  if (justDragged && e.target.closest('#tagimg')) return; // 動かした直後のクリックは無視
+  const tb = e.target.closest('[data-tab]');
+  if (tb) { S.tab = tb.dataset.tab; try { sessionStorage.setItem('mvTab', S.tab); } catch (e) {} S.msg = ''; S.tagEdit = null; render(); window.scrollTo(0, 0); return; }
+  const tagBtn = e.target.closest('[data-tag]');
+  if (tagBtn) { const i = +tagBtn.dataset.tag, t = S.tags[i]; S.tagEdit = { i, x: t.x, y: t.y, kind: t.kind, name: t.name || '', price: t.price || '' }; render(); return; }
+  const box = e.target.closest('#tagimg');
+  if (box) {
+    if (!S.tagEdit && S.tags.length >= 12) { alert('札は12枚までです。いらない札を外してください。'); return; }
+    const r = box.getBoundingClientRect();
+    const x = Math.round(TG.clamp((e.clientX - r.left) / r.width * 100) * 10) / 10, y = Math.round(TG.clamp((e.clientY - r.top) / r.height * 100) * 10) / 10;
+    S.tagEdit = S.tagEdit ? { ...S.tagEdit, x, y } : { i: -1, x, y, kind: 'new', name: '', price: '' }; render(); return;
+  }
+  const kd = e.target.closest('[data-kind]');
+  if (kd && S.tagEdit) { const k = kd.dataset.kind; S.tagEdit.kind = S.tagEdit.kind === k ? '' : k; const y0 = scrollY; render(); scrollTo(0, y0); return; }
+  const nb = e.target.closest('[data-nudge]');
+  if (nb && S.tagEdit && S.tagEdit.x != null) { const [dx, dy] = nb.dataset.nudge.split(',').map(Number);
+    S.tagEdit.x = Math.round(TG.clamp(S.tagEdit.x + dx * 0.8) * 10) / 10; S.tagEdit.y = Math.round(TG.clamp(S.tagEdit.y + dy * 0.8) * 10) / 10;
+    const y0 = window.scrollY; render(); window.scrollTo(0, y0); return; }
+  const cb = e.target.closest('[data-cam]');
+  if (cb) { S.cam = +cb.dataset.cam; S.tagEdit = null; render(); return; }
+  const rb = e.target.closest('[data-recent]');
+  if (rb && S.tagEdit) { const r = recentItems()[+rb.dataset.recent]; Object.assign(S.tagEdit, { name: r.name, price: r.price, kind: r.kind }); render(); return; }
+  if (id === 'tgReuse') { const tags = S.prevTags.filter(t => t.kind !== 'sold').slice(0, 12); act(async () => { await saveTags(tags); S.prevTags = []; }, '前回の札を出しました。'); return; }
+  const sk = e.target.closest('[data-say]');
+  if (sk) { const k = sk.dataset.say, ref = db.doc('mievegiProfile/' + S.link.directSaleId);
+    if (k === 'off') { act(() => ref.set({ say: { text: '', kind: 'msg', date: '' }, updatedAt: DEV.now() }, { merge: true }), 'ひとことを消しました。'); return; }
+    const text = k === 'msg' ? (document.getElementById('sayText').value || '').trim().slice(0, 40) : SAY_KINDS[k];
+    if (!text) { alert('ひとことを入れてください。'); return; }
+    const at = new Date().toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: 'numeric', minute: '2-digit' });
+    act(async () => { await ref.set({ say: { text, kind: k, date: today(), at }, updatedAt: DEV.now() }, { merge: true }); S.sayText = ''; }, 'ひとことを出しました。見えベジの売場に吹き出しで出ています。'); return; }
+  if (id === 'tgCancel') { S.tagEdit = null; render(); return; }
+  if (id === 'tgPut') { if (!S.tagEdit.kind || S.tagEdit.x == null) { alert(!S.tagEdit.kind && S.tagEdit.x == null ? '札の種類を選んで、画像の札を立てたい場所をタップしてください。' : !S.tagEdit.kind ? '札の種類を選んでください。' : '画像の、札を立てたい場所をタップしてください。'); return; }
+    const ed = S.tagEdit, t = { x: ed.x, y: ed.y, kind: ed.kind, name: ed.name.trim().slice(0, 14), price: ed.price.trim().slice(0, 10) };
+    const c0 = ed.i >= 0 ? (+S.tags[ed.i].cam || 0) : S.cam; if (c0) t.cam = c0;
+    remember(t);
+    const tags = S.tags.slice(); if (ed.i >= 0) tags[ed.i] = t; else tags.push(t);
+    act(async () => { await saveTags(tags); S.tagEdit = null; }, '札を置きました。'); return; }
+  if (id === 'tgDel') { const tags = S.tags.filter((_, i) => i !== S.tagEdit.i); act(async () => { await saveTags(tags); S.tagEdit = null; }, '札を外しました。'); return; }
+  if (id === 'tgClear' && confirm('札をぜんぶ外しますか？')) { act(() => saveTags([]), '札をぜんぶ外しました。'); return; }
+  if (id === 'open') { S.mode = 'form'; S.showImg = true; S.report = true; S.msg = ''; render(); }
+  if (id === 'cancel') { S.mode = 'view'; render(); }
+  if (id === 'send') send();
+  if (id === 'fixed') fixed();
+  if (id === 'closeToday' && confirm('今日（' + todayJa() + '）を臨時休業にしますか？')) act(() => writeState({ closedDate: today() }), '今日は「臨時休業」と表示しました。');
+  if (id === 'undoClose') act(() => writeState({ closedDate: '' }), '「臨時休業」の表示を取り消しました。');
+  if (id === 'openHours') { S.hours = hoursFromDs(S.ds.businessHours); S.mode = 'hours'; S.msg = ''; render(); window.scrollTo(0, 0); }
+  if (id === 'copyMon') { const m = S.hours[0]; S.hours = S.hours.map((r, i) => i >= 1 && i <= 5 ? { ...r, type: m.type, open: m.open, close: m.close, lead: m.lead } : r); render(); }
+  if (id === 'saveHours') {
+    const bad = S.hours.find(r => r.type === 'open' && !(toMin(r.open) != null && toMin(r.close) != null && toMin(r.open) < toMin(r.close)));
+    if (bad) { alert(bad.label + 'の開店・閉店の時間を確かめてください。'); return; }
+    act(async () => { const bh = hoursToDs(S.hours); await db.doc('directSales/' + S.link.directSaleId).update({ businessHours: bh }); S.ds.businessHours = bh; S.mode = 'view'; }, '営業時間とカメラの時間を保存しました。');
+  }
+  const del = e.target.dataset && e.target.dataset.del, cov = e.target.dataset && e.target.dataset.cover;
+  if (del && confirm('この写真を消しますか？')) act(async () => { await photoCol().doc(del).delete(); await loadPhotos(); }, '写真を消しました。');
+  if (cov) act(async () => { const a = S.photos.p0, b = S.photos[cov];
+    await photoCol().doc('p0').set({ data: b, createdAt: DEV.now() });
+    if (a) await photoCol().doc(cov).set({ data: a, createdAt: DEV.now() }); else await photoCol().doc(cov).delete();
+    await loadPhotos(); }, '表紙を変えました。');
+  if (id === 'saveStory') { const t = document.getElementById('story').value.trim().slice(0, 400), ti = document.getElementById('storyTitle').value.trim().slice(0, 30);
+    act(() => db.doc('mievegiProfile/' + S.link.directSaleId).set({ title: ti, story: t, storyAt: DEV.now(), updatedAt: DEV.now() }, { merge: true }), (() => { const h = new Date().getHours(); return h >= 18 || h < 7 ? '農家さんの話を載せました。いま、見えベジのトップの「今夜読みたい、農家さんの話」に並んでいます。' : '農家さんの話を載せました。今夜6時から、見えベジのトップに並びます。'; })()); }
+  if (id === 'saveIntro') { const v = document.getElementById('intro').value.trim().slice(0, 600);
+    act(() => db.doc('mievegiProfile/' + S.link.directSaleId).set({ intro: v, updatedAt: DEV.now() }, { merge: true }), v ? 'お店の紹介を保存しました。' : 'お店の紹介を消しました（前のサイトの紹介文に戻ります）。'); return; }
+  if (id === 'saveMaker') { const m = document.getElementById('maker').value.trim().slice(0, 20);
+    act(() => db.doc('mievegiProfile/' + S.link.directSaleId).set({ maker: m, updatedAt: DEV.now() }, { merge: true }), m ? 'お名前を保存しました。' : 'お名前を消しました。'); return; }
+  if (id === 'saveLinks') {
+    const v = x => { const t = document.getElementById(x).value.trim().slice(0, 300); return !t || /^https?:\/\//.test(t) ? t : 'https://' + t; };
+    const links = { instagram: v('lkIg'), line: v('lkLine'), web: v('lkWeb') };
+    act(() => db.doc('mievegiProfile/' + S.link.directSaleId).set({ links, updatedAt: DEV.now() }, { merge: true }), 'リンクを保存しました。');
+  }
+});
+app.addEventListener('input', e => {
+  if (e.target.id === 'sayText') { S.sayText = e.target.value; return; }
+  if (!S.tagEdit) return;
+  if (e.target.id === 'tgName') S.tagEdit.name = e.target.value;
+  if (e.target.id === 'tgPrice') S.tagEdit.price = e.target.value;
+});
+app.addEventListener('change', e => {
+  if (e.target.id === 'cImg') S.showImg = e.target.checked;
+  if (e.target.id === 'cRep') S.report = e.target.checked;
+  const up = e.target.dataset && e.target.dataset.up;
+  if (up && e.target.files && e.target.files[0]) { const f = e.target.files[0];
+    act(async () => { const data = await shrink(f); await photoCol().doc(up).set({ data, createdAt: DEV.now() }); await loadPhotos(); }, '写真を載せました。'); }
+  const i = e.target.dataset && e.target.dataset.i;
+  if (i != null && S.hours) { const f = e.target.dataset.f, r = S.hours[+i];
+    if (f === 'lead') r.lead = +e.target.value; else r[f] = e.target.value;
+    if (f === 'type' || f === 'lead' || f === 'open' || f === 'close') render(); }
+});
+window.addEventListener('hashchange', () => location.reload());
+start();
+}
+</script>
+</body>
+</html>

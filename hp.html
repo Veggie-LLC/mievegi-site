@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>直売所のページ｜見えベジ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 76'%3E%3Crect x='4' y='4' width='68' height='68' rx='18' fill='%231f5a32'/%3E%3Cpath d='M38 58 V36' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z' fill='%23fff'/%3E%3Cpath d='M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z' fill='%23cfe5c6'/%3E%3Ccircle cx='60' cy='16' r='10' fill='%23e0462c' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--main:#1f5a32;--soft:#e6f0e2;--bg:#f7f3ea;--ink:#18241b;--sub:#4d5b50;--line:#e3ddd0}
+:root[data-theme=soil]{--main:#7a3e1d;--soft:#f5e6da;--bg:#f8f2ea}
+:root[data-theme=sky]{--main:#1f4f8a;--soft:#e3ecf7;--bg:#f2f5f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif}
+img{display:block;max-width:100%}
+.test{background:#fff4cc;color:#5a4500;font-size:13px;text-align:center;padding:6px 12px;margin:0}
+h1,h2{font-family:"Kiwi Maru",serif;font-weight:500;line-height:1.35;margin:0}
+a:focus-visible,button:focus-visible{outline:3px solid #e0462c;outline-offset:2px}
+
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px}
+.shop{font-family:"Kiwi Maru",serif;font-size:19px;color:var(--main);margin:0}
+.chip{padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--main);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.off{background:#eee9df;color:var(--sub)}.chip.red{background:#fdebe7;color:#b8321b}
+
+/* 写真（スマホ：横スワイプ／PC：大1枚＋小2枚） */
+.gallery{position:relative;max-width:1180px;margin:0 auto}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:start;aspect-ratio:4/3;background:#cfc7b6}
+.slides img{width:100%;height:100%;object-fit:cover}
+.count{position:absolute;right:12px;bottom:12px;margin:0;padding:2px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+.nophoto{aspect-ratio:16/9;background:var(--main)}
+.title{max-width:1180px;margin:0 auto;padding:20px 16px 4px}
+.title p{margin:0;color:var(--sub);font-size:14px}
+.title h1{font-size:30px;margin-top:4px}
+
+/* 本文 */
+.grid{max-width:1180px;margin:0 auto;padding:8px 16px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.gallery,.title{overflow:hidden}
+.main,.side{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
+.card{padding:22px 20px;border-radius:10px;background:#fff}
+.card h2{font-size:21px;color:var(--main);margin-bottom:12px}
+.camfig .live,.camfig .maint{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.camfig .live img{width:100%;height:100%;object-fit:cover}
+.camcap{max-width:1180px;margin:0 auto;padding:8px 16px 0;font-size:13px;color:var(--sub)}
+.notice{padding:14px 18px;border-radius:14px;background:#fdebe7;color:#8a2412;font-weight:700}
+.live{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:#b9b2a4}
+.live img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;margin:0;padding:2px 10px;border-radius:6px;background:#e0462c;color:#fff;font-size:12px;font-weight:700}
+.maint{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/3;border-radius:6px;background:var(--bg);text-align:center;padding:12px;color:var(--main)}
+.maint b{color:var(--ink)}.maint span{font-size:13px;color:var(--sub)}
+.story{margin:0;white-space:pre-line;font-size:16px}
+.maker{display:flex;align-items:center;gap:14px;margin:0 0 12px}.maker img{flex:none;width:120px;height:120px;border-radius:50%;object-fit:cover}
+.maker small{display:block;font-size:12px;color:var(--sub,#4d5b50);font-weight:700}.maker b{display:block;font-size:18px}.maker p{margin:6px 0 0;font-weight:700;font-size:17px;line-height:1.5}
+.nocam{margin:12px 16px 0;padding:14px 16px;border-radius:12px;background:#eef1ec;color:#18241b;font-size:14px}.nocam p{margin:0 0 8px}.nocam a{font-weight:700;color:#1f5a32}
+.saybox{position:relative;margin:0;padding:10px 14px;border-radius:12px;background:#eef6ea;border:1.5px solid #1f5a32}
+.saybox span{display:block;font-size:12px;font-weight:700;color:#1f5a32}.saybox b{display:block;font-size:17px;margin-top:2px;color:#18241b}
+.saybox.k-few{background:#fff6d6;border-color:#c99a00}.saybox.k-few span{color:#7a5a00}
+.saybox.k-sold{background:#fdeeea;border-color:#b8321b}.saybox.k-sold span{color:#b8321b}
+.dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);row-gap:4px;font-size:15px;margin:0}
+.dl dt{color:var(--sub)}.dl dd{margin:0}.dl .today{font-weight:700;color:var(--main)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:var(--main);color:#fff;font-weight:700;text-decoration:none;margin-top:14px}
+.btn.line{background:#fff;color:var(--main);border:1.5px solid var(--main)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.th{padding:0;border:0;border-radius:6px;overflow:hidden;aspect-ratio:1/1;cursor:zoom-in;background:#ddd}.th img{width:100%;height:100%;object-fit:cover}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;border:0;width:100%}
+.lb img{max-width:100%;max-height:100%;border-radius:4px}
+@media (min-width:900px){.thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);border-top:1px solid var(--line)}
+.bar .btn{margin:0}
+footer{text-align:center;font-size:12px;color:var(--sub);padding:8px 0 24px}
+footer p{margin:0;display:inline-flex;align-items:center;gap:6px}
+
+/* PC */
+@media (min-width:900px){
+  .slides{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;overflow:visible;height:460px;padding:16px 16px 0}
+  .slides figure{aspect-ratio:auto;border-radius:6px;overflow:hidden}
+  .slides figure:first-child{grid-row:1 / 3}
+  .slides.n1{grid-template-columns:1fr;grid-template-rows:1fr}
+  .slides.n2{grid-template-rows:1fr}.slides.n2 figure:first-child{grid-row:auto}
+  .slides.n4{grid-template-columns:1fr 1fr}.slides.n4 figure:first-child{grid-row:auto}
+  .count{display:none}
+  .title{padding:26px 16px 6px}.title h1{font-size:38px}
+  .grid{grid-template-columns:minmax(0,1fr) 360px;align-items:start;padding-bottom:40px}
+  .side{position:sticky;top:76px;display:grid;gap:18px}
+  .bar{display:none}
+}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77NX7ZXLL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-Q77NX7ZXLL');</script>
+</head>
+<body>
+<div id="app"><p class="note" style="padding:16px">読み込み中…</p></div>
+<script src="japanese-holidays.min.js"></script>
+<script src="mv-db.js?v=1"></script>
+<script src="cams.js?v=6"></script>
+<script src="tags.js?v=7"></script>
+<script>
+{
+const app = document.getElementById('app');
+const q = new URLSearchParams(location.search);
+const ID = q.get('id') || '';
+const PROD = q.get('src') === 'prod'; // 本番データを読むだけの見本表示（書き込みはしない）
+const BUCKET = PROD ? 'veggielcc-production.appspot.com' : 'veggielcc-development.appspot.com';
+if (['soil', 'sky'].includes(q.get('theme'))) document.documentElement.dataset.theme = q.get('theme');
+const esc = DEV.esc;
+const SRV = 'https://cam.mievegi.com/cam/';
+const srvJson = f => fetch(SRV + f, { signal: AbortSignal.timeout ? AbortSignal.timeout(4000) : undefined }).then(r => r.ok ? r.json() : null).catch(() => null);
+let DPH = {}, PLUS = {};   // サーバーに写した写真と、モザイク済みの見えベジ＋の写真
+const storageUrl = p => /^(https?:|data:)/.test(p) ? p : PROD && DPH[p] ? `${SRV}data/ph/${DPH[p]}` : `https://firebasestorage.googleapis.com/v0/b/${BUCKET}/o/${encodeURIComponent(p)}?alt=media`;
+
+/* 営業時間（今のサイトと同じルール） */
+const T = { is_open:'0', is_24hrs:'1', is_closed:'3', not_set:'4' };
+const KEYS = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const DAYS = ['日','月','火','水','木','金','土'];
+const isHol = d => !!(window.JapaneseHolidays && JapaneseHolidays.isHoliday(d));
+const nowHM = () => { const t = new Date(); return `${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`; };
+const pad = h => (h && h.length < 5) ? '0' + h : h;
+const todayKey = () => isHol(new Date()) ? 'publicHoliday' : KEYS[new Date().getDay()];
+const hourText = b => !b ? '未設定' : b.inputType === T.is_open && b.dayHour && b.dayHour.start ? `${b.dayHour.start}〜${b.dayHour.end}`
+  : b.inputType === T.is_24hrs ? '24時間' : b.inputType === T.is_closed ? '休み' : '未設定';
+function openNow(bh) {
+  if (!bh) return null;
+  const b = bh[todayKey()] || {};
+  if (b.inputType === T.is_24hrs) return true;
+  if (b.inputType === T.is_closed) return false;
+  if (b.inputType === T.is_open && b.dayHour && b.dayHour.start && b.dayHour.end) { const n = nowHM(); return pad(b.dayHour.start) < n && n < pad(b.dayHour.end); }
+  return null;
+}
+const PREVIEW = q.get('preview') === '1'; // 確認用：時間外でも売場を表示
+function cameraHours(bh) { // 今のサイトと同じ：見せ始めは showCamera.start（なければ開店）、終わりは閉店
+  if (!bh || PREVIEW) return true;
+  const b = bh[todayKey()] || {};
+  if (b.inputType === T.is_24hrs || b.inputType === T.not_set || !b.inputType) return true;
+  if (b.inputType === T.is_closed) return false;
+  const o = b.showCamera && b.showCamera.start ? b.showCamera.start : (b.dayHour && b.dayHour.start), c = b.dayHour && b.dayHour.end;
+  if (!o || !c) return false; const n = nowHM(); return pad(o) < n && n < pad(c);
+}
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+const CAM = '<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+/* 本番の読み取り（REST・読み取り専用） */
+const val = x => { if (!x) return null; if ('stringValue' in x) return x.stringValue; if ('booleanValue' in x) return x.booleanValue;
+  if ('integerValue' in x) return +x.integerValue; if ('doubleValue' in x) return x.doubleValue; if ('geoPointValue' in x) return x.geoPointValue;
+  if ('timestampValue' in x) return x.timestampValue; if ('arrayValue' in x) return (x.arrayValue.values || []).map(val);
+  if ('mapValue' in x) { const o = {}; for (const [k, y] of Object.entries(x.mapValue.fields || {})) o[k] = val(y); return o; } return null; };
+async function loadProd() {
+  const [mine, ph, plus] = await Promise.all([srvJson(`data/s/${encodeURIComponent(ID)}.json`), srvJson('data/ph/index.json'), srvJson('plus/index.json')]);
+  DPH = ph || {}; PLUS = plus || {};
+  let doc = mine;
+  if (!doc) { const r = await fetch(`https://firestore.googleapis.com/v1/projects/veggielcc-production/databases/(default)/documents/directSales/${encodeURIComponent(ID)}`); if (!r.ok) return null; doc = await r.json(); }
+  const f = doc.fields || {}, o = {};
+  for (const [k, y] of Object.entries(f)) o[k] = val(y);
+  if (o.location) o.location = { latitude: o.location.latitude, longitude: o.location.longitude };
+  const x = await loadOwn().catch(() => ({ st: null, prof: null }));   // 店主さんが直した分を重ねる
+  if (x.hours) o.businessHours = x.hours;
+  return { ds: o, ...x };
+}
+async function loadOwn() {
+  const get = p => DEV.db.doc(p).get(), [d, s, p, tg, ph] = await Promise.all([get('directSales/' + ID), get('mievegiStatus/' + ID), get('mievegiProfile/' + ID), get('mievegiTags/' + ID), DEV.db.collection('mievegiProfile/' + ID + '/photos').get()]);
+  const up = {}; ph.forEach(x => { up[x.id] = x.data().data; });
+  const prof = p.exists ? { ...p.data() } : {};
+  prof.photos = ['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'].map(k => up[k]).filter(Boolean);
+  prof.face = up.face || '';
+  return { d: d.exists ? d.data() : null, hours: d.exists ? d.data().businessHours : null, st: s.exists ? s.data() : null, prof, tags: window.MIEVEGI_TAGS.todays(tg.exists ? tg.data() : null) };
+}
+async function loadDev() { const x = await loadOwn(); return x.d ? { ds: x.d, ...x } : null; }
+
+// 左上の「戻る」：直売所の方のページから来たときはそこへ、それ以外は見えベジの一覧へ
+function backLink() {
+  if (new URLSearchParams(location.search).get('sample') === '1') return '';
+  const fromOwner = new URLSearchParams(location.search).get('from') === 'owner';
+  const st = 'display:inline-flex;align-items:center;gap:2px;flex:none;min-height:44px;padding:0 10px 0 4px;margin-left:-4px;border-radius:999px;color:var(--green);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap';
+  const arrow = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return fromOwner
+    ? `<a href="#" style="${st}" onclick="history.back();return false">${arrow}編集に戻る</a>`
+    : new URLSearchParams(location.search).get('from') === 'map'
+      ? `<a href="./#map" style="${st}" onclick="if(history.length>1){history.back();return false}">${arrow}地図に戻る</a>`
+    : new URLSearchParams(location.search).get('from') === 'list'
+      ? `<a href="./#store-${encodeURIComponent(ID)}" style="${st}" onclick="if(history.length>1){history.back();return false}">${arrow}売場に戻る</a>`
+      : `<a href="./" style="${st}">${arrow}見えベジ</a>`;
+}
+// 見えベジ＋（本番）は、モザイク済みで40分以内の写真だけ出す
+const plusCams = ds => (ds.cameras || []).filter(c => c && c.mac && PLUS.mosaic && PLUS[c.mac] && Date.now() - Date.parse(PLUS[c.mac]) < 40 * 6e4).map(c => `${SRV}plus/${c.mac}.jpg?t=${Date.now()}`);
+function camUrls(ds) {
+  const rv = ds.realtimeview || {}, t = Date.now();
+  const u = [rv.imagePath, rv.imagePath1, rv.imagePath2].map(x => (x || '').trim()).filter(Boolean);
+  if (u.length) return u.map(x => (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(x) : x) + (x.includes('?') ? '&' : '?') + 't=' + t);
+  if (PROD) return plusCams(ds);
+  return (ds.cameras || []).filter(c => c && c.mac).map(c => storageUrl('cameras/' + c.mac + '/latest.png') + '&t=' + t);
+}
+function camUrl(ds) {
+  const rv = ds.realtimeview || {};
+  const u = [rv.imagePath, rv.imagePath1, rv.imagePath2].map(x => (x || '').trim()).find(Boolean);
+  if (u) return (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(u) : u) + (u.includes('?') ? '&' : '?') + 't=' + Date.now();
+  if (PROD) return plusCams(ds)[0] || null;
+  const cam = (ds.cameras || []).find(c => c && c.mac);
+  return cam ? storageUrl('cameras/' + cam.mac + '/latest.png') + '&t=' + Date.now() : null;
+}
+
+const SAMPLE_SHELF = 'https://cam.mievegi.com/cam/data/ph/ab6498167f02e7.jpg';
+function render({ ds, st, prof, tags }) {
+  tags = tags || [];
+  const closed = st && st.closedDate === today();
+  const open = openNow(ds.businessHours);
+  const chip = closed ? '<span class="chip red">本日は臨時休業</span>'
+    : open === true ? `<span class="chip">営業中 ${esc(hourText(ds.businessHours[todayKey()]))}</span>`
+    : open === false ? '<span class="chip off">営業時間外</span>' : '';
+  const place = `${ds.prefecture || ''}${ds.city || ''}`;
+  const all = ((prof && prof.photos && prof.photos.length ? prof.photos : ds.imageStoragePaths) || []).filter(Boolean).filter(p => !PROD || !Object.keys(DPH).length || DPH[p] || /^(https?:|data:)/.test(p)).slice(0, 10).map(storageUrl);   // 元から失われている写真は出さない
+  const face = prof && prof.face;
+  const intro = (prof && prof.intro) || ds.description || '', story = (prof && prof.story) || '';
+  const when = prof && prof.storyAt && prof.storyAt.toDate ? (d => `${d.getMonth() + 1}月${d.getDate()}日`)(prof.storyAt.toDate()) : '';
+  const TG = window.MIEVEGI_TAGS;
+  let cams = camUrls(ds), sample = false;
+  if (!cams.length && !PROD && tags.length) { // テスト用の店：見本の売場写真に札を出す（2台目に札があれば2台ぶん）
+    cams = TG.ofCam(tags, 1).length ? [SAMPLE_SHELF, SAMPLE_SHELF] : [SAMPLE_SHELF]; sample = true;
+  }
+  const adr = `${ds.prefecture || ''}${ds.city || ''}${ds.otherCityAddress || ''}`;
+  const map = ds.location ? `https://www.google.com/maps/search/?api=1&query=${ds.location.latitude},${ds.location.longitude}` : adr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(adr)}` : '';
+
+  // 一番上：カメラがある店は「今の売場」を先頭に（2台なら2枚）、続けてお店の写真
+  const nCam = cams.length ? cams.length : (st && st.maintenance ? 1 : 0);
+  const hasCam = nCam > 0;
+  let camSlide = '';
+  for (let c = 0; c < nCam; c++) {
+    const lab = nCam > 1 ? `カメラ${c + 1}` : '';
+    const body = closed ? `<div class="maint">${CAM}<b>本日は臨時休業です</b><span>またのお越しをお待ちしています</span></div>`
+      : st && st.maintenance ? `<div class="maint">${CAM}<b>ただいまカメラの調整中です</b><span>売場は通常どおり営業しています</span></div>`
+      : !cameraHours(ds.businessHours) ? `<div class="maint">${CAM}<b>本日の営業は終了しました</b><span>また明日の売場をお楽しみに</span></div>`
+      : `<div class="live"><img class="camimg" ${c ? '' : 'id="camimg"'} src="${esc(cams[c])}" alt="今の売場の様子${lab}" ${sample && c === 1 ? 'style="transform:scaleX(-1)"' : ''}>${TG.html(TG.ofCam(tags, c), false)}<p class="tag">● LIVE 今の売場${lab ? ' ' + lab : ''}</p></div>`;
+    camSlide += `<figure class="camfig">${body}</figure>`;
+  }
+  const keep = Math.max(1, 3 - nCam), heroPhotos = all.slice(0, keep), more = all.slice(keep);
+  const n = nCam + heroPhotos.length;
+  const gallery = n
+    ? `<div class="gallery"><div class="slides n${n}" id="slides">${camSlide}${heroPhotos.map((p, i) => `<figure><img src="${esc(p)}" alt="${esc(ds.name)}の写真${i + 1}" ${i || hasCam ? 'loading="lazy"' : ''}></figure>`).join('')}</div>
+       ${n > 1 ? `<p class="count" id="count">1 / ${n}</p>` : ''}</div>
+       ${hasCam ? `<p class="camcap">いちばん上は今の売場です。${sample ? '（テスト用の店なので、見本の売場写真に札を出しています）' : '行く前に、並んでいる野菜を確認できます。'}</p>` : ''}`
+    : `<div class="nocam"><p><b>この直売所には、まだ見えベジのカメラがありません。</b><br>行く前に、営業時間とお店の紹介をご確認ください。</p><a href="camera.html">直売所の方へ：売場カメラのご案内 →</a></div>`;
+  const camHtml = '';
+  const order = [['monday',1],['tuesday',2],['wednesday',3],['thursday',4],['friday',5],['saturday',6],['sunday',0]];
+  const tk = todayKey();
+  const allUnset = !ds.businessHours || order.map(([k]) => k).concat('publicHoliday').every(k => hourText(ds.businessHours[k]) === '未設定');
+  const hours = !allUnset
+    ? order.map(([k, d]) => `<dt class="${k === tk ? 'today' : ''}">${DAYS[d]}曜日</dt><dd class="${k === tk ? 'today' : ''}">${esc(hourText(ds.businessHours[k]))}</dd>`).join('')
+      + `<dt class="${tk === 'publicHoliday' ? 'today' : ''}">祝日</dt><dd class="${tk === 'publicHoliday' ? 'today' : ''}">${esc(hourText(ds.businessHours.publicHoliday))}</dd>`
+    : '<dt>営業時間</dt><dd>準備中です</dd>';
+  const L = (prof && prof.links) || {};
+  const safe = u => /^https?:\/\//.test(u || '') ? u : '';
+  const linkBtns = [[safe(L.instagram), 'Instagram'], [safe(L.line), 'LINE'], [safe(L.web), 'ホームページ・通販']]
+    .concat(!L.instagram && !L.line && !L.web && safe(ds.url) ? [[ds.url, /instagram\.com/.test(ds.url) ? 'Instagram' : 'お店のSNS・サイト']] : [])
+    .filter(x => x[0]).map(([u, t]) => `<a class="btn line" href="${esc(u)}" rel="noopener">${t}</a>`).join('');
+  const sns = '';
+
+  document.title = `${ds.name}｜${place}の直売所`;
+  app.innerHTML = `
+  <header class="top"><div class="in"><div style="display:flex;align-items:center;gap:6px;min-width:0">${backLink()}<p class="shop" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(ds.name)}</p></div>${chip}</div></header>
+  ${(() => { let k = ''; try { k = JSON.parse(localStorage.getItem('mvOwner') || '{}')[ID] || ''; } catch (e) {}
+    return k ? `<div style="margin:10px 16px 0;padding:12px 14px;border-radius:12px;background:#fff3ef;border:1.5px solid #e0462c;color:#18241b">
+      <p style="margin:0;font-weight:700;color:#b8321b">✏️ お店の方へ</p>
+      <p style="margin:4px 0 10px;font-size:13px">このページの話・写真・お名前・SNSは、下のボタンから直せます。お客さんには出ていません。</p>
+      <a href="owner.html#k=${encodeURIComponent(k)}&tab=post" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:#e0462c;color:#fff;font-weight:700;text-decoration:none">このページを直す</a></div>` : ''; })()}
+  ${gallery}
+  <div class="title"><p>${esc(place)}・${esc(ds.category || '直売所')}</p><h1>${esc(ds.name)}</h1></div>
+  <div class="grid">
+    <div class="main">
+      ${closed ? '<p class="notice" style="margin:0">本日は臨時休業です。またのお越しをお待ちしています。</p>' : ''}
+      ${(() => { const y = prof && prof.say, td = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+        return y && y.text && y.date === td ? `<div class="saybox k-${esc(y.kind || 'msg')}"><span>お店からのひとこと${y.at ? '・' + esc(y.at) : ''}</span><b>${esc(y.text)}</b></div>` : ''; })()}
+      ${camHtml}
+      ${intro || face || (prof && prof.maker) ? `<section class="card"><h2>お店の紹介</h2>
+        ${face || (prof && prof.maker) ? `<div class="maker">${face ? `<img src="${esc(face)}" alt="生産者の写真">` : ''}<div>${prof && prof.maker ? `<small>生産者</small><b>${esc(prof.maker)}</b>` : ''}</div></div>` : ''}
+        ${intro ? `<p class="story">${esc(intro)}</p>` : ''}</section>` : ''}
+      ${story ? `<section class="card"><h2>農家さんの話${when ? `<span style="font-size:13px;margin-left:8px;opacity:.7">${when}</span>` : ''}</h2>
+        ${prof.title ? `<p style="margin:0 0 8px;font-weight:700;font-size:18px">${esc(prof.title)}</p>` : ''}<p class="story">${esc(story)}</p></section>` : ''}
+      ${more.length ? `<section class="card"><h2>写真</h2><div class="thumbs">${more.map((u, i) => `<button class="th" data-big="${esc(u)}" aria-label="写真を大きく見る"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div></section>` : ''}
+    </div>
+    <aside class="side">
+      <section class="card"><h2>営業時間</h2><dl class="dl">${hours}</dl></section>
+      <section class="card"><h2>場所</h2><p style="margin:0">${esc(place + (ds.otherCityAddress || ''))}</p>
+        ${map ? `<a class="btn" href="${map}" rel="noopener">道順を見る</a>` : ''}</section>
+      ${linkBtns ? `<section class="card"><h2>SNS・リンク</h2>${linkBtns.replace('btn line"', 'btn line" style="margin-top:0"')}</section>` : ''}
+    </aside>
+  </div>
+  ${map ? `<div class="bar"><a class="btn" href="${map}" rel="noopener">道順を見る</a></div>` : ''}
+  <footer><p><svg width="18" height="18" viewBox="0 0 76 76" aria-hidden="true"><rect x="4" y="4" width="68" height="68" rx="18" fill="#1f5a32"/><path d="M38 58 V36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M38 40 C38 28 28 22 18 24 C18 34 26 41 38 40 Z" fill="#fff"/><path d="M38 36 C38 26 46 20 56 22 C56 31 49 37 38 36 Z" fill="#cfe5c6"/><circle cx="60" cy="16" r="10" fill="#e0462c" stroke="#fff" stroke-width="4"/></svg>見えベジでつくったホームページ</p></footer>`;
+
+  app.querySelectorAll('[data-big]').forEach(b => b.addEventListener('click', () => {
+    const lb = document.createElement('button'); lb.className = 'lb'; lb.setAttribute('aria-label', '閉じる');
+    lb.innerHTML = `<img src="${esc(b.dataset.big)}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); lb.focus();
+  }));
+  const sl = document.getElementById('slides'), ct = document.getElementById('count');
+  if (sl && ct) sl.addEventListener('scroll', () => { ct.textContent = `${Math.round(sl.scrollLeft / sl.clientWidth) + 1} / ${n}`; }, { passive: true });
+}
+
+let DATA = null;
+function rerender() { // スクロール位置を保ったまま描き直す
+  const y = window.scrollY, sl = document.getElementById('slides'), x = sl ? sl.scrollLeft : 0;
+  render(DATA); window.scrollTo(0, y); const s2 = document.getElementById('slides'); if (s2) s2.scrollLeft = x;
+}
+async function load() {
+  if (!ID) { app.innerHTML = '<p class="note" style="padding:16px">お店が指定されていません。</p>'; return; }
+  try {
+    DATA = PROD ? await loadProd() : await loadDev();
+    if (!DATA) { app.innerHTML = '<p class="note" style="padding:16px">お店が見つかりません。</p>'; return; }
+    try { MIEVEGI_CAMS.apply(DATA.ds, await MIEVEGI_CAMS.load()); } catch (e) {}
+    render(DATA);
+  } catch (e) { app.innerHTML = '<p class="note" style="padding:16px">読み込めませんでした。少し待ってから開き直してください。</p>'; return; }
+  {
+    // 直売所の方が札や表示を変えたら、開いているページにすぐ反映する
+    DEV.db.doc('mievegiTags/' + ID).onSnapshot(d => { DATA.tags = window.MIEVEGI_TAGS.todays(d.exists ? d.data() : null); rerender(); });
+    DEV.db.doc('mievegiStatus/' + ID).onSnapshot(d => { DATA.st = d.exists ? d.data() : null; rerender(); });
+  }
+  // カメラの画像は1分ごとに新しくする
+  setInterval(() => { document.querySelectorAll('.camimg').forEach(im => { if (!/^data:/.test(im.src) && !im.src.includes('photoGallaryPosts')) im.src = im.src.replace(/([?&]t=)\d+/, '$1' + Date.now()); }); }, 60 * 1000);
+}
+load();
+}
+</script>
+</body>
+</html>
