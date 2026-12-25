@@ -32,7 +32,7 @@ h1,h2{font-family:"Kiwi Maru",serif;font-weight:500;line-height:1.3;margin:0;tex
 a{color:var(--leaf)}
 .wrap{max-width:560px;margin:0 auto}
 .test{background:#fff4cc;color:#5a4500;font-size:13px;text-align:center;padding:6px 12px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px}
 .logo{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:"Kiwi Maru",serif;font-size:22px;color:var(--ink);text-decoration:none}
 .logo b{font-weight:500;color:var(--leaf)}
@@ -86,10 +86,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 @media (max-width:899px){.one-wide .shot{aspect-ratio:4/3}}
 .night{padding:18px 0 4px}
 .tabekata{padding:18px 16px 4px}.tabekata h2{margin:0 0 4px;font-size:20px}.tabekata .lead{margin:0 0 10px;color:#5d655f;font-size:14px}
-.tk-list{display:grid;gap:10px}.tk{background:#fff;color:#2a2f2b;border:1px solid #e4ded2;border-radius:14px;padding:14px 16px}
-.tk-v{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:#1f5a32;color:#fff;font-size:12px;font-weight:700}
-.tk h3{margin:0 0 6px;font-size:17px}.tk p{margin:0;font-size:14px;line-height:1.75}.tk .tk-who{margin-top:8px;font-size:12px;color:#8a8f88}.tk-more{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#1f5a32}
-@media (min-width:900px){.tabekata{padding-left:24px;padding-right:24px}.tk-list{grid-template-columns:repeat(3,1fr)}}
+.tk-list{display:grid;gap:26px}.tk{display:grid;grid-template-columns:44% minmax(0,1fr);color:var(--ink)}
+.tk-art{display:flex;align-items:center;justify-content:center;padding:16px 10px}.tk-art svg{width:100%;max-width:150px;display:block}
+.tk-b{padding:2px 16px 0;align-self:center}.tk h3{margin:0;font-size:25px;line-height:1.3}.tk p{margin:0}.tk-t{font-size:14px;font-weight:700;color:var(--leaf)}
+.tk dl{margin:8px 0 0}.tk dl div{padding:5px 0;border-top:1px solid var(--line);line-height:1.4}.tk dt{font-size:12px;opacity:.72}.tk dd{margin:0;font-size:15px;font-weight:700}
+.tk-f{grid-column:1/-1;position:relative;padding:0 16px}.tk summary{display:inline-flex;align-items:center;min-height:44px;font-size:14px;cursor:pointer;list-style:none}.tk summary::-webkit-details-marker{display:none}.tk summary::after{content:"＋";margin-left:6px}.tk details[open] summary::after{content:"−"}
+.tk details p{font-size:14px;line-height:1.75}.tk details .tk-who{margin-top:6px;font-size:12px;opacity:.72}.tk-more{position:absolute;right:16px;top:0;display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--leaf)}
+@media (max-width:899px){.tabekata{padding-left:0;padding-right:0}.tabekata h2{padding:0 16px 8px}}
+@media (min-width:900px){.tabekata{padding-left:24px;padding-right:24px}.tk-list{grid-template-columns:repeat(3,1fr)}.tk-b{padding-right:0}.tk-f{padding:0}.tk-more{right:0}}
 .night h2{padding:0 16px;margin:0 0 4px;font-size:20px}.night>h2{margin-bottom:12px}
 .night .lead{padding:0 16px;margin:0 0 12px;color:var(--sub);font-size:14px}
 .stories{display:flex;gap:12px;overflow-x:auto;padding:0 16px 8px;scroll-snap-type:x mandatory}
@@ -317,18 +321,66 @@ input,select.f{min-height:48px;padding:0 12px;border:1px solid var(--line);borde
 .lp3c .lp-ic{display:inline-flex;color:var(--leaf)}
 .lp3t{position:absolute;top:14px;right:0;padding:3px 12px 3px 18px;font-size:12px;font-weight:700;color:#fff;clip-path:polygon(8px 0,100% 0,100% 100%,8px 100%,0 50%)}
 .c1 .lp3t{background:#e0462c}.c2 .lp3t{background:#2f7fb8}.c3 .lp3t{background:#1f5a32}
+/* 売場の写真が主役：角丸・枠・左右の余白をなくす */
+.card{border:0;border-radius:0;background:none}.duo{background:none}.tag{border-radius:2px}.peek .ph{border-radius:0;box-shadow:none}
+@media (max-width:899px){
+  .list{gap:0;padding:12px 0 8px}.card .body{padding:12px 16px 30px}.duo .shot{flex-basis:92%}
+  .favs{padding-left:0;padding-right:0}.favs h2{margin-left:0;margin-right:0;padding-left:16px;padding-right:12px;white-space:nowrap}.favs h2 .fav-live{flex:none}.favs .list{padding-left:0;padding-right:0}
+}
+@media (min-width:900px){.card .body{padding:12px 2px 14px}}
+/* 見出しの帯：右上の端から光だけが差し込む。朝＝朝の光、昼＝日差し、夕方＝西日、夜＝月明かり */
+.hero>*{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;inset:auto;pointer-events:none;z-index:0;opacity:1;animation:none}
+.hero.t-morning{background:radial-gradient(95% 150% at 104% -12%,#fbe3ac 0%,rgba(250,232,190,.75) 30%,rgba(243,240,226,0) 68%),#eef0e4}
+.hero.t-day{background:radial-gradient(95% 150% at 104% -12%,#fffdf0 0%,rgba(240,248,246,.85) 26%,rgba(190,220,232,0) 68%),linear-gradient(200deg,#b5d8e6,#c9e2e6 60%,#d9e9df);color:#18241b}
+.hero.t-evening{background:radial-gradient(100% 160% at 104% -8%,#ffc777 0%,rgba(243,146,76,.88) 26%,rgba(200,86,52,.45) 52%,rgba(168,66,48,0) 76%),linear-gradient(205deg,#b9502f 20%,#9c3d35 60%,#74303f)}
+.hero.t-night{background:radial-gradient(85% 145% at 104% -14%,#7d8fb5 0%,rgba(61,80,120,.7) 27%,rgba(17,26,43,0) 66%),#101927}
+/* 斜めに差し込む、ぼかした光の帯 */
+.hero.t-morning::before,.hero.t-day::before,.hero.t-evening::before,.hero.t-night::before{right:-70px;top:-150px;width:330px;height:470px;background:linear-gradient(90deg,transparent 4%,rgba(255,250,232,.5) 12% 25%,transparent 34% 42%,rgba(255,250,232,.34) 50% 57%,transparent 66% 74%,rgba(255,250,232,.2) 82% 87%,transparent 96%);transform:rotate(38deg);transform-origin:70% 30%;filter:blur(6px);-webkit-mask:linear-gradient(180deg,#000 12%,rgba(0,0,0,.55) 45%,transparent 88%);mask:linear-gradient(180deg,#000 12%,rgba(0,0,0,.55) 45%,transparent 88%)}
+.hero.t-morning::before{opacity:.95}.hero.t-day::before{opacity:1}.hero.t-evening::before{opacity:.5}.hero.t-night::before{opacity:.16}
+/* 端からのぞく光。夜だけは、お月様が半分 */
+.hero::after{right:-150px;top:-150px;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,248,224,.95) 0,rgba(255,244,212,.62) 22%,rgba(255,238,200,.28) 48%,rgba(255,236,196,.08) 74%,rgba(255,236,196,0) 100%)}
+.hero.t-day::after{opacity:.75}.hero.t-evening::after{opacity:.8}
+.hero.t-night::after{right:-38px;top:26px;width:76px;height:76px;background:linear-gradient(200deg,#fbf8ec,#e9e3cd);box-shadow:0 0 46px 6px rgba(214,222,240,.28)}
+.hero.t-evening p{color:#fff}.hero.t-day h1{color:#16492c}.hero.t-day p,.hero.t-day .peek .cap{color:#2f4a40}.hero.t-day .peek .cap b{color:#18241b}.hero.t-day .shun{color:#16492c;background:rgba(255,255,255,.4)}.hero .peek .lv{color:#fff}
+@media (min-width:900px){.hero h1{font-size:clamp(30px,3.2vw,44px)}.hero.t-night::after{top:-38px;right:auto;left:calc(100% - 700px)}
+.hero.t-morning::before,.hero.t-day::before,.hero.t-evening::before,.hero.t-night::before{width:620px;height:820px;top:-240px;right:60px}}
+html.embed .hero::before{display:none!important}
+.tools{scrollbar-width:none}.tools::-webkit-scrollbar{display:none}
+.tools{position:sticky;top:0;z-index:6;background:var(--bg)}
+.tools .citychip{position:relative;flex:none;display:inline-flex;flex-direction:row;flex-wrap:nowrap;margin:0;width:auto;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px "Zen Kaku Gothic New",sans-serif;white-space:nowrap}.citychip::after{content:"";width:6px;height:6px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.6}.tools .citychip.on{border:2px solid var(--leaf);color:var(--leaf)}.citychip:focus-within{outline:2px solid var(--leaf);outline-offset:2px}
+.citychip select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+@media (max-width:899px){.hero{padding:14px 20px 14px}.hero .txt>p.kk{display:none}.hero h1{font-size:25px;line-height:1.35;margin:0 0 4px}.hero p{font-size:13px}.hero .shun{margin-top:8px;padding:4px 12px}.tools{padding:10px 16px 10px}.list{padding-top:0}}
+.nt{padding:16px 16px 10px}.nt h2{margin:0 0 6px;font-size:20px}
+.dv{display:flex;gap:4px;margin:0 -16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.dv::-webkit-scrollbar{display:none}.dv a{position:relative;flex:0 0 92%;scroll-snap-align:start;color:#fff;text-decoration:none}.dv video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1b2a22}.dv strong{position:absolute;right:10px;top:8px;padding:0 10px;border-radius:2px;background:rgba(10,18,14,.72);font-size:26px;font-variant-numeric:tabular-nums}.dv b{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:2px;background:rgba(10,18,14,.72);font-size:14px}
+@media (min-width:900px){.nt{padding:18px 24px 10px;max-width:760px}.dv{margin:0}.dv a{flex-basis:49%}}
+/* 空の帯に、天気を縦書きで */
+.hero .txt{position:relative}
+.sky{position:absolute;right:4px;top:2px;display:flex;flex-direction:column;align-items:center;gap:5px;text-shadow:0 0 10px rgba(0,0,0,.18)}.sky small{font-size:11px;letter-spacing:.08em;opacity:.85}
+.sky span{writing-mode:vertical-rl;display:block;line-height:1.5}.sky b{display:block;font:400 16px "Kiwi Maru",serif;letter-spacing:.05em}.sky i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;opacity:.85}
+.t-morning .sky,.t-day .sky{color:#16492c;text-shadow:none}.t-evening .sky,.t-night .sky{color:#fff}
+@media (max-width:899px){.hero .txt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}.hero h1{font-size:18px;margin:0;line-height:1.4;order:1;white-space:nowrap}
+.sky{position:static;order:2;gap:0;align-items:flex-end;line-height:1.35}.sky span{writing-mode:horizontal-tb;display:flex;flex-direction:column-reverse;align-items:flex-end;line-height:1.35}.sky small{display:none}.sky b{font-size:17px}.sky i{letter-spacing:.04em}.sky i::before{content:attr(data-w)}
+.hero .shun{order:3}.t-night .sky{margin-right:34px}.hero.t-night::after{top:10px;width:64px;height:64px;right:-30px}}
+/* 今日が雨・雪・くもりの日は、空の表情も変える */
+.hero.w-cloud::before,.hero.w-rain::before,.hero.w-snow::before{opacity:.25}.hero.w-cloud::after,.hero.w-rain::after,.hero.w-snow::after{opacity:.4}
+.hero.w-cloud,.hero.w-rain,.hero.w-snow{background-blend-mode:normal}.hero.w-rain.t-day,.hero.w-rain.t-morning,.hero.w-snow.t-day,.hero.w-snow.t-morning{background:linear-gradient(200deg,#d3dde0,#b9c9cd 60%,#c6d3cf)}.hero.w-cloud.t-day,.hero.w-cloud.t-morning{background:linear-gradient(200deg,#eef1ee,#cddbdd 55%,#d6e2dc)}
+.hero.w-rain .txt::before{content:"";position:absolute;right:-20px;top:-20px;bottom:-20px;width:55%;pointer-events:none;background:repeating-linear-gradient(104deg,transparent 0 13px,rgba(255,255,255,.5) 13px 14px,transparent 14px 31px);-webkit-mask:linear-gradient(270deg,#000,transparent);mask:linear-gradient(270deg,#000,transparent)}
+@media (min-width:900px){.sky{position:static;flex-direction:row;gap:10px;margin:0 0 10px}.sky small{font-size:13px}.sky span{writing-mode:horizontal-tb;display:flex;gap:10px;align-items:baseline}.sky i{font-size:13px}}
 </style>
 <script src="japanese-holidays.min.js"></script>
 <script src="stores.js"></script>
 <script src="tags.js?v=7"></script>
-<script src="cams.js?v=5"></script>
+<script src="cams.js?v=6"></script>
 <style>
+html.embed{color-scheme:light only!important}
 html.embed,html.embed body{background:transparent!important;margin:0}
 html.embed .test,html.embed header,html.embed footer{display:none!important}
 html.embed main#app{max-width:none;padding:0;margin:0}
 html.embed .hero{display:block!important;padding:0!important;background:none!important;min-height:0!important;box-shadow:none!important}
 html.embed .peek{display:block!important}
 html.embed .hero::after{display:none!important}
+html.embed .hero{grid-template-columns:minmax(0,1fr)!important}html.embed .peek{min-width:0;max-width:100vw}html.embed .peek .ph{border-radius:0;box-shadow:none}html.embed .peek .cap{margin:10px 20px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.embed .peek .cap,html.embed .peek .cap b{color:#16201a!important}
 </style>
 <script>if(new URLSearchParams(location.search).get('embed')==='peek')document.documentElement.classList.add('embed');</script>
@@ -343,6 +395,7 @@ html.embed .peek .cap,html.embed .peek .cap b{color:#16201a!important}
 <main class="wrap" id="app"><p class="empty">売場の情報を読み込んでいます…</p></main>
 <footer class="wrap">
   <div>見えベジ ／ 運営：Veggie株式会社</div>
+  <div style="font-size:12px;opacity:.75">天気は気象庁の予報をもとに作成</div>
   <nav><a href="./">見えベジ（近日公開）</a><a href="camera.html">見えベジカム</a><a href="https://www.veggiejapan.com/">運営会社</a></nav>
   <div style="margin-top:6px">お問い合わせ：info@veggiejapan.com</div>
   <div style="margin-top:8px;font-size:12px"><a href="https://www.veggiejapan.com/tokushoho.html">特定商取引法に基づく表記</a>　<a href="https://docs.google.com/document/d/1-iEbkh0vGpKU9Lza1iSMR4xVcvpbLMOvKLxCqj1vnbk/edit?usp=sharing">プライバシーポリシー</a>　<a href="https://www.instagram.com/mievegi/" target="_blank" rel="noopener">Instagram</a><br>このサイトでは、利用状況を知るためにGoogleアナリティクスを使っています。</div>
@@ -359,7 +412,12 @@ const storageUrl = (path, bust) => `https://firebasestorage.googleapis.com/v0/b/
 // お店の写真は、小さい写し（ph/）があればそれを使う
 let PH = {};
 const phP = fetch('https://veggie-llc.github.io/mievegi-test/ph/index.json?t=' + Math.floor(Date.now() / 6e5)).then(r => r.ok ? r.json() : {}).then(j => { PH = j || {}; }).catch(() => {});
-const photoUrl = p => PH[p] ? 'https://veggie-llc.github.io/mievegi-test/ph/' + PH[p] : storageUrl(p);
+// 自分のサーバーに写したお店の情報と写真（tools/vps-data.sh）。まだ無い・読めないときは、これまでどおり Firebase から読む
+const DATA = 'https://cam.mievegi.com/cam/data/';
+const dataJson = (f, ms = 4000) => fetch(DATA + f, { signal: AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined }).then(r => r.ok ? r.json() : null).catch(() => null);
+let DPH = {};
+const dphP = dataJson('ph/index.json').then(j => { DPH = j || {}; });
+const photoUrl = p => PH[p] ? 'https://veggie-llc.github.io/mievegi-test/ph/' + PH[p] : DPH[p] ? DATA + 'ph/' + DPH[p] : storageUrl(p);
 const STATUS_URL = 'https://raw.githubusercontent.com/Veggie-LLC/mievegi-test/status/status.json'; // 画像の更新時刻（サーバー側で定期確認）
 const LIVE_API = 'https://mievegi-api.pages.dev/'; // 開いた瞬間に画像の更新時刻を調べる（Cloudflare）
 // 自社カメラサーバー（ソリッドのSIMカメラ → KAGOYA VPS → 顔モザイク → latest.jpg）
@@ -455,6 +513,8 @@ const THIRTY_MINUTES = 30 * 60 * 1000;
 const isCameraOnline = lastSeen => !!lastSeen && (Date.now() - Date.parse(lastSeen)) <= THIRTY_MINUTES;
 
 /* 1店舗のカメラ画像の一覧（見えるものだけLIVE、時間外は「本日は終了しました」画像） */
+// 写真のURLにつける印。5分ごとに変わる（変わるまでは、読み込み済みの写真をそのまま使う）
+const photoKey = () => state.pkey || (state.pkey = Math.floor(Date.now() / 3e5));
 function cameraShots(ds, bust) {
   const r = cameraShotsRaw(ds, bust);
   // テスト店：カメラを返却したなどで今の画像が無いときは、見本の売場写真を出す（札もその上に立つ）
@@ -471,7 +531,8 @@ function cameraShotsRaw(ds, bust) {
       const online = isCameraOnline(cam.lastSeen);
       // 時間外 → 今までどおり「本日は終了しました」。営業時間内なのにカメラだけ止まっている → 「カメラ調整中」
       if (hours && !online) { shots.push({ live: false, maint: true }); continue; }
-      shots.push({ live: hours, closed: !hours, updated: hours ? Date.parse(cam.lastSeen) : null, src: hours ? storageUrl(`cameras/${cam.mac}/latest.png`, bust) : storageUrl(CLOSED_IMG) });
+      const okm = hours && plusOk(cam.mac);   // モザイク済みの写真があるときだけ出す
+      shots.push({ live: okm, closed: !okm, updated: okm ? Date.parse(state.plus[cam.mac]) : null, src: okm ? storageUrl(`cameras/${cam.mac}/latest.png`, photoKey()) : photoUrl(CLOSED_IMG) });
     }
     return { kind: '見えベジ＋', shots };
   }
@@ -480,13 +541,17 @@ function cameraShotsRaw(ds, bust) {
   const open = checkIfCameraIsOpen(ds);
   // カメラ画像がまだ無いお店（追加したばかりなど）は「カメラ調整中」を出す
   if (!urls.length) return { kind: '見えベジ', shots: [{ live: false, maint: true, prep: true }] };
-  if (!open) return { kind: '見えベジ', shots: (urls.length ? urls : ['']).map(() => ({ live: false, closed: true, src: storageUrl(CLOSED_IMG) })) };
+  if (!open) return { kind: '見えベジ', shots: (urls.length ? urls : ['']).map(() => ({ live: false, closed: true, src: photoUrl(CLOSED_IMG) })) };
   const st = state.status && state.status.stores[ds.id];
   for (const u of urls) {
     const rec = st && st.shots.find(x => x.url === u);
     const updated = rec && rec.updated ? Date.parse(rec.updated) : null;
     const live = updated ? (Date.now() - updated) <= STALE_MS : (state.status === undefined ? false : !state.status);
-    shots.push({ live, updated, src: (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(u) : u) + (u.includes('?') ? '&' : '?') + 't=' + bust });
+    const src = (window.MIEVEGI_CAMS ? MIEVEGI_CAMS.mirror(u) : u) + (u.includes('?') ? '&' : '?') + 't=' + photoKey();
+    if (endImg.has(small(src))) { shots.push({ live: false, closed: true, src: photoUrl(CLOSED_IMG) }); continue; }
+    // 丸1日以上止まっているカメラの古い写真は出さず「調整中」にする
+    if (!live && updated && Date.now() - updated > 864e5) { shots.push({ live: false, maint: true }); continue; }
+    shots.push({ live, updated, src });
   }
   return { kind: '見えベジ', shots };
 }
@@ -498,12 +563,6 @@ function timeSlot() {
   const h = new Date().getHours();
   return h >= 5 && h < 10 ? 'morning' : h >= 10 && h < 16 ? 'day' : h >= 16 && h < 18 ? 'evening' : 'night';
 }
-const TIME_COPY = {
-  morning: { kicker: 'おはようございます', h1: '朝どれが、<br>並ぶ時間です。', lead: '開店前の売場も、スマホでのぞけます。' },
-  day:     { kicker: '見えベジのカメラがある直売所', h1: '今の売場が、<br>見える直売所。', lead: '行く前に、並んでいる野菜をスマホで確認。' },
-  evening: { kicker: '夕方の売場', h1: '売り切れる前に、<br>のぞいてみませんか。', lead: '残りわずかの野菜も、今の棚でわかります。' },
-  night:   { kicker: 'こんばんは', h1: '今夜読みたい、<br>農家さんの話。', lead: '売場は朝になると、また見られます。' }
-};
 
 // 季節感：今月の旬の野菜（月ごとに自動で変わる）
 const SHUN = ['', '白菜・大根・小松菜', 'ほうれん草・ブロッコリー・菜の花', '菜の花・春キャベツ・新玉ねぎ', 'たけのこ・春キャベツ・アスパラ', 'アスパラ・そら豆・新じゃが', 'きゅうり・ズッキーニ・梅',
@@ -511,23 +570,36 @@ const SHUN = ['', '白菜・大根・小松菜', 'ほうれん草・ブロッコ
 const shunHtml = () => { const m = new Date().getMonth() + 1;
   return `<button type="button" class="shun" onclick="(document.getElementById('tabekata')||{}).scrollIntoView&&document.getElementById('tabekata').scrollIntoView({behavior:'smooth',block:'start'})" aria-label="今月の旬の野菜のレシピを見る"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11 M12 13c0-5-4-8-9-8 0 5 4 8 9 8z M12 11c0-4 3-7 8-7 0 4-3 7-8 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b>${m}月の旬</b>${SHUN[m]}<span class="shun-go">レシピを見る ›</span></button>`; };
 
+// 旬の野菜の絵（自作）。背景色と絵
+const leafy = (dark, mid, stem, root) => `<g stroke="${stem}" stroke-width="7" stroke-linecap="round" fill="none"><path d="M80 142C74 116 54 98 42 74M80 142C80 110 80 84 80 56M80 142C86 116 106 98 118 74M80 142C76 118 66 92 60 60M80 142C84 118 94 92 100 60"/></g><g fill="${dark}"><path d="M42 86C16 76 14 44 34 26 58 40 62 66 42 86z"/><path d="M118 86C144 76 146 44 126 26 102 40 98 66 118 86z"/></g><g fill="${mid}"><path d="M60 74C38 58 42 26 62 12 80 28 80 58 60 74z"/><path d="M100 74C122 58 118 26 98 12 80 28 80 58 100 74z"/></g><path d="M80 82C54 64 58 26 80 10 102 26 106 64 80 82z" fill="${dark}"/><path d="M80 74V28M80 52l-9-9M80 52l9-9M80 64l-10-9M80 64l10-9" stroke="${mid}" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M70 134h20l-4 14h-12z" fill="${root}"/>`;
+const VEG = {
+  '大根': ['#dfeec9', `<g fill="#3f8f45"><path d="M80 50C58 44 40 30 34 8 58 10 76 26 80 50z"/><path d="M80 50C102 44 120 30 126 8 102 10 84 26 80 50z"/></g><path d="M80 52C68 36 68 16 80 2 92 16 92 36 80 52z" fill="#5aae55"/><path d="M52 62C52 46 108 46 108 62 110 96 98 128 82 156 80 159 79 159 77 156 62 128 50 96 52 62z" fill="#fffdf6"/><path d="M52 62C52 46 108 46 108 62 108 70 107 76 106 80 90 86 68 86 53 80 52 74 52 68 52 62z" fill="#cfe6a6"/><path d="M60 98h16M88 112h12M66 126h10" stroke="#d9d3c0" stroke-width="3" stroke-linecap="round"/>`],
+  '白菜': ['#fbeec2', `<path d="M80 152C42 152 28 118 30 80 32 44 48 14 64 14 70 6 90 6 96 14 112 14 128 44 130 80 132 118 118 152 80 152z" fill="#7dbb4e"/><path d="M80 152C52 150 42 118 44 84 46 54 58 28 70 26 74 20 86 20 90 26 102 28 114 54 116 84 118 118 108 150 80 152z" fill="#b9da79"/><path d="M80 152C62 150 56 124 58 98 60 72 70 50 80 44 90 50 100 72 102 98 104 124 98 150 80 152z" fill="#fffdf0"/><path d="M80 140V62M80 96 66 78M80 96l14-18M80 118l-16-16M80 118l16-16" stroke="#d6e3ad" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M36 104C40 128 48 142 62 148M124 104C120 128 112 142 98 148" stroke="#fffdf0" stroke-width="7" stroke-linecap="round" fill="none"/>`],
+  'ほうれん草': ['#f9dfd6', leafy('#1f6b38', '#2f8a48', '#8cc46a', '#d9536f')],
+  '小松菜': ['#e3efd4', leafy('#3a9448', '#56b05a', '#cfe8a8', '#e9f2cf')],
+  'ブロッコリー': ['#fbe3c6', `<path d="M66 88h28l-4 58c-1 6-19 6-20 0z" fill="#a5cf72"/><path d="M70 104 42 84M90 104l28-20" stroke="#a5cf72" stroke-width="13" stroke-linecap="round"/><g fill="#2f7d3c"><circle cx="38" cy="68" r="22"/><circle cx="122" cy="68" r="22"/><circle cx="58" cy="46" r="24"/><circle cx="102" cy="46" r="24"/><circle cx="80" cy="34" r="24"/><circle cx="80" cy="70" r="26"/></g><g fill="#55a657"><circle cx="34" cy="62" r="7"/><circle cx="56" cy="38" r="8"/><circle cx="80" cy="26" r="8"/><circle cx="104" cy="38" r="8"/><circle cx="126" cy="62" r="7"/><circle cx="68" cy="62" r="7"/><circle cx="92" cy="64" r="7"/></g>`],
+  '菜の花': ['#d9ecf2', `<g stroke="#5ba354" stroke-width="6" stroke-linecap="round" fill="none"><path d="M80 154V62M80 104 50 58M80 104l30-46"/></g><path d="M80 134C54 134 38 120 32 100 58 98 76 110 80 134zM80 122C106 122 122 108 128 88 102 86 84 98 80 122z" fill="#3f8f45"/><g fill="#f7c928">${[[80,32],[64,46],[96,46],[80,54],[36,50],[50,38],[48,60],[124,50],[110,38],[112,60]].map(([x, y]) => `<circle cx="${x-5}" cy="${y}" r="6"/><circle cx="${x+5}" cy="${y}" r="6"/><circle cx="${x}" cy="${y-5}" r="6"/><circle cx="${x}" cy="${y+5}" r="6"/>`).join('')}</g><g fill="#c98a12">${[[80,32],[64,46],[96,46],[80,54],[36,50],[50,38],[48,60],[124,50],[110,38],[112,60]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>`],
+};
+const vegArt = v => { const a = VEG[v]; return a ? `<div class="tk-art" style="background:${a[0]}"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(v)}の絵">${a[1]}</svg></div>` : ''; };
 // 旬の食べ方（月ごと）。Claudeが毎月書き足す。農家さんから聞いた話は who に農園名を入れて載せる（聞いていない話を農家さんの言葉にしない）
 const TABEKATA = {
   12: [
-    { v: '大根', t: '部位で使い分ける', b: '首に近い上のほうは甘いので、サラダや大根おろしに。真ん中はやわらかく煮えるので、ふろふきやおでんに。先のほうは辛みが強いので、みそ汁や漬物に。葉は刻んでごま油で炒めれば、ごはんのおともになります。' },
-    { v: '白菜', t: '外から芯まで、無駄なく', b: '外側の葉は鍋やスープに。中のやわらかい葉は、生のままサラダに。芯は薄くそぎ切りにすると火が通りやすく、炒め物に向きます。ざく切りを塩もみして、レモンをしぼれば簡単な浅漬けに。' },
-    { v: 'ほうれん草', t: '寒い時期ほど甘い', b: 'たっぷりのお湯に根元から入れ、30秒〜1分ほどゆでて冷水にとり、しっかりしぼります。おひたしや、バターでさっと炒めるのがおすすめ。根元の赤いところも甘いので、切り落とさずに使ってください。' } ],
+    { v: '大根', t: '部位で使い分ける', p: [['上', 'サラダ・おろし'], ['真ん中', 'おでん・煮物'], ['先', 'みそ汁・漬物']], b: '首に近い上のほうは甘いので、サラダや大根おろしに。真ん中はやわらかく煮えるので、ふろふきやおでんに。先のほうは辛みが強いので、みそ汁や漬物に。葉は刻んでごま油で炒めれば、ごはんのおともになります。' },
+    { v: '白菜', t: '外から芯まで、無駄なく', p: [['外側', '鍋・スープ'], ['内側', '生でサラダ'], ['芯', '薄切りで炒め物']], b: '外側の葉は鍋やスープに。中のやわらかい葉は、生のままサラダに。芯は薄くそぎ切りにすると火が通りやすく、炒め物に向きます。ざく切りを塩もみして、レモンをしぼれば簡単な浅漬けに。' },
+    { v: 'ほうれん草', t: '寒い時期ほど甘い', p: [['ゆでる', '30秒〜1分'], ['食べる', 'おひたし・バター炒め'], ['根元', '甘いので残す']], b: 'たっぷりのお湯に根元から入れ、30秒〜1分ほどゆでて冷水にとり、しっかりしぼります。おひたしや、バターでさっと炒めるのがおすすめ。根元の赤いところも甘いので、切り落とさずに使ってください。' } ],
   1: [
-    { v: '白菜', t: '豚肉と重ねて蒸し煮に', b: '白菜と豚の薄切りを交互に重ね、鍋の高さに切りそろえて立てて並べます。少しの水と酒を入れてふたをし、くたっとするまで煮るだけ。白菜から出る水分で、うま味たっぷりの鍋になります。' },
-    { v: '大根', t: '皮はきんぴらに', b: '煮物にするときは皮を厚めにむき、その皮を細く切ってごま油で炒め、しょうゆとみりんで味をつければ、きんぴらがもう一品できます。歯ごたえがあって、お弁当にも向きます。' },
-    { v: '小松菜', t: '下ゆでいらず', b: 'アクが少ないので、ゆでずにそのまま炒め物やみそ汁に入れられます。油揚げと一緒にだしでさっと煮る煮びたしは、冷めてもおいしい定番です。' } ],
+    { v: '白菜', t: '豚肉と重ねて蒸し煮に', p: [['重ねる', '豚の薄切りと交互に'], ['足す', '少しの水と酒'], ['煮る', 'くたっとするまで']], b: '白菜と豚の薄切りを交互に重ね、鍋の高さに切りそろえて立てて並べます。少しの水と酒を入れてふたをし、くたっとするまで煮るだけ。白菜から出る水分で、うま味たっぷりの鍋になります。' },
+    { v: '大根', t: '皮はきんぴらに', p: [['皮', '厚めにむいて細切り'], ['炒める', 'ごま油で'], ['味', 'しょうゆ・みりん']], b: '煮物にするときは皮を厚めにむき、その皮を細く切ってごま油で炒め、しょうゆとみりんで味をつければ、きんぴらがもう一品できます。歯ごたえがあって、お弁当にも向きます。' },
+    { v: '小松菜', t: '下ゆでいらず', p: [['炒め物', 'そのまま入れる'], ['みそ汁', 'そのまま入れる'], ['煮びたし', '油揚げと一緒に']], b: 'アクが少ないので、ゆでずにそのまま炒め物やみそ汁に入れられます。油揚げと一緒にだしでさっと煮る煮びたしは、冷めてもおいしい定番です。' } ],
   2: [
-    { v: 'ブロッコリー', t: '茎まで甘い', b: '茎はかたい皮を厚めにむき、薄切りにして房と一緒にゆでます。ゆですぎず少しかために上げると、甘みと食感が残ります。マヨネーズのほか、オリーブ油と塩だけでもおいしいです。' },
-    { v: '菜の花', t: 'さっとゆでて、ほろ苦さを', b: '塩を入れたお湯で茎から入れ、1分ほどで上げて冷水へ。からし和えやおひたしにすると、春らしいほろ苦さが楽しめます。ゆですぎると色と香りが抜けるので短めに。' },
-    { v: 'ほうれん草', t: 'ごま和えに', b: 'ゆでてしぼったほうれん草を食べやすく切り、すりごま・しょうゆ・少しの砂糖で和えます。しぼってから和えると、水っぽくならずに仕上がります。' } ]
+    { v: 'ブロッコリー', t: '茎まで甘い', p: [['茎', '皮を厚めにむく'], ['ゆでる', '少しかために'], ['味', 'オリーブ油と塩']], b: '茎はかたい皮を厚めにむき、薄切りにして房と一緒にゆでます。ゆですぎず少しかために上げると、甘みと食感が残ります。マヨネーズのほか、オリーブ油と塩だけでもおいしいです。' },
+    { v: '菜の花', t: 'さっとゆでて、ほろ苦さを', p: [['ゆでる', '茎から入れて1分'], ['冷やす', 'すぐ冷水へ'], ['食べる', 'からし和え']], b: '塩を入れたお湯で茎から入れ、1分ほどで上げて冷水へ。からし和えやおひたしにすると、春らしいほろ苦さが楽しめます。ゆですぎると色と香りが抜けるので短めに。' },
+    { v: 'ほうれん草', t: 'ごま和えに', p: [['しぼる', '水気をしっかり'], ['和える', 'すりごま・しょうゆ'], ['かくし味', '砂糖を少し']], b: 'ゆでてしぼったほうれん草を食べやすく切り、すりごま・しょうゆ・少しの砂糖で和えます。しぼってから和えると、水っぽくならずに仕上がります。' } ]
 };
 const tabekataHtml = () => { const m = new Date().getMonth() + 1, list = TABEKATA[m]; if (!list) return '';
-  return `<section class="tabekata" id="tabekata"><h2>${m}月の旬の野菜、おすすめの食べ方</h2><p class="lead">今月、直売所に並ぶ野菜を、おいしく。</p><div class="tk-list">${list.map(x => `<article class="tk"><p class="tk-v">${esc(x.v)}</p><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p><p class="tk-who">${x.who ? esc(x.who) + 'さんのおすすめ' : '見えベジのおすすめ'}</p><a class="tk-more" href="https://www.kurashiru.com/search?query=${encodeURIComponent(x.v)}" target="_blank" rel="noopener">${esc(x.v)}の人気レシピをもっと見る →</a></article>`).join('')}</div></section>`; };
+  return `<section class="tabekata" id="tabekata"><h2>${m}月の旬を、おいしく。</h2><div class="tk-list">${list.map(x => `<article class="tk">${vegArt(x.v)}<div class="tk-b"><h3>${esc(x.v)}</h3><p class="tk-t">${esc(x.t)}</p>
+    ${x.p ? `<dl>${x.p.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : ''}</div>
+    <div class="tk-f"><details><summary>くわしく</summary><p>${esc(x.b)}</p><p class="tk-who">${x.who ? esc(x.who) + 'さんのおすすめ' : '見えベジのおすすめ'}</p></details><a class="tk-more" href="https://www.kurashiru.com/search?query=${encodeURIComponent(x.v)}" target="_blank" rel="noopener" aria-label="${esc(x.v)}の人気レシピを見る">人気レシピ →</a></div></article>`).join('')}</div></section>`; };
 
 /* ===== 画面 ===== */
 const DAYS = ['日','月','火','水','木','金','土'];
@@ -548,18 +620,51 @@ function autoNear() {
 const hourText = b => !b ? '未設定' : b.inputType === InputHourType.is_open ? `${b.dayHour.start}〜${b.dayHour.end}`
   : b.inputType === InputHourType.is_24hrs ? '24時間' : b.inputType === InputHourType.is_closed ? '休業' : '未設定';
 const todayChip = s => checkIfOpen(s) ? `<span class="chip">営業中 ${esc(hourText(getTodayHour(s)))}</span>`
-  : `<span class="chip off">${esc(getAbsentMessage(s))}</span>`;
+  : getAbsentMessage(s) === '営業時間は準備中' ? '' : `<span class="chip off">${esc(getAbsentMessage(s))}</span>`;   // 時間がわからない店には何も出さない
 const imgTime = t => { const d = new Date(t), now = new Date(); const hm = `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
   return (d.toDateString() === now.toDateString() ? hm : `${d.getMonth() + 1}/${d.getDate()} ${hm}`) + ' の画像'; };
 const km = (a, b) => { const r = x => x*Math.PI/180, R = 6371; const dl = r(b.lat-a.lat), dn = r(b.lng-a.lng);
   const x = Math.sin(dl/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(x)); };
 const isLiveNow = s => cameraShots(s, state.bust).shots.some(x => x.live);
-const small = u => window.MIEVEGI_CAMS && MIEVEGI_CAMS.thumb ? MIEVEGI_CAMS.thumb(u) : u;
+// 暗くて売場が見えない写真の店は、一覧の後ろに回し、大きな写真には使わない
+const darkImg = new Map(), endImg = new Set();
+// カメラ側から届く「本日は終了致しました。」の絵の特徴（これが届いている店はLIVEにしない）
+const END_SIG = 'e9ebede5d3c5d3dae0d6d2cfc4c0c6c7e8ebecdebdd0d6dde0babcb2b0bab6bde8ebedd9c1cbcfd8d8cad0bbadb9bfbee8eaeac0b6b6c1ccbeb9cecda8b3b7b8e7e9dbd3cfbdd3dcc6bfc9c8bdb7bdb6e7eadcd5c2958e9fa6a7bfcdd6c2afb0ece5dedfc78bb299b1afabbbc6b9b1aae2dcc9e6e7d1dacccfc2aeadc0baadace4cfb3bfbacfd5d1c0c9adbbc3cbb5afaca5b4b6cecac2c0b3bcd6d4dec2b0b6aba8afb1c4c5c2c7c5c3cbd0d3bdb7afacaab4b3b7c6cac5c6c0cad0c3aeb0b3'.match(/../g).map(x => parseInt(x, 16));
+async function checkDark() {
+  const h = new Date().getHours(); if (h >= 8 && h < 16) return;
+  const urls = [...new Set(state.stores.filter(s => !s.cameras || !s.cameras.length).flatMap(s => cameraShots(s, state.bust).shots.filter(x => x.src && !x.closed && !x.sample).map(x => small(x.src))))].filter(u => !darkImg.has(u));
+  await Promise.all(urls.map(async u => { try {
+    const bmp = await createImageBitmap(await (await fetch(u)).blob()), c = document.createElement('canvas'); c.width = 160; c.height = 120;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(bmp, 0, 0, 160, 120); const d = g.getImageData(0, 0, 160, 120).data, o = Array(192).fill(0);
+    // 16×12マスの明るさの平均にして比べる
+    for (let i = 0; i < 19200; i++) o[Math.floor(i / 1600) * 16 + Math.floor(i % 160 / 10)] += (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 300;
+    darkImg.set(u, o.reduce((a, b) => a + b, 0) / 192 < 28); if (o.reduce((a, b, i) => a + Math.abs(b - END_SIG[i]), 0) / 192 < 25) endImg.add(u);
+  } catch (e) {} }));
+}
+const isDark = s => { const l = cameraShots(s, state.bust).shots.filter(x => x.live && x.src); return l.length > 0 && l.every(x => darkImg.get(small(x.src))); };
+const heavy = s => (isDark(s) ? 3 : s.test ? 2 : s.cameras && s.cameras.length && !s.cameras.some(c => plusOk(c.mac)) ? 1 : 0);   // テスト店の見本は最後に
+const liveStores = () => { const l = state.stores.filter(s => !s.test && isLiveNow(s)).sort((a, b) => heavy(a) - heavy(b)), b = l.filter(s => !isDark(s)); return b.length ? b : l; };
+const gotImg = new Set();   // 読み込み済みの写真
+const imgAttr = u => gotImg.has(u) ? 'loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"';
+// 画面に入る前に、上から順に4枚ずつ読み込んでおく（スクロール中の空白をなくす）
+let warmId = 0;
+async function warmImgs() {
+  const id = ++warmId, q = [...document.querySelectorAll('#app img')].filter(i => { if (i.complete && i.naturalWidth) { gotImg.add(i.getAttribute('src')); return false; } return true; });
+  const one = async () => { while (q.length && id === warmId) { const i = q.shift(); if (!i.isConnected) continue;
+    await new Promise(r => { const ok = () => { if (i.naturalWidth) gotImg.add(i.getAttribute('src')); r(); }; i.addEventListener('load', ok, { once: true }); i.addEventListener('error', () => r(), { once: true }); setTimeout(r, 12000); i.loading = 'eager'; if (i.complete && i.naturalWidth) ok(); }); } };
+  await Promise.all([one(), one(), one(), one()]);
+}
+const CAM = 'https://cam.mievegi.com/cam/', getJson = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+// 見えベジ＋の小さい写真（サーバーで作ったものがあれば使う）と、早送りをしているお店
+const plusP = Promise.race([Promise.all([getJson(CAM + 'plus/index.json').then(j => { state.plus = j || {}; }), getJson(CAM + 'day-shops.json').then(j => { state.dayShops = j || []; })]), new Promise(r => setTimeout(r, 1500))]);
+const plusOk = mac => { const u = state.plus && state.plus.mosaic && state.plus[mac]; return u && Date.now() - Date.parse(u) < 40 * 6e4; };
+const plusUrl = u => { const m = /cameras%2F(\w+)%2Flatest\.png/.exec(u || ''); return m && plusOk(m[1]) ? `${CAM}plus/${m[1]}.jpg?t=${photoKey()}` : ''; };
+const small = u => plusUrl(u) || (window.MIEVEGI_CAMS && MIEVEGI_CAMS.thumb ? MIEVEGI_CAMS.thumb(u) : u);
 const shotHtml = (s, sh, kind, i = 0) => sh.closed && s.photos && s.photos.length
-  ? `<div class="shot"><img src="${esc(photoUrl(s.photos[i % s.photos.length]))}" alt="${esc(s.name)}の写真" loading="lazy"><p class="tag closed">${(() => { const n = nextOpen(s); return n ? `次は${n.label}` : '本日の営業は終了'; })()}</p><p class="tag kind">${kind}</p></div>`
-  : sh.maint ? `<div class="shot maint" role="img" aria-label="${esc(s.name)}のカメラは${sh.prep ? '準備中' : '調整中'}です"><div class="mbox"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="#1f5a32" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="#1f5a32" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12h5" stroke="#e0462c" stroke-width="1.8" stroke-linecap="round"/></svg><b>${sh.prep ? 'カメラは準備中です' : 'ただいまカメラの調整中です'}</b><span>${sh.prep ? 'まもなく売場が見られるようになります' : '売場は通常どおり営業しています'}</span></div><p class="tag kind">${kind}</p></div>`
-  : `<div class="shot"><img src="${esc(small(sh.src))}" alt="${esc(s.name)}の売場" loading="lazy" decoding="async">${sh.live ? tagsHtml(s.id, i) : ''}
-  ${sh.sample ? '<p class="tag live" style="background:#5d655f">売場の見本（テスト）</p>' : sh.live ? '<p class="tag live"><span class="dot">●</span> LIVE</p>' : ''}<p class="tag kind">${kind}</p>${sh.updated && sh.src && !sh.src.includes(encodeURIComponent(CLOSED_IMG)) ? `<p class="tag time">${imgTime(sh.updated)}</p>` : ''}</div>`;
+  ? `<div class="shot"><img src="${esc(photoUrl(s.photos[i % s.photos.length]))}" alt="${esc(s.name)}の写真" ${imgAttr(photoUrl(s.photos[i % s.photos.length]))}><p class="tag closed">${(() => { const n = nextOpen(s); return n ? `次は${n.label}` : '本日の営業は終了'; })()}</p></div>`
+  : sh.maint ? `<div class="shot maint" role="img" aria-label="${esc(s.name)}のカメラは${sh.prep ? '準備中' : '調整中'}です"><div class="mbox"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" fill="none" stroke="#1f5a32" stroke-width="1.8"/><path d="M16 10.5l5-3v9l-5-3" fill="none" stroke="#1f5a32" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 12h5" stroke="#e0462c" stroke-width="1.8" stroke-linecap="round"/></svg><b>${sh.prep ? 'カメラは準備中です' : 'ただいまカメラの調整中です'}</b><span>${sh.prep ? 'まもなく売場が見られるようになります' : '売場は通常どおり営業しています'}</span></div></div>`
+  : `<div class="shot"><img src="${esc(small(sh.src))}" alt="${esc(s.name)}の売場" ${imgAttr(small(sh.src))}>${sh.live ? tagsHtml(s.id, sh.ci === undefined ? i : sh.ci) : ''}
+  ${sh.sample ? '<p class="tag live" style="background:#5d655f">売場の見本（テスト）</p>' : sh.live ? '<p class="tag live"><span class="dot">●</span> LIVE</p>' : ''}${sh.updated && sh.src && !sh.src.includes(encodeURIComponent(CLOSED_IMG)) ? `<p class="tag time">${imgTime(sh.updated)}</p>` : ''}</div>`;
 
 // お気に入りの直売所（この端末だけに保存）
 const favs = () => { try { const a = JSON.parse(localStorage.getItem('mvFav') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
@@ -572,7 +677,7 @@ function favHtml() { const ids = favs(), list = ids.map(id => state.stores.find(
   if (!list.length) return '';
   // 今LIVEの店を先頭に。LIVEの店があれば見出しに件数を出す
   const live = list.filter(isLiveNow), rest = list.filter(x => !isLiveNow(x));
-  return `<section class="favs"><h2><span class="favs-h"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.2l1.5 2 1.5-2C14.2 6.1 15.6 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>お気に入りの直売所${live.length ? `<span class="fav-live"><span class="dot">●</span> ${live.length}件が今LIVE</span>` : ''}</h2><div class="list">${live.concat(rest).map(card).join('')}</div></section>`; }
+  return `<section class="favs"><h2><span class="favs-h"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.9 5 6.4 5c2 0 3.4 1.1 4.1 2.2l1.5 2 1.5-2C14.2 6.1 15.6 5 17.6 5c3.5 0 5.5 3.6 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>お気に入り</h2><div class="list">${live.concat(rest).map(card).join('')}</div></section>`; }
 function onFav(b) { const id = b.dataset.fav, on = toggleFav(id);
   // 直売所のページ：その場で表示だけ変える。一覧：お気に入り欄に移すので描き直す
   if (location.hash.startsWith('#store-')) document.querySelectorAll('[data-fav]').forEach(x => { if (x.dataset.fav !== id) return; const big = x.classList.contains('big');
@@ -583,7 +688,8 @@ document.addEventListener('keydown', e => { const b = e.target.closest && e.targ
 
 function card(s) {
   const dist = state.here && s.lat ? `・約${km(state.here, s).toFixed(1)}km` : '';
-  const cs = cameraShots(s, state.bust);
+  const cs = cameraShots(s, state.bust); cs.shots.forEach((x, i) => { x.ci = i; });
+  if (cs.shots.some(x => x.live)) cs.shots = cs.shots.filter(x => x.live);
   // カメラが2台以上の店：PCは2台を横に並べて広く、スマホは1枚ずつ大きく見せて横にスワイプ（次の写真の端をのぞかせる）
   const multi = cs.shots.length >= 2;
   // 時間外で写真が1枚しかない店は、同じ写真を2枚並べずに横長1枚で見せる
@@ -597,7 +703,7 @@ function card(s) {
 }
 
 /* PCのヒーロー右側：いま見られる売場（ライブ中の店を順番に）。なければ売場の見本に札 */
-const SAMPLE_SHELF = 'https://firebasestorage.googleapis.com/v0/b/veggielcc-production.appspot.com/o/' + encodeURIComponent('images/users/Q2RyngLowKY2kHc3e2qPs5XcoH03/photoGallaryPosts/20210615104228_0.jpeg') + '?alt=media';
+const SAMPLE_SHELF = 'https://cam.mievegi.com/cam/data/ph/ab6498167f02e7.jpg';
 const SAMPLE_TAGS = [{ x: 40, y: 56, kind: 'new', name: '朝どれ小松菜', price: '150円' }, { x: 60, y: 44, kind: 'pick', name: 'ほうれん草', price: '180円' }, { x: 86, y: 66, kind: 'few', name: '春菊', price: '' }];
 // 紹介文と写真がある店（夜に読んでもらう話）
 const storyStores = () => state.stores.filter(s => s.photos && s.photos.length && (s.description || '').length >= 30);
@@ -609,29 +715,15 @@ function earliest() {
 }
 // テスト用：直売所の方が専用ページで書いた「農家さんの話」（テスト用データベース）
 const DEV_STORE = '2a9rnQ2yOG6uypxIOwax';
-/* お店からの「ひとこと」（今日の分だけ）と、運営からのお知らせ（テスト用データベース） */
-const DEVDOCS = 'https://firestore.googleapis.com/v1/projects/veggielcc-development/databases/(default)/documents';
-async function loadSays() {
-  try {
-    const td = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' }), out = {};
-    const r = await fetch(`${DEVDOCS}/mievegiProfile?pageSize=300&mask.fieldPaths=say&mask.fieldPaths=story&mask.fieldPaths=title&mask.fieldPaths=storyAt`); if (!r.ok) return;
-    const stories = {};
-    for (const d of (await r.json()).documents || []) { const f = d.fields || {}, id = d.name.split('/').pop(), y = val(f.say);
-      if (y && y.text && y.date === td) out[id] = y;
-      const st = val(f.story); if (st) stories[id] = { story: st, title: val(f.title) || '', storyAt: val(f.storyAt) || '' }; }
-    state.says = out; state.stories = stories;
-  } catch (e) {}
-}
-async function loadTags() {
-  try { const r = await fetch(`${DEVDOCS}/mievegiTags?pageSize=300`); if (!r.ok) return; const out = {};
-    for (const d of (await r.json()).documents || []) { const o = {}; for (const [k, y] of Object.entries(d.fields || {})) o[k] = val(y);
-      const t = window.MIEVEGI_TAGS ? MIEVEGI_TAGS.todays(o) : []; if (t.length) out[d.name.split('/').pop()] = t; }
-    state.tags = out; } catch (e) {}
+/* 店主さん・運営が直した分（ひとこと・札・お知らせ・営業時間など）。サーバーの site.json にまとまっている */
+const API = 'https://cam.mievegi.com/api/';
+async function loadSite() {
+  const j = await MIEVEGI_CAMS.site(!!state.site); if (!j) return; state.site = j;
+  const td = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+  state.says = Object.fromEntries(Object.entries(j.says || {}).filter(([, y]) => y.text && y.date === td)); state.stories = j.stories || {}; state.notice = j.notice || {};
+  const tags = {}; for (const [id, d] of Object.entries(j.tags || {})) { const t = window.MIEVEGI_TAGS ? MIEVEGI_TAGS.todays(d) : []; if (t.length) tags[id] = t; } state.tags = tags;
 }
 const tagsHtml = (id, i) => window.MIEVEGI_TAGS && state.tags && state.tags[id] ? MIEVEGI_TAGS.html(MIEVEGI_TAGS.ofCam(state.tags[id], i), false) : '';
-async function loadNotice() {
-  try { const r = await fetch(`${DEVDOCS}/mievegiNotice/public`); if (!r.ok) return; const f = (await r.json()).fields || {}; state.notice = { text: val(f.text) || '', link: val(f.link) || '' }; } catch (e) {}
-}
 const sayOf = id => (state.says || {})[id];
 const sayHtml = id => { const y = sayOf(id); return y ? `<p class="say k-${esc(y.kind || 'msg')}"><small>お店からのひとこと${y.at ? '・' + esc(y.at) : ''}</small>${esc(y.text)}</p>` : ''; };
 function noticeHtml() { const n = state.notice; if (!n || !n.text) return '';
@@ -642,17 +734,8 @@ function newsHtml() {
     const href = s ? `#store-${esc(id)}` : `hp.html?id=${esc(id)}`; const y = state.says[id];
     return `<a href="${href}"><small>${esc(name)}${y.at ? '・' + esc(y.at) : ''}</small>${y.kind === 'sold' ? '🎉 ' : y.kind === 'new' ? '🥬 ' : y.kind === 'few' ? '⏳ ' : '💬 '}${esc(y.text)}</a>`; }).filter(Boolean);
   return items.length ? `<section class="news"><h2>今日の売場ニュース</h2><div class="news-row">${items.join('')}</div></section>` : ''; }
-async function loadDevStory() {
-  try {
-    const r = await fetch(`https://firestore.googleapis.com/v1/projects/veggielcc-development/databases/(default)/documents/mievegiProfile/${DEV_STORE}`);
-    if (!r.ok) return; const f = (await r.json()).fields || {}, o = {}; for (const [k, y] of Object.entries(f)) o[k] = val(y);
-    const ph = await fetch(`https://firestore.googleapis.com/v1/projects/veggielcc-development/databases/(default)/documents/mievegiProfile/${DEV_STORE}/photos/p0`);
-    o.photo = ph.ok ? val(((await ph.json()).fields || {}).data) : '';
-    state.devStory = o.story ? o : null;
-  } catch (e) {}
-}
 function devStoryHtml() {
-  const o = state.devStory; if (!o) return '';
+  const o = (state.stories || {})[DEV_STORE]; if (!o || !o.story) return '';
   const isNew = o.storyAt && Date.now() - Date.parse(o.storyAt) < 3 * 864e5;
   return `<a class="story" href="https://veggie-llc.github.io/mievegi-test/hp.html?sample=1&id=${DEV_STORE}">${o.photo ? `<img src="${esc(o.photo)}" alt="">` : ''}
     <div>${isNew ? '<span class="when" style="background:#e0462c;color:#fff;margin:0 0 6px">新しい話</span>' : ''}<b>${esc(o.title || 'テスト用の直売所')}</b><p>${esc(o.story)}</p><span class="when">テスト用の直売所</span></div></a>`;
@@ -660,23 +743,22 @@ function devStoryHtml() {
 // 夜（18時〜翌7時）か、ライブ中の売場が少ないときは一覧の上、昼は一覧の下に出す
 function isStoryTime() { const h = new Date().getHours(), live = state.stores.filter(isLiveNow).length; return h >= 18 || h < 7 || live < 3; }
 function nightHtml(where) {
-  const night = isStoryTime();
-  if ((where === 'top') !== night) return '';
+  if (where === 'top') return '';   // 売場の写真が先。紹介はいつも一覧の下に出す
   const st = storyStores().filter(x => !(state.stories || {})[x.id]);
   // 直売所の方が書いた「農家さんの話」（新しい順）。テスト店は写真つきの別の枠で出す
   const fs = Object.entries(state.stories || {}).filter(([id]) => id !== DEV_STORE && state.stores.some(x => x.id === id))
     .sort((a, b) => (b[1].storyAt || '').localeCompare(a[1].storyAt || ''));
-  if (!st.length && !fs.length && !state.devStory) return '';
+  if (!st.length && !fs.length) return '';
   const farmer = fs.map(([id, o]) => { const s = state.stores.find(x => x.id === id), isNew = o.storyAt && Date.now() - Date.parse(o.storyAt) < 3 * 864e5;
     return `<a class="story" href="#store-${esc(id)}">${s.photos && s.photos[0] ? `<img src="${esc(photoUrl(s.photos[0]))}" alt="" loading="lazy">` : ''}
       <div>${isNew ? '<span class="when" style="background:#e0462c;color:#fff;margin:0 0 6px">新しい話</span>' : ''}<b>${esc(o.title || s.name)}</b><p>${esc(o.story)}</p><span class="when">${esc(s.name)}</span></div></a>`; }).join('');
-  return `<section class="night">${night && timeSlot() === 'night' ? '<h2>農家さんの話</h2>' : '<h2>農家さんの話</h2>'}
-    <div class="stories">${farmer}${devStoryHtml()}${st.map(s => { const n = nextOpen(s); return `<a class="story" href="#store-${esc(s.id)}"><img src="${esc(photoUrl(s.photos[0]))}" alt="" loading="lazy">
+  return `<section class="night"><h2>お店の紹介</h2>
+    <div class="stories">${farmer}${st.map(s => { const n = nextOpen(s); return `<a class="story" href="#store-${esc(s.id)}"><img src="${esc(photoUrl(s.photos[0]))}" alt="" loading="lazy">
       <div><b>${esc(s.name)}</b><p>${esc(s.description)}</p>${n ? `<span class="when">${esc(n.label)}見られます</span>` : ''}</div></a>`; }).join('')}</div></section>`;
 }
 /* 次に出す売場の写真のURL（先に読み込んでおくため） */
 function peekSrc(n) {
-  const live = state.stores.filter(isLiveNow);
+  const live = liveStores();
   if (live.length) { const s = live[n % live.length], sh = cameraShots(s, state.bust).shots.find(x => x.live); return sh && sh.src; }
   const st = storyStores(); if (st.length) { const s = st[n % st.length]; return s.photos && s.photos[0] ? photoUrl(s.photos[0]) : ''; }
   return '';
@@ -686,7 +768,7 @@ function preloadPeek(n) { let u = peekSrc(n); if (!u) return Promise.resolve(); 
   if (!peekCache[u]) peekCache[u] = new Promise(r => { const im = new Image(); im.onload = im.onerror = () => r(); im.src = u; });
   return peekCache[u]; }
 function peekHtml() {
-  const live = state.stores.filter(isLiveNow);
+  const live = liveStores();
   if (live.length) {
     const s = live[(state.peek || 0) % live.length], sh = cameraShots(s, state.bust).shots.find(x => x.live);
     return `<a class="peek" href="#store-${esc(s.id)}"><div class="ph"><img src="${esc(small(sh.src))}" alt="${esc(s.name)}の今の売場"><p class="lv">● LIVE 今の売場</p></div>
@@ -695,7 +777,7 @@ function peekHtml() {
   const st = storyStores();
   if (st.length) {
     const s = st[(state.peek || 0) % st.length], n = nextOpen(s), first = earliest();
-    return `<a class="peek" href="#store-${esc(s.id)}"><div class="ph"><img src="${esc(photoUrl(s.photos[0]))}" alt="${esc(s.name)}の写真"><p class="lv" style="background:#18241b">今夜は、農家さんの話を。</p></div>
+    return `<a class="peek" href="#store-${esc(s.id)}"><div class="ph"><img src="${esc(photoUrl(s.photos[0]))}" alt="${esc(s.name)}の写真"><p class="lv" style="background:#18241b">直売所の紹介</p></div>
       <p class="cap"><b>${esc(s.name)}</b>　${esc(s.description.slice(0, 60))}${s.description.length > 60 ? '…' : ''}</p>
       ${first ? `<p class="cap" style="margin-top:6px">明日いちばん早く見られるのは <b>${esc(first.s.name)}</b>（${esc(first.n.label)}）</p>` : ''}</a>`;
   }
@@ -703,24 +785,62 @@ function peekHtml() {
     <p class="cap">開店時間になると、各直売所の<b>今の売場</b>がここに映ります。新入荷やおすすめの札も立ちます。</p></div>`;
 }
 
+/* ===== 夜の画面：今日の早送り・今から行ける・明日の朝（18時〜翌5時） ===== */
+const PREF = '青森,岩手,宮城,秋田,山形,福島,茨城,栃木,群馬,埼玉,千葉,東京,神奈川,新潟,富山,石川,福井,山梨,長野,岐阜,静岡,愛知,三重,滋賀,京都,大阪,兵庫,奈良,和歌山,鳥取,島根,岡山,広島,山口,徳島,香川,愛媛,高知,福岡,佐賀,長崎,熊本,大分,宮崎'.split(',');
+const prefCode = a => { a = a || ''; if (a.startsWith('北海道')) return '016000'; if (a.startsWith('鹿児島')) return '460100'; if (a.startsWith('沖縄')) return '471000'; const i = PREF.findIndex(p => a.startsWith(p)); return i < 0 ? '' : String(i + 2).padStart(2, '0') + '0000'; };
+const nightDay = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate() + (n.getHours() < 5 ? 0 : 1)); };   // 次の朝の日付
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const byNear = l => state.here ? l.slice().sort((a, b) => ((a.lat ? km(state.here, a) : 1e9) - (b.lat ? km(state.here, b) : 1e9))) : l;
+// 天気は一日中（夜は次の朝の分）、早送りは夜だけ読み込む
+async function loadNight() {
+  const night = timeSlot() === 'night'; if (state.nightAt && Date.now() - state.nightAt < 18e5) return; state.nightAt = Date.now();
+  const near = byNear(state.stores.filter(s => !s.test))[0], code = prefCode(near && near.address), day = night ? nightDay() : new Date();
+  const [w, d] = await Promise.all([code ? getJson(`https://www.jma.go.jp/bosai/forecast/data/forecast/${code}.json`) : null, night ? getJson(CAM + 'day/index.json') : null]);
+  try { const ts = w[0].timeSeries, k = ts[0].timeDefines.findIndex(x => x.startsWith(ymd(day))), raw = ts[0].areas[0].weathers[k];
+    const ps = ts[1].timeDefines.map((x, n) => [x, +ts[1].areas[0].pops[n]]).filter(x => x[0].startsWith(ymd(day)) && (!night || /T(06|12)/.test(x[0]))).map(x => x[1]);
+    const M = s => (/晴れ|くもり|雨|雪/.exec(s) || [''])[0], a = M(raw), p2 = raw.split(/後|のち/), b = p2[1] ? M(p2[1]) : '', pop = ps.length ? Math.max(...ps) : 0;
+    state.wx = a ? { day: ymd(day), when: ymd(day) === ymd(new Date()) ? 'きょう' : 'あす', word: b && b !== a ? `${a}のち${b}`.replace('晴れ', '晴').replace('くもり', '曇') : a, kind: /雪/.test(a + b) ? 'snow' : /雨/.test(a + b) || pop >= 60 ? 'rain' : a === 'くもり' ? 'cloud' : 'sun',
+      tip: /雪/.test(a + b) ? '足もと注意' : pop >= 50 ? '傘を忘れずに' : pop >= 30 ? '折り傘を' : '傘いらず', full: raw.replace(/　/g, ' '), pop } : null; } catch (e) { state.wx = null; }
+  const last = new Date(); if (last.getHours() < 5) last.setDate(last.getDate() - 1);
+  state.day = d && d.date === ymd(last).replace(/-/g, '') ? d : null;
+  refresh();
+}
+const wxHtml = () => { const w = state.wx; return w ? `<div class="sky" role="img" aria-label="${esc(w.when)}の天気は${esc(w.full)}。雨の確率は${w.pop}%"><small>${w.when}</small><span><b>${esc(w.word)}</b><i data-w="${w.when}・">${w.tip}</i></span></div>` : ''; };
+const dayVideo = (v, d) => `<a href="#store-${esc(v.id)}"><video src="${CAM}day/${esc(v.video)}?d=${esc(d)}" poster="${CAM}day/${esc(v.poster)}?d=${esc(d)}" muted loop playsinline preload="none" data-step="${+v.step}" data-times="${esc(v.times.join(','))}"></video><strong>${esc(v.times[0].replace(/^0?(\d+)(\d\d)$/, '$1:$2'))}</strong><b>${esc(v.name)}</b></a>`;
+function nightNow() {
+  if (timeSlot() !== 'night' || !state.day || !state.day.items.length) return '';
+  const D = state.day;
+  // お気に入り → 近い順に、8店まで
+  const rank = v => { const s = state.stores.find(x => x.id === v.id); return (favs().includes(v.id) ? 0 : 1e6) + (s && state.here && s.lat ? km(state.here, s) : 1e5); };
+  const dv = D.items.map((v, i) => ({ v, r: rank(v) + i / 1e3 })).sort((a, b) => a.r - b.r).slice(0, 8).map(x => x.v);
+  return `<section class="nt"><h2>今日の売場、早送り</h2><div class="dv">${dv.map(v => dayVideo(v, D.date)).join('')}</div></section>`;
+}
+// 早送りは、画面に入ったときだけ動かす。時計も一緒に進める
+const dvIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .5 }) : null;
+function watchDay() { document.querySelectorAll('.dv video').forEach(v => { if (v.dataset.on) return; v.dataset.on = 1; const T = v.dataset.times.split(',');
+  v.addEventListener('timeupdate', () => { const x = T[Math.min(T.length - 1, Math.floor(v.currentTime / +v.dataset.step))], o = v.parentNode && v.parentNode.querySelector('strong'); if (o) o.textContent = `${+x.slice(0, 2)}:${x.slice(2)}`; }); if (dvIO) dvIO.observe(v); }); }
+// 固定のメニューで絞り込んだら、一覧の先頭に戻す
+function toListTop() { const h = document.querySelector('.hero'); if (!h) return; const y = h.getBoundingClientRect().bottom + scrollY; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); }
 function listView() {
   const S = state.stores;
   const cities = [...new Set(S.map(s => s.city).filter(Boolean))];
   let rows = S.filter(s => (!state.city || s.city === state.city)
     && (state.filter !== 'live' || isLiveNow(s)) && (state.filter !== 'open' || checkIfOpen(s)));
   if (state.here) { const d = x => (x.lat && x.lng) ? km(state.here, x) : 1e9; rows = rows.slice().sort((a, b) => d(a) - d(b)); }
-  else rows = rows.slice().sort((a, b) => isLiveNow(b) - isLiveNow(a));
+  else rows = rows.slice().sort((a, b) => isLiveNow(b) - isLiveNow(a) || heavy(a) - heavy(b));
   const btn = (k, t) => `<button data-filter="${k}" aria-pressed="${state.filter === k}">${t}</button>`;
-  app.innerHTML = `${noticeHtml()}
-  ${(() => { const t = { ...TIME_COPY[timeSlot()] }; const nl = timeSlot() === 'night' ? state.stores.filter(isLiveNow).length : 0; if (nl) t.lead = `まだ${nl}か所の直売所で、今の売場が見られます。`; return `<section class="hero t-${timeSlot()}" id="top"><div class="txt"><p>${t.kicker}</p><h1>${t.h1}</h1><p>${t.lead}</p>${shunHtml()}</div>${peekHtml()}</section>`; })()}
-  <div class="tools"><a class="mapchip" href="#map">🗺 地図で探す</a>${btn('all','すべて')}${btn('live','● 今ライブ中')}${btn('open','営業中')}<button id="near">${state.here ? '近い順で表示中' : '📍 近い順'}</button></div>
-  <div class="area"><select id="city" aria-label="地域で選ぶ"><option value="">地域で選ぶ（すべて）</option>${cities.map(c => `<option ${c === state.city ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+  const html = `${noticeHtml()}
+  <section class="hero t-${timeSlot()}${state.wx && state.wx.when === 'きょう' ? ' w-' + state.wx.kind : ''}" id="top"><div class="txt">${wxHtml()}<h1>直売所の今が、見える。</h1>${shunHtml()}</div>${peekHtml()}</section>
+  <div class="tools"><button id="near" aria-pressed="${!!state.here}">📍 近い順</button><a class="mapchip" href="#map">🗺 地図</a><label class="citychip${state.city ? ' on' : ''}"><span>${esc(state.city || '地域')}</span><select id="city" aria-label="地域で選ぶ"><option value="">すべての地域</option>${cities.map(c => `<option ${c === state.city ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></label>${btn('live','● 今ライブ中')}${btn('open','営業中')}</div>
   ${state.msg ? `<p class="note">${esc(state.msg)}</p>` : ''}
-  ${state.filter === 'all' && !state.city ? favHtml() + nightHtml('top') : ''}
+  ${state.filter === 'all' && !state.city ? nightNow() + favHtml() + nightHtml('top') : ''}
   <div class="list">${rows.length ? (state.filter === 'all' && !state.city ? rows.filter(r => !isFav(r.id)) : rows).map(card).join('') : '<p class="empty">条件に合う直売所がありません。絞り込みを外してみてください。</p>'}</div>
   ${state.filter === 'all' && !state.city ? tabekataHtml() : ''}
   ${state.filter === 'all' && !state.city ? nightHtml('bottom') : ''}
   <section class="cta"><h2>あなたの直売所も、<br>売場を見せませんか。</h2><p>カメラを置くと、ここに載ります。</p><a class="btn" href="chokubai.html">直売所の方へ</a></section>`;
+  if (state.soft && html === state.lastHtml && app.querySelector('.list')) { state.kept = true; return; }
+  const tx = app.querySelector('.tools') ? app.querySelector('.tools').scrollLeft : 0;
+  state.lastHtml = html; app.innerHTML = html; app.querySelector('.tools').scrollLeft = tx; warmImgs(); watchDay(); loadNight();
   autoNear();
 }
 
@@ -756,19 +876,21 @@ function loadLeaflet() {
 async function loadAllDS() {
   if (allDS) return allDS;
   // 1日はこの端末に覚えておき、本番のデータベースを読む回数（費用）を減らす
-  try { const c = JSON.parse(localStorage.getItem('mvAllDS') || 'null'); if (c && Date.now() - c.t < 864e5 && Array.isArray(c.d)) return (allDS = c.d); } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem('mvAllDS2') || 'null'); if (c && Date.now() - c.t < 864e5 && Array.isArray(c.d)) return (allDS = c.d); } catch (e) {}
+  const mine = await dataJson('map.json', 8000);
+  if (Array.isArray(mine) && mine.length > 1000) { allDS = mine.map(([id, name, cat, pref, city, addr, lat, lng]) => ({ id, name, cat, pref, city, addr, lat, lng }));
+    try { localStorage.removeItem('mvAllDS'); localStorage.setItem('mvAllDS2', JSON.stringify({ t: Date.now(), d: allDS })); } catch (e) {} return allDS; }
   const base = 'https://firestore.googleapis.com/v1/projects/veggielcc-production/databases/(default)/documents/convenience/directSalesMinimized/directSales?pageSize=50';
   const r = await fetch(base); if (!r.ok) throw new Error(r.status);
   const out = [];
   for (const d of (await r.json()).documents || []) for (const v of ((d.fields || {}).directSales || {}).arrayValue?.values || []) {
     const o = val(v); if (o && o.location && o.location.latitude) out.push({ id: o.id, name: o.name || '', cat: o.category || '', pref: o.prefecture || '', city: o.city || '', addr: o.otherCityAddress || '', lat: o.location.latitude, lng: o.location.longitude });
   }
-  try { localStorage.setItem('mvAllDS', JSON.stringify({ t: Date.now(), d: out })); } catch (e) {}
   return (allDS = out);
 }
 // 運営が地図から消した直売所（閉店などの知らせを受けて）
 async function loadHidden() {
-  try { const r = await fetch(`${DEVDOCS}/mievegiHidden/map`); if (!r.ok) return new Set(); return new Set(val(((await r.json()).fields || {}).ids) || []); } catch (e) { return new Set(); }
+  return new Set((await MIEVEGI_CAMS.site() || {}).hidden || []);
 }
 async function mapView() {
   app.innerHTML = `<div class="mapwrap"><div id="mapbox" role="application" aria-label="直売所の地図"></div>
@@ -830,16 +952,26 @@ async function mapView() {
   };
 }
 
+// お店のページ：まず小さい写真を出し、元の写真（高画質）が届いたら差し替える
+function sharpen(s, cs) {
+  const box = document.querySelectorAll('#sl .shot');
+  cs.shots.forEach((x, i) => { const im = box[i] && box[i].querySelector('img'); if (!im || !x.live || !x.src || small(x.src) === x.src || plusUrl(x.src)) return;
+    const big = new Image(); big.onload = () => { if (im.isConnected) im.src = x.src; }; big.src = x.src; });
+}
 function storeView(s) {
-  const cs = cameraShots(s, state.bust);
+  const cs = cameraShots(s, state.bust); cs.shots.forEach((x, i) => { x.ci = i; });
+  // 一覧で押した売場がそのまま開くように、映っているカメラだけを出す（お店の方には全部見せる）
+  const nAll = cs.shots.length; if (!ownerKey(s.id) && cs.shots.some(x => x.live)) cs.shots = cs.shots.filter(x => x.live);
+  const nOff = nAll - cs.shots.length;
   const isHol = isHoliday(new Date()), today = new Date().getDay();
   const order = [['monday',1],['tuesday',2],['wednesday',3],['thursday',4],['friday',5],['saturday',6],['sunday',0]];
   const hp = s.url ? `<a class="line" href="${esc(s.url)}" rel="noopener">${/instagram\.com/.test(s.url) ? 'Instagram' : 'ホームページ'}</a>` : `<a class="line" href="#top">ほかの売場</a>`;
   app.innerHTML = `
   <div class="bar" style="padding:8px 16px"><a href="#top" style="min-height:44px;display:flex;align-items:center;font-weight:700;text-decoration:none">← 一覧へ</a></div>
   <div class="slides" id="sl" style="position:relative">${(sayOf(s.id) || {}).kind === 'sold' ? '<span class="stamp">完売御礼</span>' : ''}${cs.shots.map((sh, i) => shotHtml(s, sh, cs.kind, i)).join('')}</div>
-  ${cs.shots.length > 1 ? `<div class="dots">${cs.shots.map((_, i) => `<button data-shot="${i}">カメラ${i + 1}</button>`).join('')}</div>` : ''}
-  <p class="note">${cs.kind === '見えベジ＋' ? '映った人物はモザイク処理しています。' : ''}配信映像は保存していません。</p>
+  ${cs.shots.length > 1 ? `<div class="dots">${cs.shots.map((_, i) => `<button data-shot="${i}">カメラ${(cs.shots[i].ci ?? i) + 1}</button>`).join('')}</div>` : ''}
+  ${(() => { const v = state.day && state.day.items.find(x => x.id === s.id); return v ? `<section class="nt"><h2>今日の売場、早送り</h2><div class="dv">${dayVideo(v, state.day.date)}</div></section>` : ''; })()}
+  <p class="note">${nOff ? `ほかの${nOff}台のカメラは調整中です。` : ''}${cs.kind === '見えベジ＋' ? '映った人物はモザイク処理しています。' : ''}${(state.dayShops || []).includes(s.id) ? '「今日の売場、早送り」のため、当日の写真だけを控え、翌朝に消します。' : '配信映像は保存していません。'}</p>
   ${ownerKey(s.id) ? (() => { const n = (state.tags && state.tags[s.id] || []).length, K = MIEVEGI_TAGS.KINDS;
     return `<div class="tagpanel"><p class="tp-h">🏷 売場の札${n ? `<span>今日 ${n}枚 立てています</span>` : '<span>まだ立てていません</span>'}</p>
       <p class="tp-l">売場の画像の上に、お客さんに見える札を立てられます。日付が変わると自動で消えます。</p>
@@ -860,10 +992,15 @@ function storeView(s) {
   <section class="sec"><h2>場所</h2><p style="margin:0">${esc(s.address)}</p></section>
   <div class="box" style="background:none;border:1px dashed var(--line);margin-bottom:24px">この売場カメラは「見えベジ」です。あなたの直売所にも置けます。<br><a href="chokubai.html" style="font-weight:700">直売所の方へ →</a></div>
   <div class="two" style="grid-template-columns:1fr;margin-top:-8px;margin-bottom:24px"><button type="button" class="line" data-share="${esc(s.id)}" style="font:inherit;font-weight:700;cursor:pointer;background:none">このお店を友だちに教える</button></div>`;
+  watchDay(); sharpen(s, cs); countView(s.id);
   window.scrollTo(0, 0);
   // 直売所の方が専用ページで書いた話・写真・リンク（テスト用データベース）があれば差し替える
   loadProf(s.id).then(pf => { const el = document.getElementById('prof'); if (pf && el && location.hash === '#store-' + s.id) el.innerHTML = profHtml(s, pf); }).catch(() => {});
 }
+// 売場が見られた回数。同じ人が続けて開いても30分に1回だけ数え、お店の方本人の分は数えない。だれが見たかは送らない
+function countView(id) { if (ownerKey(id) || document.documentElement.classList.contains('embed')) return;
+  try { const k = 'mvSeen-' + id, t = +sessionStorage.getItem(k) || 0; if (Date.now() - t < 18e5) return; sessionStorage.setItem(k, Date.now()); } catch (e) {}
+  fetch(API + 'hit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }), keepalive: true }).catch(() => {}); }
 const ownerKey = id => { try { return JSON.parse(localStorage.getItem('mvOwner') || '{}')[id] || ''; } catch (e) { return ''; } };
 
 /* ===== お店の方モード：このページのまま、その場で直す ===== */
@@ -871,15 +1008,10 @@ let devReady = null;
 function loadScript(src) { return new Promise((ok, ng) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = ng; document.head.appendChild(t); }); }
 // 専用リンクと同じ方法で、この端末をお店の方として確認する（書き込みに必要。お客さんの画面では読み込まない）
 async function devFor(id) {
-  if (!devReady) devReady = (async () => {
-    const v = '10.12.2', g = `https://www.gstatic.com/firebasejs/${v}/firebase-`;
-    await loadScript(g + 'app-compat.js'); await loadScript(g + 'auth-compat.js'); await loadScript(g + 'firestore-compat.js'); await loadScript('dev-firebase.js');
-  })();
+  if (!devReady) devReady = loadScript('mv-db.js?v=1');
   await devReady;
   const key = ownerKey(id), l = await DEV.db.doc('ownerLinks/' + key).get();
   if (!l.exists || l.data().active !== true || l.data().directSaleId !== id) throw { code: 'link-off' };
-  if (!DEV.auth.currentUser) await DEV.auth.signInAnonymously();
-  await DEV.db.doc('linkClaims/' + DEV.auth.currentUser.uid).set({ key, directSaleId: id });
   return DEV;
 }
 const SAYS = { new: '🥬 入荷しました！', few: '⏳ 残りわずかです', sold: '🎉 本日完売（ありがとう）' };
@@ -894,7 +1026,7 @@ function openEditor(s, kind) {
     intro: `<h3>お店の紹介</h3><p style="margin:0;font-size:13px">お店のページにいつも出る紹介です。どんなお店か、こだわり、育てている野菜など。</p>
       <label>紹介文（600字まで）<textarea id="e_intro" rows="8" maxlength="600" placeholder="例：練馬で3代続く農家です。朝どれの野菜だけを並べています。">${esc(pf.intro || '')}</textarea></label>
       <button type="button" class="go" data-save="intro">保存する</button>`,
-    story: `<h3>農家さんの話（最近の話）</h3><p style="margin:0;font-size:13px">その時々の話です。保存すると今日の日付がつき、前の話と入れ替わります。夜は見えベジのトップにも並びます。</p><label>見出し（30字まで）<input id="e_title" maxlength="30" value="${esc(pf.title || '')}" placeholder="例：霜が降りて、大根が甘くなりました"></label>
+    story: `<h3>農家さんの話（最近の話）</h3><p style="margin:0;font-size:13px">その時々の話です。保存すると今日の日付がつき、前の話と入れ替わります。書かなくても大丈夫です。書くと、トップの「直売所の紹介」にも並びます。</p><label>見出し（30字まで）<input id="e_title" maxlength="30" value="${esc(pf.title || '')}" placeholder="例：霜が降りて、大根が甘くなりました"></label>
       <label>本文（400字まで）<textarea id="e_story" rows="7" maxlength="400" placeholder="例：今朝は畑に霜が降りました。">${esc(pf.story || '')}</textarea></label>
       <button type="button" class="go" data-save="story">保存する</button>`,
     maker: `<h3>生産者のお名前</h3><label>お名前（なくてもOK・20字まで）<input id="e_maker" maxlength="20" value="${esc(pf.maker || '')}" placeholder="例：山田 太郎"></label>
@@ -914,7 +1046,7 @@ function openEditor(s, kind) {
     busy(true); msg('保存中…');
     try {
       const D = await devFor(s.id);
-      await D.db.doc('mievegiProfile/' + s.id).set(Object.assign(data, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }), { merge: true });
+      await D.db.doc('mievegiProfile/' + s.id).set(Object.assign(data, { updatedAt: { $now: 1 } }), { merge: true });
       delete profCache[s.id]; const pf2 = await loadProf(s.id);
       if (data.say) { state.says = state.says || {}; if (data.say.text) state.says[s.id] = data.say; else delete state.says[s.id]; }
       sh.remove(); const y0 = scrollY; storeView(s); window.scrollTo(0, y0); toast(ok); void pf2;
@@ -932,7 +1064,7 @@ function openEditor(s, kind) {
     const sv = e.target.dataset.save;
     if (sv === 'say') { const t = sh.querySelector('#e_say').value.trim().slice(0, 40); if (!t) { msg('ひとことを入れてください。'); return; }
       return save({ say: { text: t, kind: 'msg', date: today(), at: at() } }, 'ひとことを出しました。'); }
-    if (sv === 'story') return save({ title: sh.querySelector('#e_title').value.trim().slice(0, 30), story: sh.querySelector('#e_story').value.trim().slice(0, 400), storyAt: firebase.firestore.FieldValue.serverTimestamp() }, '農家さんの話を保存しました。');
+    if (sv === 'story') return save({ title: sh.querySelector('#e_title').value.trim().slice(0, 30), story: sh.querySelector('#e_story').value.trim().slice(0, 400), storyAt: { $now: 1 } }, '農家さんの話を保存しました。');
     if (sv === 'intro') return save({ intro: sh.querySelector('#e_intro').value.trim().slice(0, 600) }, 'お店の紹介を保存しました。');
     if (sv === 'maker') return save({ maker: sh.querySelector('#e_maker').value.trim().slice(0, 20) }, 'お名前を保存しました。');
     if (sv === 'links') return save({ links: { instagram: url('#e_ig'), line: url('#e_line'), web: url('#e_web') } }, 'リンクを保存しました。');
@@ -953,7 +1085,7 @@ async function shrinkPhoto(file) {
 }
 async function photoOp(s, fn, ok) {
   const t = document.createElement('div'); t.className = 'sheet'; t.innerHTML = '<div><p style="margin:0;font-weight:700">保存中…（写真は少し時間がかかります）</p></div>'; document.body.appendChild(t);
-  try { const D = await devFor(s.id), col = D.db.collection('mievegiProfile/' + s.id + '/photos'), now = firebase.firestore.FieldValue.serverTimestamp();
+  try { const D = await devFor(s.id), col = D.db.collection('mievegiProfile/' + s.id + '/photos'), now = { $now: 1 };
     await fn(col, now); delete profCache[s.id]; await loadProf(s.id); t.remove(); const y0 = scrollY; storeView(s); window.scrollTo(0, y0); toast(ok);
   } catch (e) { t.remove(); alert(e && e.code === 'bad-image' ? 'この写真は読み込めませんでした。別の写真でお試しください。' : e && e.code === 'link-off' ? 'このスマホの編集リンクが無効になっています。Veggieにご連絡ください。' : '保存できませんでした。電波のよいところでもう一度お試しください。'); }
 }
@@ -1012,7 +1144,7 @@ function openTags(s) {
   const save = async (next, ok) => {
     sh.querySelectorAll('button').forEach(b => { b.disabled = true; }); sh.querySelector('#t_msg').textContent = '保存中…';
     try { const D = await devFor(s.id);
-      await D.db.doc('mievegiTags/' + s.id).set({ tags: next, date: TG.today(), updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+      await D.db.doc('mievegiTags/' + s.id).set({ tags: next, date: TG.today(), updatedAt: { $now: 1 } });
       tags = next; state.tags = state.tags || {}; if (next.length) state.tags[s.id] = next; else delete state.tags[s.id];
       ed = fresh(); draw(); toast(ok);
     } catch (e) { sh.querySelectorAll('button').forEach(b => { b.disabled = false; }); sh.querySelector('#t_msg').textContent = '保存できませんでした。電波のよいところでもう一度お試しください。'; }
@@ -1039,11 +1171,9 @@ function toast(t) { const d = document.createElement('div'); d.textContent = t;
 const profCache = {};
 async function loadProf(id) {
   if (id in profCache) return profCache[id];
-  const r = await fetch(`${DEVDOCS}/mievegiProfile/${encodeURIComponent(id)}`);
-  if (!r.ok) return (profCache[id] = null);
-  const f = (await r.json()).fields || {}, o = {}; for (const [k, y] of Object.entries(f)) o[k] = val(y);
-  try { const ph = await fetch(`${DEVDOCS}/mievegiProfile/${encodeURIComponent(id)}/photos?pageSize=20`); const up = {};
-    for (const d of (ph.ok ? (await ph.json()).documents || [] : [])) up[d.name.split('/').pop()] = val((d.fields || {}).data);
+  const get = p => fetch(API + p).then(r => { if (!r.ok) throw 0; return r.json(); }), P = 'mievegiProfile/' + encodeURIComponent(id);
+  const o = (await get('doc?p=' + P)).data || {}; for (const k of ['storyAt', 'updatedAt']) if (o[k] && o[k].$t) o[k] = new Date(o[k].$t).toISOString();
+  try { const up = {}; for (const d of (await get('col?p=' + P + '/photos')).docs) up[d.id] = d.data.data;
     o.slots = ['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'].filter(k => up[k]).map(k => ({ id: k, data: up[k] })); o.photos = o.slots.map(x => x.data); o.face = up.face || ''; } catch (e) { o.photos = []; o.slots = []; }
   return (profCache[id] = o);
 }
@@ -1061,7 +1191,7 @@ function profHtml(s, pf) {
       <p class="desc">${intro ? esc(intro) : '<span style="color:var(--sub)">まだ書かれていません。「✏️ 直す」から書けます。</span>'}</p>
       ${own && !(pf && pf.intro) && s.description ? '<p class="note" style="margin:6px 0 0;padding:0">今はチョクバイGOで登録した紹介文を出しています。</p>' : ''}</section>` : '')
     + (story || own ? `<section class="sec"><h2 class="edh">農家さんの話${when ? `<span style="font-size:13px;color:var(--sub);font-weight:700;margin-left:8px">${when}</span>` : ''}${ed('story')}</h2>
-      ${story ? `${title ? `<p style="margin:0 0 6px;font-weight:700;font-size:17px">${esc(title)}</p>` : ''}<p class="desc">${esc(story)}</p>` : '<p class="note" style="margin:0;padding:0">最近の話はまだありません。「✏️ 直す」から書けます。夜は見えベジのトップにも並びます。</p>'}</section>` : '')
+      ${story ? `${title ? `<p style="margin:0 0 6px;font-weight:700;font-size:17px">${esc(title)}</p>` : ''}<p class="desc">${esc(story)}</p>` : '<p class="note" style="margin:0;padding:0">最近の話はまだありません。「✏️ 直す」から書けます。書かなくても大丈夫です。書くと、トップの「直売所の紹介」にも並びます。</p>'}</section>` : '')
     + (own ? (() => { const sl = (pf && pf.slots) || [];
         return `<section class="sec"><h2>写真（${sl.length} / 10枚）</h2><p class="note" style="margin:0 0 8px;padding:0">写真を押すと、差し替え・表紙にする・消すができます。いちばん左が表紙です。</p><div class="pthumbs">${sl.map((x, i) => `<button type="button" data-ph="${x.id}" aria-label="写真${i + 1}を直す" style="position:relative"><img src="${esc(x.data)}" alt="" loading="lazy">${x.id === 'p0' ? '<span class="cover">表紙</span>' : ''}</button>`).join('')}
           ${sl.length < 10 ? `<label class="addph">＋<span>写真を追加</span><input type="file" accept="image/*" data-addph="1" hidden></label>` : ''}</div>
@@ -1072,8 +1202,6 @@ function profHtml(s, pf) {
 
 /* ===== 直売所の方へ（見えベジカムの申し込み） =====
    申し込みはテスト用データベースの cameraApplications に保存し、運営の管理画面（reports.html）で見る */
-const DEV_FS = 'https://firestore.googleapis.com/v1/projects/veggielcc-development/databases/(default)/documents';
-const DEV_KEY = 'AIzaSyBUfHKOQRvA2ZxlCt-H2TAfZ4cdiKtg3CA';
 // 見えベジカムの3機種（本体はソリッドカメラのViewla SIMカメラ。画像はソリッドカメラ提供）
 const CAM_MODELS = [
   { tag: '屋内', name: '見えベジカム 屋内タイプ', short: '屋内タイプ', img: 'img/cam/ipc-09lte.jpg', maker: 'Viewla IPC-09LTE',
@@ -1245,11 +1373,9 @@ function mievegiView() {
     if (!v('ml')) { er.textContent = 'メールアドレスを入れてください。'; return; }
     if (v('ml') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('ml'))) { er.textContent = 'メールアドレスの形を確かめてください。'; return; }
     er.textContent = ''; bt.disabled = true; bt.textContent = '送っています…';
-    const S = x => ({ stringValue: x });
-    const fields = { name: S(v('nm')), shop: S(v('sh')), area: S(v('ad')), qty: S(v('qty')), model: S(v('mdl')), tel: S(v('tel')), mail: S(v('ml')), message: S((WHO ? '【' + WHO + '】' : '') + '【電波:' + v('sig') + '】' + v('msg')),
-      status: S('new'), createdAt: { timestampValue: new Date().toISOString() } };
+    const fields = { name: v('nm'), shop: v('sh'), area: v('ad'), qty: v('qty'), model: v('mdl'), tel: v('tel'), mail: v('ml'), message: (WHO ? '【' + WHO + '】' : '') + '【電波:' + v('sig') + '】' + v('msg') };
     try {
-      const r = await fetch(`${DEV_FS}/cameraApplications?key=${DEV_KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields }) });
+      const r = await fetch(API + 'apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields) });
       if (!r.ok) throw new Error(r.status);
       // 運営へメールで知らせる（FormSubmit）。届かなくても申し込み自体は保存済み
       fetch(NOTIFY_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({
@@ -1313,12 +1439,27 @@ function route() {
   listView();
 }
 // 裏での更新（画像・営業時間の判定）：見ている場所を動かさずに描き直す。入力中・編集中は描き直さない
+async function newPhotos() {
+  const k = Math.floor(Date.now() / 3e5); if (k === state.pkey) return;
+  const old = state.pkey, src = () => [...new Set(state.stores.flatMap(s => cameraShots(s, state.bust).shots.filter(x => x.live && x.src).map(x => small(x.src))))];
+  state.pkey = k; const list = src(); state.pkey = old;
+  const one = async () => { while (list.length) { const u = list.shift(); await new Promise(r => { const im = new Image(); im.onload = () => { gotImg.add(u); r(); }; im.onerror = r; setTimeout(r, 12000); im.src = u; }); } };
+  if (!document.hidden) await Promise.all([one(), one(), one(), one()]);
+  state.pkey = k;
+}
 function refresh() {
   if (document.querySelector('form, .sheet, .lb') || location.hash === '#map') return;
   const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
   const y = scrollY, sl = document.getElementById('sl'), x = sl ? sl.scrollLeft : 0;
   const duo = [...document.querySelectorAll('.duo')].map(d => d.scrollLeft);
-  route();
+  const had = new Map(); document.querySelectorAll('#app img').forEach(n => { if (n.complete && n.naturalWidth && !n.id) had.set(n.getAttribute('src'), n); });
+  const vids = new Map([...document.querySelectorAll('.dv video')].map(v => [v.getAttribute('src'), v]));
+  const opened = [...document.querySelectorAll('.tk details')].map(d => d.open);
+  state.soft = true; state.kept = false; try { route(); } finally { state.soft = false; }
+  if (state.kept) return;
+  document.querySelectorAll('.dv video').forEach(n => { const o = vids.get(n.getAttribute('src')); if (o && o !== n) { if (dvIO) dvIO.unobserve(n); n.replaceWith(o); if (dvIO) { dvIO.unobserve(o); dvIO.observe(o); } } });
+  document.querySelectorAll('.tk details').forEach((d, i) => { if (opened[i]) d.open = true; });
+  document.querySelectorAll('#app img').forEach(n => { const o = had.get(n.getAttribute('src')); if (o && o.className === n.className) { had.delete(n.getAttribute('src')); o.alt = n.alt; n.replaceWith(o); } });
   window.scrollTo(0, y); const sl2 = document.getElementById('sl'); if (sl2) sl2.scrollLeft = x;
   document.querySelectorAll('.duo').forEach((d, i) => { if (duo[i]) d.scrollLeft = duo[i]; });
 }
@@ -1327,15 +1468,20 @@ async function load(withStatus = true) {
   let ids = window.MIEVEGI_STORE_IDS || [];
   const camsP = window.MIEVEGI_CAMS ? MIEVEGI_CAMS.load() : Promise.resolve({});
   // 本番の店・追加した店・テスト用の店の読み込みを同時に始める（順番に待たない）
-  const addedP = fetch('https://firestore.googleapis.com/v1/projects/veggielcc-development/databases/(default)/documents:runQuery', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'directSales' }], where: { fieldFilter: { field: { fieldPath: 'mievegiPublished' }, op: 'EQUAL', value: { booleanValue: true } } }, limit: 200 } }) }).then(r => r.json()).catch(() => []);
-  const storyP = Promise.all([loadDevStory(), loadSays(), loadNotice(), loadTags()]).catch(() => {});
+  const liveP = dataJson('live.json');
+  const storyP = loadSite().catch(() => {});
   // カメラを結びつけた本番のお店も一覧に入れる（新しく見えベジカムを付けたお店）
   try { ids = [...new Set([...ids, ...Object.keys(await camsP)])]; } catch (e) {}
-  const res = await fetch(`${FS}:batchGet`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ documents: ids.map(id => `projects/${PROJECT}/databases/(default)/documents/directSales/${id}`) }) });
-  const rows = await res.json();
-  await Promise.race([phP, new Promise(r => setTimeout(r, 1500))]);
+  const mine = await liveP, rows = mine && Array.isArray(mine.rows) ? mine.rows : [];
+  const have = new Set(rows.map(r => r.found.name.split('/').pop())), rest = ids.filter(id => !have.has(id));
+  if (rest.length && rows.length) {   // 一覧の写しにまだ無いお店は、1店ずつの写しから
+    for (const d of await Promise.all(rest.map(id => dataJson('s/' + id + '.json').then(d => d && { found: { name: '/' + id, fields: d.fields } })))) if (d) rows.push(d);
+  } else if (rest.length) try {   // サーバーがまったく読めないときだけ Firebase から読む
+    const res = await fetch(`${FS}:batchGet`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ documents: rest.map(id => `projects/${PROJECT}/databases/(default)/documents/directSales/${id}`) }) });
+    rows.push(...await res.json());
+  } catch (e) {}
+  await Promise.race([Promise.all([phP, dphP]), new Promise(r => setTimeout(r, 1500))]);
   const byId = {};
   for (const r of rows) { if (!r.found) continue; const f = r.found.fields || {}, o = {}; for (const [k, y] of Object.entries(f)) o[k] = val(y);
     const id = r.found.name.split('/').pop();
@@ -1344,20 +1490,14 @@ async function load(withStatus = true) {
       businessHours: o.businessHours || null, realtimeview: o.realtimeview || null, cameras: (o.cameras || []).filter(c => c && c.mac),
       photos: [...new Set((o.imageStoragePaths || []).filter(Boolean))] }; }
   state.stores = ids.map(id => byId[id]).filter(Boolean);
-  // 管理画面の「お店を追加する」で登録し、「公開する」にしたお店（テスト用データベース）
-  try {
-    const q = await addedP;
-    // テスト店は公開・非公開にかかわらず、テスト版の一覧に「テスト」の印つきで出す
-    const docs = q.filter(row => row.document).map(row => row.document);
-    if (!docs.some(d => d.name.endsWith('/' + DEV_STORE))) { try { const r = await fetch(`${DEVDOCS}/directSales/${DEV_STORE}`); if (r.ok) docs.push(await r.json()); } catch (e) {} }
-    for (const doc of docs) { const id = doc.name.split('/').pop();
-      const o = {}; for (const [k, y] of Object.entries(doc.fields || {})) o[k] = val(y);
-      state.stores.push({ id, name: o.name || '', city: o.city || '', category: o.category || '', description: o.description || '', url: o.url || '',
-        address: `${o.prefecture || ''}${o.city || ''}${o.otherCityAddress || ''}`, lat: o.location && o.location.latitude, lng: o.location && o.location.longitude,
-        businessHours: o.businessHours || null, realtimeview: o.realtimeview || null, cameras: [], photos: [], added: true, test: id === DEV_STORE }); }
-  } catch (e) {}
   state.stores = state.stores.filter(st => !st.test);
   await storyP;
+  const site = state.site || {};
+  for (const ds of state.stores) if ((site.hours || {})[ds.id]) ds.businessHours = site.hours[ds.id];   // 店主さんが直した営業時間
+  // 管理画面の「お店を追加する」で登録し、「公開する」にしたお店と、テスト店（「テスト」の印つき）
+  for (const o of site.added || []) state.stores.push({ id: o.id, name: o.name || '', city: o.city || '', category: o.category || '', description: o.description || '', url: o.url || '',
+    address: `${o.prefecture || ''}${o.city || ''}${o.otherCityAddress || ''}`, lat: o.location && o.location.latitude, lng: o.location && o.location.longitude,
+    businessHours: o.businessHours || null, realtimeview: o.realtimeview || null, cameras: [], photos: [], added: true, test: o.id === DEV_STORE });
   // 運営が管理画面で結びつけた自社カメラの画像を出す
   try { const cams = await camsP; state.stores.forEach(ds => MIEVEGI_CAMS.apply(ds, cams)); } catch (e) {}
   if (withStatus) await loadStatus();
@@ -1405,7 +1545,7 @@ app.addEventListener('click', e => {
   if (big) { const lb = document.createElement('button'); lb.className = 'lb'; lb.setAttribute('aria-label', '閉じる');
     lb.innerHTML = `<img src="${esc(big.dataset.big)}" alt="">`; lb.onclick = () => lb.remove(); document.body.appendChild(lb); lb.focus(); return; }
   const f = e.target.closest('[data-filter]');
-  if (f) { state.filter = f.dataset.filter; listView(); return; }
+  if (f) { state.filter = state.filter === f.dataset.filter ? 'all' : f.dataset.filter; listView(); toListTop(); return; }   // もう一度押すと元に戻る
   const d = e.target.closest('[data-shot]');
   if (d) { const sl = document.getElementById('sl'); sl.children[+d.dataset.shot].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' }); return; }
   if (e.target.id === 'near') {
@@ -1421,7 +1561,7 @@ app.addEventListener('change', e => {
     if (e.target.dataset.face) { photoOp(st, async (col, now) => col.doc('face').set({ data: await shrinkPhoto(f), createdAt: now }), '顔写真を載せました。'); return; }
     const used = ((profCache[st.id] || {}).slots || []).map(x => x.id), slot = ['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9'].find(k => !used.includes(k));
     if (slot) photoOp(st, async (col, now) => col.doc(slot).set({ data: await shrinkPhoto(f), createdAt: now }), '写真を載せました。'); return; }
-  if (e.target.id === 'city') { state.city = e.target.value; listView(); } });
+  if (e.target.id === 'city') { state.city = e.target.value; listView(); toListTop(); } });
 addEventListener('hashchange', route);
 // 複数台の店：横にスワイプしたら、下の点を今の写真に合わせる
 document.addEventListener('scroll', e => {
@@ -1436,6 +1576,8 @@ let tick = 0;
 setInterval(async () => {
   tick++; state.bust = Date.now();
   if (tick % 5 === 0) { try { await load(); } catch (e) {} } else { try { await loadStatus(); } catch (e) {} state.loadedAt = new Date(); }
+  if (document.hidden) return;
+  try { await newPhotos(); await checkDark(); } catch (e) {}
   refresh();
 }, 60000);
 
@@ -1443,7 +1585,7 @@ setInterval(async () => {
 setTimeout(() => preloadPeek((state.peek || 0) + 1), 3000);
 setInterval(() => {
   if (location.hash && location.hash !== '#top') return;
-  const live = state.stores.filter(isLiveNow).length;
+  const live = liveStores().length;
   if (live === 1 || (live === 0 && storyStores().length < 2)) return;
   const nx = (state.peek || 0) + 1;
   preloadPeek(nx).then(() => {
@@ -1454,7 +1596,31 @@ setInterval(() => {
 }, 8000);
 
 if (PAGE === 'chokubai') route();
-load(false).then(() => { if (PAGE === 'chokubai') refresh(); else route(); loadStatus().then(refresh).catch(() => {}); }).catch(err => { console.error('load/route failed', err); app.innerHTML = '<p class="empty">売場の情報を読み込めませんでした。時間をおいて開き直してください。</p>'; });
+const SNAP = ['stores', 'status', 'tags', 'says', 'stories', 'notice'];
+const saveSnap = () => { try { const o = { t: Date.now() }; SNAP.forEach(k => { o[k] = state[k]; }); localStorage.setItem('mvSnap', JSON.stringify(o)); } catch (e) {} };
+const waitMs = ms => new Promise(r => setTimeout(r, ms));
+(async () => {
+  let shown = false;
+  const show = () => { if (shown || PAGE === 'chokubai') refresh(); else route(); shown = true; };
+  const full = load(false);   // 最新の情報は、いつも裏で読み始める
+  full.catch(() => {});
+  // 前に見たときの内容（1日以内）で、先に売場を出す
+  try {
+    const c = JSON.parse(localStorage.getItem('mvSnap') || 'null');
+    if (c && Date.now() - c.t < 864e5 && c.stores && c.stores.length && !state.stores.length && PAGE !== 'chokubai') {
+      const day = new Date(c.t).toDateString() === new Date().toDateString();
+      SNAP.forEach(k => { if (!day && (k === 'tags' || k === 'says')) return; if (c[k] && !(k === 'stores' ? state.stores.length : state[k])) state[k] = c[k]; });
+      await Promise.all([MIEVEGI_CAMS.load(), phP, plusP]);
+      if (Date.now() - c.t > 6e5) await Promise.race([loadStatus(), full, waitMs(2500)]);
+      await Promise.race([checkDark(), waitMs(1200)]);
+      show();
+    }
+  } catch (e) {}
+  try { await full; } catch (err) { console.error('load/route failed', err); if (!shown) app.innerHTML = '<p class="empty">売場の情報を読み込めませんでした。時間をおいて開き直してください。</p>'; return; }
+  const st = loadStatus().catch(() => {});
+  if (!shown) { await Promise.race([st, waitMs(1500)]); await Promise.race([checkDark(), waitMs(1200)]); show(); }
+  await st; await Promise.race([checkDark(), waitMs(4000)]); refresh(); saveSnap();
+})();
 }
 </script>
 </body>
