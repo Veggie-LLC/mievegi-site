@@ -103,9 +103,9 @@ async function loadShotTimes() {
 function camState() {
   const T = (S.shotAt || []).filter(Boolean), old = T.filter(x => Date.now() - x > 1728e5), d = x => { const a = new Date(x); return `${a.getMonth() + 1}/${a.getDate()} ${a.getHours()}:${String(a.getMinutes()).padStart(2, '0')}`; };
   const close = closedToday() ? '（今日は臨時休業の表示中）' : '';
-  if (!old.length) return `<div class="box"><p><b>カメラの映像を表示しています</b>${close}</p>${T.length ? `<p class="note" style="margin:4px 0 0">最新の写真：${d(Math.max(...T))}</p>` : ''}</div>`;
+  if (!old.length) return `<div class="box" style="display:block"><p><b>カメラの映像を表示しています</b>${close}</p>${T.length ? `<p class="note" style="margin:4px 0 0">最新の写真：${d(Math.max(...T))}</p>` : ''}</div>`;
   const all = old.length === T.length;
-  return `<div class="box warn"><p><b>${all ? 'カメラの写真が届いていません' : `カメラ${T.length}台のうち${old.length}台の写真が届いていません`}</b>${close}<br>最後の写真：${d(Math.max(...old))}</p>
+  return `<div class="box warn" style="display:block"><p><b>${all ? 'カメラの写真が届いていません' : `カメラ${T.length}台のうち${old.length}台の写真が届いていません`}</b>${close}<br>最後の写真：${d(Math.max(...old))}</p>
     <p class="note" style="margin:6px 0 0;color:var(--ink)">カメラの電源プラグを抜いて、10秒ほど待って挿し直してください。お休みで電源を切っているときは、そのままで大丈夫です。${all ? 'お客さんの画面には、自動で「調整中」と出ています。' : 'お客さんには、動いているカメラだけを見せています。'}</p></div>`;
 }
 
@@ -420,6 +420,11 @@ function render() {
       <h2>営業時間とカメラの時間</h2>
       <p class="note" style="margin:0">曜日ごとの営業時間と、カメラを開店の何分前から見せるかを変えられます。お店のページと見えベジの売場の画面に出ます。</p>
       <button class="big ghost" style="border:1.5px solid var(--ink);color:var(--ink)" id="openHours">営業時間とカメラの時間を変える</button></section>
+    ${S.mail == null ? '' : `<section style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
+      <h2>お知らせメール</h2>
+      <p class="note" style="margin:0">カメラが止まったとき、このアドレスに自動でお知らせします。</p>
+      <input id="ownMail" type="email" autocomplete="email" maxlength="160" aria-label="メールアドレス" value="${esc(S.mail)}" placeholder="メールアドレス" style="width:100%;min-height:48px;font-size:16px;padding:0 12px;border:1px solid #b9b2a4">
+      <button class="big ghost" style="border:1.5px solid var(--ink);color:var(--ink)" id="saveMail" ${S.busy ? 'disabled' : ''}>アドレスを保存する</button></section>`}
     <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
       <p class="note">このページのアドレスは、直売所の方だけにお送りしています。スマホのホーム画面に追加しておくと便利です。</p>
       <p class="note" style="margin-top:8px">店名や住所などを変えたいときは、Veggieにご連絡ください。</p>
@@ -464,6 +469,7 @@ async function start() {
     loadShotTimes().then(() => { if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
     // 写真は重いので後から（「発信」タブで使う）
     loadPhotos().then(() => { if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
+    DEV.call('mail').then(r => { S.mail = r.mail || ''; if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
     loadViews().then(() => { if (S.mode === 'view') { const y = scrollY; render(); scrollTo(0, y); } }).catch(() => {});
   } catch (e) { S.err = '読み込めませんでした。電波のよいところで開き直してください。（' + (e.code || e.message) + '）'; }
   S.ready = true; render();
@@ -583,6 +589,9 @@ app.addEventListener('click', e => {
     await photoCol().doc('p0').set({ data: b, createdAt: DEV.now() });
     if (a) await photoCol().doc(cov).set({ data: a, createdAt: DEV.now() }); else await photoCol().doc(cov).delete();
     await loadPhotos(); }, '表紙を変えました。');
+  if (id === 'saveMail') { const v = document.getElementById('ownMail').value.trim();
+    if (v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { alert('メールアドレスの形を確かめてください。'); return; }
+    act(async () => { await DEV.call('mail', { mail: v }); S.mail = v; }, v ? 'お知らせ先を保存しました。' : 'お知らせメールを止めました。'); return; }
   if (id === 'saveStory') { const t = document.getElementById('story').value.trim().slice(0, 400), ti = document.getElementById('storyTitle').value.trim().slice(0, 30);
     act(() => db.doc('mievegiProfile/' + S.link.directSaleId).set({ title: ti, story: t, storyAt: DEV.now(), updatedAt: DEV.now() }, { merge: true }), '農家さんの話を載せました。見えベジのトップの「お店の紹介」に並びます。'); }
   if (id === 'saveIntro') { const v = document.getElementById('intro').value.trim().slice(0, 600);
